@@ -176,11 +176,11 @@ export default {
       if (request.method === 'GET' && pathname === '/levels') return json({levels: await list(env.DB, now)}, 200, {'Cache-Control': 'public, max-age=60'});
       if (request.method !== 'POST') return json({error: 'not_found'}, 404);
       const body = await request.json().catch(() => null);
-      if (pathname === '/onestore/pns') return onePns(env, body, now);
+      if (pathname === '/onestore/pns') return await onePns(env, body, now);
       if (!body || typeof body.device !== 'string' || !/^[\w-]{8,40}$/.test(body.device)) return json({error: 'bad_device'}, 400);
       if (pathname === '/levels') return upload(env.DB, body, now);
       if (pathname === '/events') return events(env.DB, body, text(request.cf?.country, 2), now);
-      if (pathname === '/onestore/claim') return oneClaim(env, body, now);
+      if (pathname === '/onestore/claim') return await oneClaim(env, body, now);
       if (typeof body.key !== 'string' || !/^[0-9a-f]{16}$/.test(body.key)) return json({error: 'bad_key'}, 400);
       if (pathname === '/plays') return play(env.DB, body, now);
       if (pathname === '/hearts') return heart(env.DB, body);
