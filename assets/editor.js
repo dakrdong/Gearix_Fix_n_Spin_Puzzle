@@ -1108,6 +1108,15 @@ function createGearixEditor(game) {
   // The 500 levels shipped with the game for the user-level tab (assets/community-levels.js), checked by the
   // workshop rules on first use and kept out of "my levels". Stored built-ins that no longer ship are dropped.
   // ponytail: no server yet; replace with a fetch when community uploads exist.
+  // ponytail: placeholder community numbers for built-in levels until a server reports real ones.
+  const sampleStats = new Map();
+  function fakeStats(id) {
+    let x = parseInt(id.slice(0, 8), 16) || 1;
+    const next = () => ((x = Math.imul(x ^ (x >>> 15), 2246822507) ^ Math.imul(x ^ (x >>> 13), 3266489909)) >>> 0) / 4294967296;
+    const total = Math.floor(next() ** 3 * 4800) + Math.floor(next() * 40);
+    return {total, recent: Math.floor(total * next() * 0.08), hearts: Math.floor(total * next() * 0.25)};
+  }
+
   let builtinsReady = false;
   function addBuiltins() {
     if (builtinsReady || !game.communityLevels) return;
@@ -1119,6 +1128,7 @@ function createGearixEditor(game) {
       if (!data || inspect(data).issue) return;
       const id = recordId(data);
       shipped.add(id);
+      sampleStats.set(id, fakeStats(id));
       if (!records.has(id)) {
         records.set(id, {data, builtin: true, liked: false, created: now - order * 7 * 3600e3, plays: [], reaction: {diff: null, fun: null, rec: false}, result: null});
       }
@@ -1177,16 +1187,17 @@ function createGearixEditor(game) {
         return list;
       }
       const DAY = 864e5, now = Date.now();
-      const recent = r => (r.plays || []).filter(t => now - t < DAY).length;
-      const total = r => (r.plays || []).length;
+      const recent = (r, id) => (r.plays || []).filter(t => now - t < DAY).length + (sampleStats.get(id)?.recent ?? 0);
+      const total = (r, id) => (r.plays || []).length + (sampleStats.get(id)?.total ?? 0);
+      const heartCount = (r, id) => (r.liked ? 1 : 0) + (sampleStats.get(id)?.hearts ?? 0);
       const rtf = new Intl.RelativeTimeFormat(document.documentElement.lang, {numeric: 'auto'});
       const ago = ms => ms < 6e4 ? rtf.format(0, 'second') : ms < 36e5 ? rtf.format(-Math.floor(ms / 6e4), 'minute') : rtf.format(-Math.floor(ms / 36e5), 'hour');
       const rows = [...records];
       const picked = {
         new: () => rows.filter(([, r]) => now - (r.created || 0) < DAY).sort((a, b) => b[1].created - a[1].created),
-        hot: () => rows.filter(([, r]) => recent(r)).sort((a, b) => recent(b[1]) - recent(a[1])),
-        popular: () => rows.filter(([, r]) => total(r)).sort((a, b) => total(b[1]) - total(a[1])),
-        hearts: () => rows.filter(([, r]) => r.liked),
+        hot: () => rows.filter(([id, r]) => recent(r, id)).sort((a, b) => recent(b[1], b[0]) - recent(a[1], a[0])),
+        popular: () => rows.filter(([id, r]) => total(r, id)).sort((a, b) => total(b[1], b[0]) - total(a[1], a[0])),
+        hearts: () => rows.filter(([id, r]) => heartCount(r, id)).sort((a, b) => heartCount(b[1], b[0]) - heartCount(a[1], a[0])),
         played: () => rows.filter(([, r]) => r.plays?.length).sort((a, b) => b[1].plays.at(-1) - a[1].plays.at(-1)),
         random: () => rows.sort(() => Math.random() - 0.5),
       }[category]().slice(0, 100);
@@ -1200,12 +1211,12 @@ function createGearixEditor(game) {
         if (record.data.flag) title.prepend(flagEmoji(record.data.flag) + ' ');
         // ponytail: counts are this device only (no server); swap for server totals when one exists.
         const heart = document.createElement('span');
-        const hearts = record.liked ? 1 : 0;
+        const hearts = heartCount(record, id);
         heart.textContent = {
           new: () => ago(now - (record.created || now)),
-          hot: () => '👤 ' + recent(record),
-          popular: () => '👤 ' + total(record),
-        }[category]?.() ?? (hearts ? '♥ ' : '♡ ') + hearts;
+          hot: () => '👤 ' + recent(record, id),
+          popular: () => '👤 ' + total(record, id),
+        }[category]?.() ?? (record.liked ? '♥ ' : '♡ ') + hearts;
         card.append(title);
         if (record.result) {
           const badge = document.createElement('span');

@@ -1110,15 +1110,29 @@
   <link rel="stylesheet" href="assets/editor.css">
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col items-center justify-center min-h-screen p-2 sm:p-4">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gemCrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0fbff"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+      <linearGradient id="gemPav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#075985"/></linearGradient>
+      <symbol id="gemArt" viewBox="0 0 24 24">
+        <polygon points="2 9 7 3 8.6 9" fill="#bae6fd"/>
+        <polygon points="7 3 17 3 15.4 9 8.6 9" fill="url(#gemCrown)"/>
+        <polygon points="17 3 22 9 15.4 9" fill="#38bdf8"/>
+        <polygon points="2 9 8.6 9 12 22" fill="#0ea5e9"/>
+        <polygon points="8.6 9 15.4 9 12 22" fill="url(#gemPav)"/>
+        <polygon points="15.4 9 22 9 12 22" fill="#0c4a6e"/>
+        <polygon points="7 3 17 3 22 9 12 22 2 9" fill="none" stroke="#e0f2fe" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M2 9h20" stroke="#e0f2fe" stroke-width="0.7" opacity="0.8"/>
+        <path d="M9.2 4.6 8.4 7.4" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M19.5 1.2v3.2M17.9 2.8h3.2" stroke="#fff" stroke-width="0.9" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
 
   <section id="homeScene" class="entry-scene" aria-labelledby="homeTitle">
     <div class="home-top-bar">
       <div class="gem-pill" data-label="gems" aria-label="보석">
-        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
-          <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
-          <line x1="12" y1="2" x2="12" y2="22" stroke="#bae6fd" stroke-width="1.1" opacity="0.7"/>
-        </svg>
+        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
         <span data-gem-count>10</span>
       </div>
       <button id="homeShop" class="wood-btn-dark scene-nav-btn" type="button">
@@ -1158,10 +1172,7 @@
 
     <div class="resource-strip">
       <div class="gem-pill" data-label="gems" aria-label="보석">
-        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
-          <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
-        </svg>
+        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
         <span data-gem-count>10</span>
       </div>
       <div class="hint-stock-chip">
@@ -1219,9 +1230,7 @@
           <button id="btnUnlockCancel" type="button" data-i18n="cancel" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">취소</button>
           <button id="btnUnlockConfirm" type="button" class="wood-btn flex-[1.5] h-11 rounded-xl text-sm font-extrabold inline-flex items-center justify-center">
             <span class="unlock-price" dir="ltr">
-              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
+              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
               <span>5</span>
             </span>
             <span data-i18n="unlockPackBtn">잠금 해제</span>
@@ -1237,10 +1246,7 @@
       <h2 id="shopHeading" class="stage-heading" data-i18n="hintShop">힌트 상점</h2>
       <div class="scene-header-actions">
         <div class="gem-pill" data-label="gems" aria-label="보석">
-          <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-            <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
-            <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
-          </svg>
+          <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
           <span data-gem-count>10</span>
         </div>
         <button id="btnCloseShop" type="button" data-i18n="back" class="wood-btn-dark scene-nav-btn">돌아가기</button>
@@ -1296,9 +1302,7 @@
             </div>
           </div>
           <button type="button" data-buy-product="toolboxPack" class="wood-btn shop-buy-btn">
-            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
             <span>20</span>
             <span>·</span>
             <span data-i18n="buy">구매</span>
@@ -1329,9 +1333,7 @@
             </div>
           </div>
           <button type="button" data-buy-product="bulbPack" class="wood-btn shop-buy-btn">
-            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
             <span>15</span>
             <span>·</span>
             <span data-i18n="buy">구매</span>
@@ -1362,9 +1364,7 @@
             </div>
           </div>
           <button type="button" data-buy-product="eraserPack" class="wood-btn shop-buy-btn">
-            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
             <span>10</span>
             <span>·</span>
             <span data-i18n="buy">구매</span>
@@ -1386,9 +1386,7 @@
               <span>×6</span>
             </span>
             <button type="button" data-buy-product="eraserBundle" class="wood-btn shop-buy-btn">
-              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
+              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
               <span>5</span>
               <span>·</span>
               <span data-i18n="buy">구매</span>
@@ -1405,9 +1403,7 @@
               <span>×7</span>
             </span>
             <button type="button" data-buy-product="bulbBundle" class="wood-btn shop-buy-btn">
-              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
+              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
               <span>10</span>
               <span>·</span>
               <span data-i18n="buy">구매</span>
@@ -1434,9 +1430,7 @@
             </div>
           </div>
           <button id="buyFakePin" type="button" data-buy-product="fakePin" class="wood-btn shop-buy-btn">
-            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
             <span>1</span>
             <span>·</span>
             <span data-i18n="buy">구매</span>
@@ -1457,9 +1451,7 @@
             </div>
           </div>
           <button id="buyGearReveal" type="button" data-buy-product="gearReveal" class="wood-btn shop-buy-btn">
-            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
             <span>2</span>
             <span>·</span>
             <span data-i18n="buy">구매</span>
@@ -1538,10 +1530,7 @@
       </span>
       <p id="hintBubble" class="hint-bubble" role="status" hidden></p>
       <button id="btnOpenShopInGame" type="button" class="gem-pill gem-pill-btn shrink-0" data-label="hintShop">
-        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
-          <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
-        </svg>
+        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
         <span data-gem-count>10</span>
       </button>
     </div>
@@ -1576,10 +1565,7 @@
             </span>
           </div>
           <div id="clearGems" class="gem-pill" data-label="gems" hidden>
-            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
-              <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
-            </svg>
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
             <span id="clearGemText" dir="ltr">+1</span>
           </div>
           <div id="clearReact" class="react-bar" hidden></div>
@@ -3273,7 +3259,7 @@
       btnHeartConfirm.disabled = broke;
       btnHeartConfirm.dataset.mode = refill ? 'refill' : 'enter';
       btnHeartConfirm.innerHTML = refill
-        ? `<span class="unlock-price" dir="ltr"><svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/></svg><span>${HEART_REFILL_COST}</span><span aria-hidden="true">→</span><span class="heart-cost">♥</span><span>${HEART_MAX}</span></span>`
+        ? `<span class="unlock-price" dir="ltr"><svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg><span>${HEART_REFILL_COST}</span><span aria-hidden="true">→</span><span class="heart-cost">♥</span><span>${HEART_MAX}</span></span>`
         : `<span class="unlock-price" dir="ltr"><span class="heart-cost">♥</span><span>1</span></span><span>${tr('start')}</span>`;
     }
     function askHeart(title, start) {
@@ -5088,7 +5074,7 @@
     const CHECK_SVG_SM = `<svg width="12" height="12" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
     const CHECK_SVG_XS = `<svg width="8" height="8" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
     const LOCK_SVG = `<svg class="inf-lock-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
-    const GEM_SVG_SM = `<svg class="gem-icon" style="width:13px;height:13px;" aria-hidden="true" viewBox="0 0 24 24" fill="none"><polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    const GEM_SVG_SM = `<svg class="gem-icon" style="width:13px;height:13px;" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>`;
     const rewardPill = n => `<span class="reward-pill" dir="ltr" aria-label="${tr('gems')} +${n}">${GEM_SVG_SM}<span>${n}</span></span>`;
 
     const unlockPackOverlay = document.getElementById('unlockPackOverlay');
