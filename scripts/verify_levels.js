@@ -1,4 +1,4 @@
-// Level builder & physics verifier for Fix it: Gear Puzzle
+// Level builder & physics verifier for Gearix
 // Gear pitch radii: S=24 (8T), M=36 (12T), L=48 (16T), XL=60 (20T)
 // Board logical space: 380 x 430 (usable safe box x: [28..352], y: [30..400])
 
