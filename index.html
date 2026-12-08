@@ -34,12 +34,13 @@
 
     body { background: radial-gradient(ellipse at 50% 15%, #443126, #161313 69%) !important; }
     .workshop-shell {
-      width: min(100%, clamp(310px, calc((100svh - 104px) * .56), 430px));
+      width: min(100%, clamp(310px, calc((100svh - 176px) * 380 / 614), 430px));
       flex: none;
       background: #211913;
       border: 1px solid #705745;
       box-shadow: 0 24px 68px #100a08aa;
     }
+    .workshop-shell > header { height: 56px; flex: none; }
     .wood-bar { background: #2a211a; }
     .wood-btn {
       background: linear-gradient(180deg, #f3d39b, #d6a65f);
@@ -177,15 +178,21 @@
       background: linear-gradient(180deg, #1e150ee0, #1e150e24 40%, #20171020 60%, #201710 94%),
         #3c2a1e url("assets/workshop.webp") center / cover;
       justify-content: space-between;
-      gap: 248px;
+      gap: 16px;
+    }
+    .home-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .shop-sign {
       width: min(100%, 350px);
-      margin: 10px auto 0;
+      margin: 4px auto auto;
       filter: drop-shadow(0 6px 10px #130c09ad);
     }
     .shop-sign img { width: 100%; height: auto; }
-    .home-actions { display: grid; gap: 12px; }
+    .home-actions { display: grid; gap: 12px; margin-top: 120px; }
     .home-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) 48px; gap: 8px; }
     .home-secondary > button { padding-inline: 4px; overflow-wrap: anywhere; }
     .settings-icon { display: grid; place-items: center; }
@@ -270,20 +277,121 @@
     .audio-volume output { direction: ltr; text-align: end; font-variant-numeric: tabular-nums; }
     #optionsDialog :is(select, input):focus-visible { outline: 2px solid #ffe6a5; outline-offset: 3px; }
     #boardToast { max-width: calc(100% - 24px); width: max-content; white-space: normal; text-align: center; }
-    [dir="rtl"] :is(#btnPrev, #btnNext) svg { transform: scaleX(-1); }
+    [dir="rtl"] #btnBackLevel svg { transform: scaleX(-1); }
     .home-actions button { min-height: 48px; border-radius: 10px; font-weight: 800; }
-    #stageModal {
-      justify-content: center;
-      background: linear-gradient(#271c15b0, #251a13e8), url("assets/workshop.webp") center / cover;
+    #stageScene, #shopScene {
+      background: linear-gradient(180deg, #2b1f16f2, #1f1610fa), url("assets/workshop.webp") center / cover;
+      padding: 16px;
+      gap: 12px;
+      justify-content: flex-start;
+      color: #fdf3e1;
     }
-    #stageModal .modal-panel { background: #2c221bf2; border-color: #80664f; }
-    .stage-heading { font-size: 22px; font-weight: 850; }
+    .scene-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(180, 120, 68, 0.38);
+    }
+    .scene-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .scene-nav-btn {
+      min-height: 38px;
+      padding: 0 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .gem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1d3247, #132233);
+      border: 1px solid rgba(103, 213, 255, 0.55);
+      color: #e0f5ff;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+    }
+    .gem-pill-btn {
+      cursor: pointer;
+      transition: filter 0.12s ease, transform 0.1s ease;
+    }
+    .gem-pill-btn:hover { filter: brightness(1.12); }
+    .gem-pill-btn:active { transform: translateY(1px); }
+    .gem-icon {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.65));
+    }
+    .resource-strip {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(24, 15, 9, 0.68);
+      border: 1px solid rgba(164, 114, 68, 0.42);
+    }
+    .hint-stock-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      padding: 4px 8px 4px 5px;
+      border-radius: 10px;
+      background: rgba(65, 45, 29, 0.65);
+      border: 1px solid rgba(154, 110, 72, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      color: #f8e7c9;
+    }
+    .hint-stock-chip span:first-of-type {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hint-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #22160d;
+      border: 1px solid rgba(243, 201, 125, 0.55);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+    .stage-heading { font-size: 21px; font-weight: 850; }
     .stage-progress { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 5px; }
     .stage-progress progress {
       grid-column: 1 / -1;
       appearance: none;
       width: 100%;
-      height: 4px;
+      height: 5px;
       border: 0;
       border-radius: 4px;
       background: #504033;
@@ -292,47 +400,600 @@
     .stage-progress progress::-webkit-progress-bar { background: #504033; border-radius: 4px; }
     .stage-progress progress::-webkit-progress-value { background: #d7b272; border-radius: 4px; }
     .stage-progress progress::-moz-progress-bar { background: #d7b272; border-radius: 4px; }
-    #stageModal .home-link { margin-left: auto; min-height: 44px; padding: 0 9px; border-radius: 8px; }
-    #stageModal .chapter-tab { min-height: 44px; font-size: 12px; line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
+    #stageScene .chapter-tab { min-height: 40px; font-size: 12px; line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
     .lv-card { background: #3d3026; border-color: #775c46; cursor: pointer; }
-    .lv-card.cleared { background: #383f29; border-color: #697449; }
+    .lv-card.cleared { background: #344127; border-color: #7ca355; }
     .lv-card.current { box-shadow: inset 0 0 0 1px #f3c97d; border-color: #f3c97d; }
-    .lv-card .empty-star { color: #b49b82; }
+    .clear-check-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #86efac, #22c55e);
+      color: #102a14;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.45);
+      flex: none;
+    }
+    .clear-check-badge.pending {
+      background: rgba(24, 16, 10, 0.48);
+      border: 1.5px solid rgba(180, 155, 130, 0.42);
+      color: transparent;
+      box-shadow: none;
+    }
+    .inf-acc-list {
+      display: grid;
+      gap: 9px;
+      padding-block: 4px;
+    }
+    .inf-diff-item {
+      border-radius: 13px;
+      background: rgba(31, 21, 14, 0.8);
+      border: 1.5px solid #7a5c44;
+      overflow: hidden;
+    }
+    .inf-diff-item.open {
+      border-color: #d7a86c;
+    }
+    .inf-diff-btn {
+      width: 100%;
+      padding: 12px 13px;
+      background: linear-gradient(180deg, #473425, #34251a);
+      color: #fff6e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .inf-diff-btn:hover { filter: brightness(1.07); }
+    .inf-diff-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .inf-diff-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff6e5;
+    }
+    .inf-diff-rule {
+      font-size: 11px;
+      color: rgba(254, 243, 199, 0.72);
+    }
+    .inf-diff-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .inf-count-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(20, 13, 8, 0.72);
+      border: 1px solid rgba(215, 168, 108, 0.4);
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde68a;
+      font-variant-numeric: tabular-nums;
+    }
+    .inf-chevron {
+      width: 16px;
+      height: 16px;
+      color: #f3c97d;
+      transition: transform 0.16s ease;
+      flex: none;
+    }
+    .inf-diff-item.open > .inf-diff-btn .inf-chevron,
+    .inf-pack-item.open > .inf-pack-btn .inf-chevron {
+      transform: rotate(180deg);
+    }
+    .inf-pack-list {
+      display: grid;
+      gap: 7px;
+      padding: 9px;
+      border-top: 1px solid rgba(154, 110, 72, 0.35);
+      background: rgba(22, 15, 10, 0.55);
+    }
+    .inf-pack-item {
+      border-radius: 10px;
+      background: rgba(45, 33, 23, 0.85);
+      border: 1px solid rgba(150, 108, 72, 0.52);
+      overflow: hidden;
+    }
+    .inf-pack-item.open {
+      border-color: rgba(243, 201, 125, 0.78);
+    }
+    .inf-pack-btn {
+      width: 100%;
+      padding: 9px 11px;
+      background: rgba(66, 47, 32, 0.72);
+      color: #fff3dd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .inf-pack-btn:hover { filter: brightness(1.08); }
+    .inf-pack-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff4df;
+      display: block;
+    }
+    .inf-pack-range {
+      font-size: 11px;
+      font-weight: 700;
+      color: #d8b891;
+      font-variant-numeric: tabular-nums;
+    }
+    .inf-level-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      padding: 9px;
+      border-top: 1px solid rgba(145, 104, 68, 0.3);
+      background: rgba(19, 13, 8, 0.6);
+    }
+    .inf-lv-tile {
+      position: relative;
+      height: 40px;
+      border-radius: 8px;
+      background: #3d3026;
+      border: 1px solid #755b45;
+      color: #fdf1dc;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .inf-lv-tile:hover { filter: brightness(1.12); }
+    .inf-lv-tile:active { transform: translateY(1px); }
+    .inf-lv-tile.cleared {
+      background: #344127;
+      border-color: #7ca355;
+      color: #dcfce7;
+    }
+    .inf-lv-tile.current {
+      box-shadow: inset 0 0 0 1.5px #f3c97d;
+      border-color: #f3c97d;
+    }
+    .inf-lv-check {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #0e2412;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .inf-more-btn {
+      width: 100%;
+      min-height: 36px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .inf-pack-item.locked {
+      background: rgba(29, 22, 17, 0.88);
+      border-color: rgba(118, 89, 64, 0.48);
+    }
+    .inf-pack-item.locked .inf-pack-btn {
+      background: rgba(46, 34, 24, 0.72);
+      color: #dfd0bc;
+    }
+    .inf-pack-item.locked .inf-pack-name {
+      color: #e6d6bf;
+    }
+    .inf-pack-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .inf-lock-icon {
+      width: 14px;
+      height: 14px;
+      color: #f3c97d;
+      flex: none;
+    }
+    .inf-unlock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1d3247, #132233);
+      border: 1px solid rgba(103, 213, 255, 0.58);
+      color: #e0f5ff;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .unlock-pack-error {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fca5a5;
+      min-height: 16px;
+    }
+    #stageScene {
+      position: relative;
+    }
+    #shopScene {
+      max-height: min(90svh, 760px);
+      overflow: hidden;
+    }
+    .shop-stock-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 7px 8px;
+      border-radius: 12px;
+      background: rgba(24, 15, 9, 0.72);
+      border: 1px solid rgba(164, 114, 68, 0.42);
+      flex: none;
+    }
+    .shop-catalog {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
+      padding-right: 2px;
+    }
+    .shop-section {
+      display: grid;
+      gap: 9px;
+    }
+    .shop-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f3c97d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .shop-section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(215, 168, 108, 0.45), transparent);
+    }
+    .shop-card {
+      background: linear-gradient(180deg, #3f2d1f, #2f2116);
+      border: 1.5px solid #866143;
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .shop-pack-card {
+      background: linear-gradient(180deg, #473222, #2e1f14);
+      border: 1.5px solid #9c6e46;
+      border-radius: 14px;
+      padding: 10px 11px;
+      display: grid;
+      gap: 9px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      position: relative;
+    }
+    .shop-pack-card.featured {
+      border-color: #f4c869;
+      background: linear-gradient(180deg, #533920, #332214);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.32), 0 8px 22px rgba(0, 0, 0, 0.44);
+    }
+    .shop-pack-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .shop-pack-thumb {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      flex: none;
+      overflow: hidden;
+      background: #1a110b;
+      border: 1.5px solid rgba(226, 178, 112, 0.55);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+    .shop-pack-thumb img, .shop-bundle-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shop-best-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fde047, #d97706);
+      color: #2b1505;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex: none;
+    }
+    .shop-pack-info {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .shop-pack-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .shop-contents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .shop-item-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px 3px 3px;
+      border-radius: 8px;
+      background: rgba(20, 12, 7, 0.72);
+      border: 1px solid rgba(196, 146, 92, 0.38);
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef0d3;
+      font-variant-numeric: tabular-nums;
+    }
+    .shop-bundle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .shop-bundle-card {
+      background: linear-gradient(180deg, #432f20, #2c1e14);
+      border: 1.5px solid #8a6242;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+    .shop-bundle-thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #1a110b;
+      border: 1.5px solid rgba(215, 168, 108, 0.5);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .shop-bundle-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff4df;
+      line-height: 1.25;
+    }
+    .shop-bundle-card .shop-buy-btn {
+      margin-top: auto;
+      min-height: 36px;
+      font-size: 12px;
+    }
+    .shop-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .shop-item-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 13px;
+      flex: none;
+      overflow: hidden;
+      background: #23170f;
+      border: 1.5px solid rgba(226, 178, 112, 0.62);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+    }
+    .shop-item-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hint-icon-sm {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex: none;
+      border: 1px solid rgba(215, 168, 108, 0.52);
+    }
+    .hint-icon-md {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex: none;
+      border: 1.5px solid rgba(226, 178, 112, 0.58);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .hint-icon-lg {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex: none;
+      border: 1.5px solid rgba(226, 178, 112, 0.68);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.48);
+    }
+    .shop-card-meta { flex: 1; min-width: 0; display: grid; gap: 4px; }
+    .shop-card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .shop-card-title { font-size: 15px; font-weight: 800; color: #fff4df; }
+    .shop-card-desc { font-size: 12px; line-height: 1.4; color: #e2c7a4; }
+    .shop-buy-btn {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .shop-status {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      color: #fde68a;
+      flex: none;
+    }
+    .shop-status.error { color: #fca5a5; }
     .bulb-rack-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 4px;
+      height: 44px;
+      flex: none;
       padding: 1px 8px;
       background: #221a14;
       border-block: 1px solid #624833;
     }
-    #btnOptions, #btnUndo, #btnCloseModal { width: 44px; height: 44px; padding: 0; justify-content: center; }
+    .hint-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 58px;
+      flex: none;
+      padding: 5px 8px;
+      background: #291f17;
+      border-bottom: 1px solid #624833;
+    }
+    .hint-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 48px;
+      padding: 0 7px 0 5px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .hint-btn-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .hint-btn-label span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hint-btn.active {
+      background: linear-gradient(180deg, #74511a, #4d330e);
+      border-color: #fde047;
+      color: #fff9db;
+      box-shadow: 0 0 0 1.5px rgba(253, 224, 71, 0.55);
+    }
+    #gameCanvas.hint-picking { cursor: crosshair; }
+    .clear-done-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(34, 68, 36, 0.72);
+      border: 1px solid rgba(134, 239, 172, 0.55);
+      color: #bbf7d0;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .clear-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      padding-top: 4px;
+    }
+    .clear-actions button {
+      height: 44px;
+      padding: 0 6px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #btnOptions, #btnUndo, #btnReset { width: 38px; height: 38px; padding: 0; justify-content: center; }
     #bulbRack { gap: 2px; }
-    #statusText, #modalProgress { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #statusText, #stageProgress { font-variant-numeric: tabular-nums; white-space: nowrap; }
     #statusBadge { max-inline-size: 64px; }
     #statusText { white-space: normal; overflow-wrap: anywhere; }
     #hudTitle { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
     @media (max-width: 355px) {
-      #stageModal { padding: 10px; }
-      #stageModal .modal-panel { padding: 10px; }
+      #stageScene, #shopScene { padding: 12px; }
       #hudTitle { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; font-size: 12px; }
+      .resource-strip { grid-template-columns: 1fr 1fr; }
+      .resource-strip > .gem-pill { grid-column: 1 / -1; justify-self: start; }
     }
     @media (max-height: 730px) and (max-width: 520px) {
       body { padding-block: 4px; }
-      .workshop-shell { width: min(100%, clamp(270px, calc((100svh - 115px) * .53), 430px)); }
-      .workshop-shell header { padding-block: 4px; }
-      .bulb-rack-bar { padding-inline: 4px; }
+      .workshop-shell { width: min(100%, clamp(270px, calc((100svh - 158px) * 380 / 614), 430px)); }
+      .workshop-shell > header { height: 50px; padding-block: 4px; }
+      .bulb-rack-bar { height: 40px; padding-inline: 4px; }
+      .hint-toolbar { height: 50px; padding: 4px 5px; }
+      .hint-btn { height: 42px; }
+      .hint-icon-lg { width: 32px; height: 32px; }
       #bulbRack .bulb-socket { width: 17px; }
       #statusBadge { padding-inline: 5px; }
     }
-    @media (max-height: 630px) { #homeScene { gap: 180px; } }
+    @media (max-height: 630px) { .home-actions { margin-top: 64px; } }
   </style>
   <link rel="stylesheet" href="assets/editor.css">
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col items-center justify-center min-h-screen p-2 sm:p-4">
 
   <section id="homeScene" class="entry-scene" aria-labelledby="homeTitle">
+    <div class="home-top-bar">
+      <div class="gem-pill" aria-label="보석">
+        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
+          <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
+          <line x1="12" y1="2" x2="12" y2="22" stroke="#bae6fd" stroke-width="1.1" opacity="0.7"/>
+        </svg>
+        <span data-gem-count>10</span>
+      </div>
+      <button id="homeShop" class="wood-btn-dark scene-nav-btn" type="button">
+        <span data-i18n="hintShop">힌트 상점</span>
+      </button>
+    </div>
     <h1 id="homeTitle" class="shop-sign">
       <img src="assets/gearix-title.webp" width="960" height="378" alt="Gearix: Fix &amp; Spin Puzzle">
     </h1>
@@ -350,63 +1011,340 @@
       </div>
     </div>
   </section>
-      <!-- Stage Select & Infinite Workshop Modal -->
-      <div id="stageModal" data-label="levels" class="entry-scene" hidden aria-label="레벨 선택">
-        <div class="modal-panel pop-in w-full max-w-[360px] max-h-[92%] rounded-2xl p-4 flex flex-col gap-3 overflow-hidden">
-          <div class="flex items-center justify-between gap-2 border-b border-amber-700/40 pb-2.5">
-            <h2 class="stage-heading" data-i18n="levels">레벨 선택</h2>
-            <button id="goHome" data-i18n="home" class="wood-btn-dark home-link">메인</button>
-            <button id="btnCloseModal" data-label="close" class="wood-btn-dark w-10 h-10 rounded-xl flex items-center justify-center" aria-label="닫기">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
 
-          <div class="stage-progress text-xs text-amber-200/85">
-            <span data-i18n="repaired">수리 완료</span>
-            <span id="modalProgress" class="font-extrabold text-amber-300">0 / 24</span>
-            <progress id="stageProgressBar" data-label="repaired" value="0" max="24" aria-label="수리 완료"></progress>
-          </div>
+  <!-- Stage Select & Infinite Workshop Scene -->
+  <section id="stageScene" data-label="levels" class="entry-scene" hidden aria-labelledby="stageHeading">
+    <header class="scene-header">
+      <h2 id="stageHeading" class="stage-heading" data-i18n="levels">레벨 선택</h2>
+      <div class="scene-header-actions">
+        <button id="stageOpenShop" type="button" class="wood-btn scene-nav-btn">
+          <span data-i18n="hintShop">힌트 상점</span>
+        </button>
+        <button id="goHome" type="button" data-i18n="home" class="wood-btn-dark scene-nav-btn">메인</button>
+        <button id="btnStageBack" type="button" data-i18n="back" class="wood-btn-dark scene-nav-btn" hidden>돌아가기</button>
+      </div>
+    </header>
 
-          <!-- Chapter Tabs -->
-          <div id="chapterTabs" class="grid grid-cols-5 gap-1">
-            <button data-ch="Plane" class="chapter-tab active px-1 h-9 rounded-lg text-[11px] font-semibold truncate">대패</button>
-            <button data-ch="Hammer" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">망치</button>
-            <button data-ch="Saw" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">톱</button>
-            <button data-ch="Spanner" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">렌치</button>
-            <button data-ch="Infinite" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">무한</button>
-          </div>
+    <div class="resource-strip">
+      <div class="gem-pill" aria-label="보석">
+        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
+          <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
+        </svg>
+        <span data-gem-count>10</span>
+      </div>
+      <div class="hint-stock-chip">
+        <span class="hint-btn-label">
+          <img class="hint-icon-md" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+          <span data-i18n="hintFakePin">가짜 핀 지우기</span>
+        </span>
+        <span class="hint-count-badge" data-hint-count="fakePin">2</span>
+      </div>
+      <div class="hint-stock-chip">
+        <span class="hint-btn-label">
+          <img class="hint-icon-md" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+          <span data-i18n="hintGear">기어 표시하기</span>
+        </span>
+        <span class="hint-count-badge" data-hint-count="gearReveal">2</span>
+      </div>
+    </div>
 
-          <!-- Level Grid or Infinite Panel -->
-          <div id="modalBody" class="overflow-y-auto flex-1 pr-0.5"></div>
+    <div class="stage-progress text-xs text-amber-200/85">
+      <span data-i18n="repaired">수리 완료</span>
+      <span id="stageProgress" class="font-extrabold text-amber-300">0 / 24</span>
+      <progress id="stageProgressBar" data-label="repaired" value="0" max="24" aria-label="수리 완료"></progress>
+    </div>
+
+    <!-- Chapter Tabs -->
+    <div id="chapterTabs" class="grid grid-cols-5 gap-1">
+      <button data-ch="Plane" class="chapter-tab active px-1 h-9 rounded-lg text-[11px] font-semibold truncate">대패</button>
+      <button data-ch="Hammer" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">망치</button>
+      <button data-ch="Saw" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">톱</button>
+      <button data-ch="Spanner" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">렌치</button>
+      <button data-ch="Infinite" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">무한</button>
+    </div>
+
+    <!-- Level Grid or Infinite Panel -->
+    <div id="stageBody" class="overflow-y-auto flex-1 pr-0.5"></div>
+
+    <!-- Unlock Infinite Pack Confirmation Popup -->
+    <div id="unlockPackOverlay" class="hidden absolute inset-0 modal-backdrop z-40 flex items-center justify-center p-5 rounded-2xl" role="dialog" aria-modal="true" aria-labelledby="unlockPackHeading">
+      <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-3">
+        <h3 id="unlockPackHeading" class="text-xl font-extrabold text-[#fff7e6]" data-i18n="unlockPackTitle">패키지 잠금 해제</h3>
+        <p id="unlockPackMessage" class="text-xs leading-snug text-amber-100/85"></p>
+        <p id="unlockPackError" class="unlock-pack-error" role="status"></p>
+        <div class="flex items-center gap-2 pt-1">
+          <button id="btnUnlockCancel" type="button" data-i18n="cancel" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">취소</button>
+          <button id="btnUnlockConfirm" type="button" class="wood-btn flex-[1.3] h-11 rounded-xl text-sm font-extrabold inline-flex items-center justify-center gap-1.5">
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span>5</span>
+            <span>·</span>
+            <span data-i18n="unlockPackBtn">잠금 해제</span>
+          </button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Hint Shop Scene -->
+  <section id="shopScene" class="entry-scene" hidden aria-labelledby="shopHeading">
+    <header class="scene-header">
+      <h2 id="shopHeading" class="stage-heading" data-i18n="hintShop">힌트 상점</h2>
+      <div class="scene-header-actions">
+        <div class="gem-pill" aria-label="보석">
+          <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
+            <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
+          </svg>
+          <span data-gem-count>10</span>
+        </div>
+        <button id="btnCloseShop" type="button" data-i18n="back" class="wood-btn-dark scene-nav-btn">돌아가기</button>
+      </div>
+    </header>
+
+    <div class="shop-stock-bar">
+      <div class="hint-stock-chip">
+        <span class="hint-btn-label">
+          <img class="hint-icon-md" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+          <span data-i18n="hintFakePin">가짜 핀 지우기</span>
+        </span>
+        <span class="hint-count-badge" data-hint-count="fakePin">2</span>
+      </div>
+      <div class="hint-stock-chip">
+        <span class="hint-btn-label">
+          <img class="hint-icon-md" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+          <span data-i18n="hintGear">기어 표시하기</span>
+        </span>
+        <span class="hint-count-badge" data-hint-count="gearReveal">2</span>
+      </div>
+    </div>
+
+    <p id="shopStatus" class="shop-status" role="status"></p>
+
+    <div class="shop-catalog">
+      <!-- Packages Section -->
+      <div class="shop-section">
+        <h3 class="shop-section-title" data-i18n="shopPackages">패키지 상품</h3>
+
+        <article class="shop-pack-card featured">
+          <div class="shop-pack-row">
+            <div class="shop-pack-thumb" aria-hidden="true">
+              <img src="assets/shop-toolbox-pack.webp" width="320" height="320" alt="">
+            </div>
+            <div class="shop-pack-info">
+              <div class="shop-pack-header">
+                <h4 class="shop-card-title" data-i18n="toolboxPack">공구 상자 패키지</h4>
+                <span class="shop-best-badge" data-i18n="bestValue">최고 혜택</span>
+              </div>
+              <div class="shop-contents">
+                <span class="shop-item-pill">
+                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+                  <span data-i18n="hintGear">기어 표시하기</span>
+                  <span>×10</span>
+                </span>
+                <span class="shop-item-pill">
+                  <img class="hint-icon-sm" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+                  <span data-i18n="hintFakePin">가짜 핀 지우기</span>
+                  <span>×10</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-buy-product="toolboxPack" class="wood-btn shop-buy-btn">
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span>20</span>
+            <span>·</span>
+            <span data-i18n="buy">구매</span>
+          </button>
+        </article>
+
+        <article class="shop-pack-card">
+          <div class="shop-pack-row">
+            <div class="shop-pack-thumb" aria-hidden="true">
+              <img src="assets/shop-bulb-pack.webp" width="320" height="320" alt="">
+            </div>
+            <div class="shop-pack-info">
+              <div class="shop-pack-header">
+                <h4 class="shop-card-title" data-i18n="bulbPack">전구 패키지</h4>
+              </div>
+              <div class="shop-contents">
+                <span class="shop-item-pill">
+                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+                  <span data-i18n="hintGear">기어 표시하기</span>
+                  <span>×7</span>
+                </span>
+                <span class="shop-item-pill">
+                  <img class="hint-icon-sm" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+                  <span data-i18n="hintFakePin">가짜 핀 지우기</span>
+                  <span>×5</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-buy-product="bulbPack" class="wood-btn shop-buy-btn">
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span>15</span>
+            <span>·</span>
+            <span data-i18n="buy">구매</span>
+          </button>
+        </article>
+
+        <article class="shop-pack-card">
+          <div class="shop-pack-row">
+            <div class="shop-pack-thumb" aria-hidden="true">
+              <img src="assets/shop-eraser-pack.webp" width="320" height="320" alt="">
+            </div>
+            <div class="shop-pack-info">
+              <div class="shop-pack-header">
+                <h4 class="shop-card-title" data-i18n="eraserPack">지우개 패키지</h4>
+              </div>
+              <div class="shop-contents">
+                <span class="shop-item-pill">
+                  <img class="hint-icon-sm" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+                  <span data-i18n="hintFakePin">가짜 핀 지우기</span>
+                  <span>×7</span>
+                </span>
+                <span class="shop-item-pill">
+                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+                  <span data-i18n="hintGear">기어 표시하기</span>
+                  <span>×3</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-buy-product="eraserPack" class="wood-btn shop-buy-btn">
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span>10</span>
+            <span>·</span>
+            <span data-i18n="buy">구매</span>
+          </button>
+        </article>
+      </div>
+
+      <!-- Bundles Section -->
+      <div class="shop-section">
+        <h3 class="shop-section-title" data-i18n="shopBundles">번들 상품</h3>
+        <div class="shop-bundle-grid">
+          <article class="shop-bundle-card">
+            <div class="shop-bundle-thumb" aria-hidden="true">
+              <img src="assets/shop-eraser-bundle.webp" width="320" height="320" alt="">
+            </div>
+            <h4 class="shop-bundle-title" data-i18n="eraserBundle">지우개 번들</h4>
+            <span class="shop-item-pill">
+              <img class="hint-icon-sm" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+              <span>×6</span>
+            </span>
+            <button type="button" data-buy-product="eraserBundle" class="wood-btn shop-buy-btn">
+              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span>5</span>
+              <span>·</span>
+              <span data-i18n="buy">구매</span>
+            </button>
+          </article>
+
+          <article class="shop-bundle-card">
+            <div class="shop-bundle-thumb" aria-hidden="true">
+              <img src="assets/shop-bulb-bundle.webp" width="320" height="320" alt="">
+            </div>
+            <h4 class="shop-bundle-title" data-i18n="bulbBundle">전구 번들</h4>
+            <span class="shop-item-pill">
+              <img class="hint-icon-sm" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+              <span>×7</span>
+            </span>
+            <button type="button" data-buy-product="bulbBundle" class="wood-btn shop-buy-btn">
+              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span>10</span>
+              <span>·</span>
+              <span data-i18n="buy">구매</span>
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Single Hints Section -->
+      <div class="shop-section">
+        <h3 class="shop-section-title" data-i18n="shopSingles">단품 힌트</h3>
+
+        <div class="shop-card">
+          <div class="shop-card-top">
+            <div class="shop-item-icon" aria-hidden="true">
+              <img src="assets/hint-fake-pin.webp" width="256" height="256" alt="">
+            </div>
+            <div class="shop-card-meta">
+              <div class="shop-card-title-row">
+                <h4 class="shop-card-title" data-i18n="hintFakePin">가짜 핀 지우기</h4>
+                <span id="shopOwnedFakePin" class="hint-count-badge">보유 2개</span>
+              </div>
+              <p class="shop-card-desc" data-i18n="hintFakePinDesc">쓰지 않는 핀 하나를 회색으로 비활성화해 경우의 수를 줄입니다.</p>
+            </div>
+          </div>
+          <button id="buyFakePin" type="button" data-buy-product="fakePin" class="wood-btn shop-buy-btn">
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span>1</span>
+            <span>·</span>
+            <span data-i18n="buy">구매</span>
+          </button>
+        </div>
+
+        <div class="shop-card">
+          <div class="shop-card-top">
+            <div class="shop-item-icon" aria-hidden="true">
+              <img src="assets/hint-gear-reveal.webp" width="256" height="256" alt="">
+            </div>
+            <div class="shop-card-meta">
+              <div class="shop-card-title-row">
+                <h4 class="shop-card-title" data-i18n="hintGear">기어 표시하기</h4>
+                <span id="shopOwnedGearReveal" class="hint-count-badge">보유 2개</span>
+              </div>
+              <p class="shop-card-desc" data-i18n="hintGearDesc">원하는 핀을 선택하면 들어갈 기어 크기를 투명하게 표시합니다. 가짜 핀이면 회색으로 비활성화됩니다.</p>
+            </div>
+          </div>
+          <button id="buyGearReveal" type="button" data-buy-product="gearReveal" class="wood-btn shop-buy-btn">
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span>2</span>
+            <span>·</span>
+            <span data-i18n="buy">구매</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Main Workshop Game Cabinet -->
   <div hidden id="cabinet" class="workshop-shell rounded-2xl overflow-hidden flex flex-col relative">
 
     <!-- Top Wooden HUD Bar -->
-    <header class="wood-bar px-2 py-2 flex items-center justify-between gap-1 relative z-10">
-      <button id="btnMenu" data-label="levels" class="wood-btn w-11 h-11 rounded-xl flex items-center justify-center shrink-0" title="스테이지 선택 (M)" aria-label="스테이지 선택">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-          <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+    <header class="wood-bar px-2 py-1.5 flex items-center justify-between gap-2 relative z-10">
+      <button id="btnBackLevel" type="button" data-label="back" class="wood-btn w-10 h-10 rounded-xl flex items-center justify-center shrink-0" title="돌아가기" aria-label="돌아가기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
         </svg>
       </button>
 
       <!-- Center Level Pill -->
-      <div class="flex items-center gap-1 min-w-0 flex-1 justify-center">
-        <button id="btnPrev" data-label="previous" class="wood-btn-dark w-11 h-11 rounded-xl flex items-center justify-center shrink-0" title="이전 레벨 (←)" aria-label="이전 레벨">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="text-center min-w-0 px-1 flex-1">
-          <div id="hudChapter" class="text-[11px] font-bold tracking-wider text-amber-300/95 leading-tight truncate">대패 · 01</div>
-          <div id="hudTitle" class="text-sm font-extrabold text-[#fff6e5] leading-tight truncate">첫 번째 맞물림</div>
-        </div>
-        <button id="btnNext" data-label="next" class="wood-btn-dark w-11 h-11 rounded-xl flex items-center justify-center shrink-0" title="다음 레벨 (→)" aria-label="다음 레벨">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
+      <div class="text-center min-w-0 px-1 flex-1">
+        <div id="hudChapter" class="text-[11px] font-bold tracking-wider text-amber-300/95 leading-tight truncate">대패 · 01</div>
+        <div id="hudTitle" class="text-sm font-extrabold text-[#fff6e5] leading-tight truncate">첫 번째 맞물림</div>
       </div>
 
       <button id="btnOptions" class="wood-btn-dark rounded-lg settings-icon shrink-0" aria-label="옵션" data-label="settings">
-        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="m9.8 3-.5 2.2a7 7 0 0 0-1.5.9l-2.2-.7-2 3.4 1.7 1.6a8 8 0 0 0 0 1.9l-1.7 1.6 2 3.4 2.2-.7a7 7 0 0 0 1.5.9l.5 2.2h4l.5-2.2a7 7 0 0 0 1.5-.9l2.2.7 2-3.4-1.7-1.6a8 8 0 0 0 0-1.9L20 8.8l-2-3.4-2.2.7a7 7 0 0 0-1.5-.9L13.8 3z"/>
           <circle cx="11.8" cy="11.4" r="3"/>
         </svg>
@@ -422,26 +1360,46 @@
       </div>
       <div id="bulbRack" class="flex items-center justify-center gap-2 min-h-[36px]" aria-hidden="true"></div>
       <div class="flex items-center gap-1 shrink-0">
-        <button id="btnHint" data-label="hint" class="wood-btn-dark w-11 h-11 rounded-lg flex items-center justify-center" title="힌트 (H)" aria-label="힌트">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18h6"/><path d="M10 22h4"/>
-            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
-          </svg>
-        </button>
-        <button id="btnReset" data-label="reset" class="wood-btn-dark w-11 h-11 rounded-lg flex items-center justify-center" title="다시 배치 (R)" aria-label="리셋">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <button id="btnReset" data-label="reset" class="wood-btn-dark rounded-lg flex items-center justify-center" title="다시 배치 (R)" aria-label="리셋">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>
           </svg>
         </button>
-        <button id="btnUndo" data-label="undo" class="wood-btn-dark px-2.5 h-9 rounded-lg text-xs font-bold flex items-center gap-1" title="실행 취소 (Z)" aria-label="되돌리기">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        <button id="btnUndo" data-label="undo" class="wood-btn-dark rounded-lg text-xs font-bold flex items-center justify-center" title="실행 취소 (Z)" aria-label="되돌리기">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
         </button>
       </div>
     </div>
 
+    <!-- Hint & Gem Bar -->
+    <div class="hint-toolbar relative z-10">
+      <button id="btnHintFakePin" type="button" class="wood-btn-dark hint-btn" data-label="hintFakePin">
+        <span class="hint-btn-label">
+          <img class="hint-icon-lg" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+          <span data-i18n="hintFakePin">가짜 핀 지우기</span>
+        </span>
+        <span class="hint-count-badge" data-hint-count="fakePin">2</span>
+      </button>
+      <button id="btnHintGear" type="button" class="wood-btn-dark hint-btn" data-label="hintGear" aria-pressed="false">
+        <span class="hint-btn-label">
+          <img class="hint-icon-lg" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+          <span data-i18n="hintGear">기어 표시하기</span>
+        </span>
+        <span class="hint-count-badge" data-hint-count="gearReveal">2</span>
+      </button>
+      <button id="btnOpenShopInGame" type="button" class="gem-pill gem-pill-btn shrink-0" data-label="hintShop" title="힌트 상점">
+        <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
+          <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
+        </svg>
+        <span data-gem-count>10</span>
+        <span aria-hidden="true" style="color:#7dd3fc" class="font-extrabold">+</span>
+      </button>
+    </div>
+
     <!-- Main Interactive Canvas (Board + Bottom Wooden Tray combined for seamless drag!) -->
     <div class="relative w-full">
-      <canvas id="gameCanvas" width="380" height="560"></canvas>
+      <canvas id="gameCanvas" width="380" height="614" style="aspect-ratio: 380 / 614;"></canvas>
 
       <!-- Floating Toast for Jam / Direction Warning -->
       <div id="boardToast" role="status" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-bold shadow-lg opacity-0 transition-opacity duration-200 whitespace-nowrap z-20"></div>
@@ -454,10 +1412,10 @@
               <polyline points="20 6 9 17 4 12"/>
             </svg>
           </div>
-          <div>
-              <h2 id="clearTitle" class="text-xl font-extrabold text-[#fff7e6] mt-0.5">Lv.1 수리 완료</h2>
+          <div class="space-y-1.5">
+            <h2 id="clearTitle" class="text-xl font-extrabold text-[#fff7e6]">01 · 첫 번째 맞물림</h2>
+            <div class="clear-done-pill" data-i18n="repaired">수리 완료</div>
           </div>
-          <div id="clearStars" class="flex items-center justify-center gap-2 text-2xl"></div>
           <div class="grid grid-cols-2 gap-2 text-xs bg-black/25 rounded-xl p-2.5 border border-amber-700/35">
             <div>
               <div class="text-amber-200/70" data-i18n="moves">배치 횟수</div>
@@ -469,9 +1427,22 @@
             </div>
           </div>
           <button id="levelHeart" hidden class="wood-btn-dark heart-button rounded-lg" type="button" aria-pressed="false" data-label="heart">♡</button>
+          <div class="clear-actions">
+            <button id="btnClearReplay" type="button" data-i18n="replay" class="wood-btn-dark">다시 하기</button>
+            <button id="btnClearNext" type="button" data-i18n="next" class="wood-btn">다음</button>
+            <button id="btnClearHome" type="button" data-i18n="home" class="wood-btn-dark">메인</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Give Up & Leave Confirmation Popup -->
+      <div id="leaveOverlay" class="hidden absolute inset-0 modal-backdrop z-40 flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+        <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-4">
+          <h2 id="leaveTitle" class="text-xl font-extrabold text-[#fff7e6]" data-i18n="giveUpLeave">포기하고 나가기</h2>
+          <p class="text-xs leading-snug text-amber-100/75" data-i18n="leaveConfirm">현재 진행 중인 레벨을 포기하고 나가시겠습니까?</p>
           <div class="flex items-center gap-2 pt-1">
-            <button id="btnClearReplay" data-i18n="replay" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">다시 하기</button>
-            <button id="btnClearNext" class="wood-btn flex-[1.5] h-11 rounded-xl text-sm font-extrabold">다음 레벨 →</button>
+            <button id="btnLeaveCancel" type="button" data-i18n="keepPlaying" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">계속하기</button>
+            <button id="btnLeaveConfirm" type="button" data-i18n="giveUpLeave" class="wood-btn flex-1 h-11 rounded-xl text-sm font-extrabold">포기하고 나가기</button>
           </div>
         </div>
       </div>
@@ -608,6 +1579,8 @@
     // =========================================================================
     const LOGICAL_W = 380;
     const BOARD_H = 430;
+    const TRAY_H = 184;
+    const LOGICAL_H = BOARD_H + TRAY_H;
 
     const RAD = { S: 24, M: 36, L: 48, XL: 60 };
     const TEETH = { S: 8, M: 12, L: 16, XL: 20 };
@@ -1363,18 +2336,34 @@
     // =========================================================================
     // 4. INFINITE PROCEDURAL PUZZLE GENERATOR (Self-Verified!)
     // =========================================================================
+    function makeSeededRng(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      let a = h >>> 0;
+      return () => {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
     function generateInfiniteLevel(difficulty = 'normal', seedIdx = 1) {
       const cfg = difficulty === 'easy'
-        ? { movable: 3, targets: 2, sizes: ['S', 'M', 'L'], reqDir: false }
+        ? { movable: 3, targets: 2, sizes: ['S', 'M', 'L'], reqDir: false, decoyMin: 0, decoyMax: 0 }
         : difficulty === 'hard'
-        ? { movable: 5, targets: 3, sizes: ['S', 'M', 'L', 'XL'], reqDir: true }
-        : { movable: 4, targets: 2, sizes: ['S', 'M', 'L', 'XL'], reqDir: false };
+        ? { movable: 5, targets: 3, sizes: ['S', 'M', 'L', 'XL'], reqDir: true, decoyMin: 3, decoyMax: 5 }
+        : { movable: 4, targets: 2, sizes: ['S', 'M', 'L', 'XL'], reqDir: false, decoyMin: 2, decoyMax: 3 };
 
-      const randSize = () => cfg.sizes[Math.floor(Math.random() * cfg.sizes.length)];
+      const rng = makeSeededRng(`gearix-inf-${difficulty}-${seedIdx}`);
+      const randSize = () => cfg.sizes[Math.floor(rng() * cfg.sizes.length)];
 
-      for (let attempt = 0; attempt < 250; attempt++) {
+      for (let attempt = 0; attempt < 300; attempt++) {
         const nodes = [];
-        const motorSize = ['S', 'M'][Math.floor(Math.random() * 2)];
+        const motorSize = ['S', 'M'][Math.floor(rng() * 2)];
         nodes.push({ x: 190, y: 260, size: motorSize, role: 'motor', dir: 1 });
 
         let ok = true;
@@ -1383,10 +2372,10 @@
         for (let i = 0; i < totalMovable; i++) {
           let placed = false;
           for (let tries = 0; tries < 45; tries++) {
-            const parentIdx = i === 0 ? 0 : Math.floor(Math.random() * nodes.length);
+            const parentIdx = i === 0 ? 0 : Math.floor(rng() * nodes.length);
             const parent = nodes[parentIdx];
             const sz = randSize();
-            const deg = Math.floor(Math.random() * 360);
+            const deg = Math.floor(rng() * 360);
             const pos = polar(parent, RAD[parent.size] + RAD[sz], deg);
             if (pos.x < 48 || pos.x > LOGICAL_W - 48 || pos.y < 48 || pos.y > BOARD_H - 48) continue;
             // Ensure no overlap AND no unintended extra mesh (keep clean tree)
@@ -1417,8 +2406,8 @@
           const pIdx = targetParents[t % targetParents.length];
           const parent = nodes[pIdx];
           for (let tries = 0; tries < 50; tries++) {
-            const sz = ['S', 'M'][Math.floor(Math.random() * 2)];
-            const deg = Math.floor(Math.random() * 360);
+            const sz = ['S', 'M'][Math.floor(rng() * 2)];
+            const deg = Math.floor(rng() * 360);
             const pos = polar(parent, RAD[parent.size] + RAD[sz], deg);
             if (pos.x < 38 || pos.x > LOGICAL_W - 38 || pos.y < 38 || pos.y > BOARD_H - 38) continue;
             let clash = false;
@@ -1457,13 +2446,8 @@
             tray.push(n.size);
           }
         });
-        // Shuffle tray
-        for (let i = tray.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [tray[i], tray[j]] = [tray[j], tray[i]];
-        }
         const lv = centerLevel({
-          id: 100 + seedIdx,
+          id: `inf-${difficulty}-${seedIdx}`,
           chapter: 'Infinite',
           number: seedIdx,
           infiniteDiff: difficulty,
@@ -1472,20 +2456,87 @@
           solution,
         });
 
-        // Verify with physics engine
+        // Verify real solution before adding decoys
         const solMap = {};
         lv.solution.forEach(s => { solMap[s.peg] = s.size; });
         const simInit = evaluatePhysics(lv, {});
         const simSol = evaluatePhysics(lv, solMap);
-        if (!simInit.solved && simSol.solved && !simSol.anyJam && simSol.oob === 0) {
-          return lv;
+        if (simInit.solved || !simSol.solved || simSol.anyJam || simSol.oob !== 0) continue;
+
+        // Add fake pins + unused gears for Normal (2-3) and Hard (3-5)
+        if (cfg.decoyMax > 0) {
+          const totalDecoys = cfg.decoyMin + Math.floor(rng() * (cfg.decoyMax - cfg.decoyMin + 1));
+          const minPins = Math.max(1, totalDecoys - 3);
+          const maxPins = Math.min(3, totalDecoys - 1);
+          const targetFakePins = minPins + Math.floor(rng() * (maxPins - minPins + 1));
+          const targetUnusedGears = totalDecoys - targetFakePins;
+
+          const occupied = lv.pegs.map((peg, idx) => {
+            const sz = peg.fixed?.size ?? solMap[idx];
+            return {
+              x: peg.x,
+              y: peg.y,
+              size: sz,
+              clearance: Math.max(46, sz ? gearOuterRadius(sz) + 14 : 46),
+            };
+          });
+          const fakePegs = [];
+          for (let f = 0; f < targetFakePins; f++) {
+            let placedFake = false;
+            for (let tries = 0; tries < 90; tries++) {
+              let pos;
+              if (tries < 55) {
+                const anchor = occupied[Math.floor(rng() * occupied.length)];
+                const decoySz = randSize();
+                const deg = Math.floor(rng() * 360);
+                pos = polar(anchor, RAD[anchor.size] + RAD[decoySz], deg);
+              } else {
+                pos = {
+                  x: 36 + rng() * (LOGICAL_W - 72),
+                  y: 36 + rng() * (BOARD_H - 72),
+                };
+              }
+              if (pos.x < 34 || pos.x > LOGICAL_W - 34 || pos.y < 34 || pos.y > BOARD_H - 34) continue;
+              if (!occupied.every(o => dist(pos, o) >= o.clearance)) continue;
+              if (!fakePegs.every(fp => dist(pos, fp) >= 46)) continue;
+              fakePegs.push({ x: Math.round(pos.x), y: Math.round(pos.y) });
+              placedFake = true;
+              break;
+            }
+            if (!placedFake) break;
+          }
+          if (fakePegs.length < targetFakePins) continue;
+          lv.pegs.push(...fakePegs);
+          for (let g = 0; g < targetUnusedGears; g++) {
+            lv.tray.push(randSize());
+          }
         }
+
+        // Shuffle tray deterministically
+        for (let i = lv.tray.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [lv.tray[i], lv.tray[j]] = [lv.tray[j], lv.tray[i]];
+        }
+        return lv;
       }
       // Reuse a verified layout if random attempts fail.
-      return {
-        ...CAMPAIGN_LEVELS[9], id: 100 + seedIdx, chapter: 'Infinite',
-        number: seedIdx, infiniteDiff: difficulty,
+      const fallback = {
+        ...CAMPAIGN_LEVELS[9],
+        id: `inf-${difficulty}-${seedIdx}`,
+        chapter: 'Infinite',
+        number: seedIdx,
+        infiniteDiff: difficulty,
+        pegs: CAMPAIGN_LEVELS[9].pegs.map(p => ({ ...p })),
+        tray: [...CAMPAIGN_LEVELS[9].tray],
+        solution: CAMPAIGN_LEVELS[9].solution.map(s => ({ ...s })),
       };
+      if (cfg.decoyMax > 0) {
+        const fakeCount = fallback.pegs.filter((p, idx) => !p.fixed && !fallback.solution.some(s => s.peg === idx)).length;
+        const unusedCount = fallback.tray.length - fallback.solution.length;
+        const needed = Math.max(0, cfg.decoyMin - (fakeCount + unusedCount));
+        for (let g = 0; g < needed; g++) fallback.tray.push(randSize());
+      }
+      return fallback;
     }
 
     // =========================================================================
@@ -1666,14 +2717,147 @@
     // 6. GAME STATE & PERSISTENCE
     // =========================================================================
     const STORAGE_KEY = 'fixit_gear_puzzle_save_v1';
-    let saveData = { cleared: {}, lastLevelId: 1 };
+    const SHOP_PRODUCTS = {
+      eraserPack:   { cost: 10, fakePin: 7,  gearReveal: 3  },
+      bulbPack:     { cost: 15, fakePin: 5,  gearReveal: 7  },
+      toolboxPack:  { cost: 20, fakePin: 10, gearReveal: 10 },
+      eraserBundle: { cost: 5,  fakePin: 6,  gearReveal: 0  },
+      bulbBundle:   { cost: 10, fakePin: 0,  gearReveal: 7  },
+      fakePin:      { cost: 1,  fakePin: 1,  gearReveal: 0  },
+      gearReveal:   { cost: 2,  fakePin: 0,  gearReveal: 1  },
+    };
+    const INF_PACK_SIZE = 50;
+    const INF_FREE_PACKS = 2; // First 2 packages (100 levels) free per difficulty
+    const INF_PACK_UNLOCK_COST = 5;
+    const INF_DIFFICULTIES = [
+      { id: 'easy',   gears: 3, bulbs: 2, rule: 'S–L',        packKeys: ['infEasy1', 'infEasy2', 'infEasy3', 'infEasy4'] },
+      { id: 'normal', gears: 4, bulbs: 2, rule: 'XL · +2~3',  packKeys: ['infNormal1', 'infNormal2', 'infNormal3', 'infNormal4'] },
+      { id: 'hard',   gears: 5, bulbs: 3, rule: '↻ · +3~5',   packKeys: ['infHard1', 'infHard2', 'infHard3', 'infHard4'] },
+    ];
+    let saveData = {
+      cleared: {},
+      infiniteCleared: {},
+      unlockedInfPacks: {},
+      lastLevelId: 1,
+      gems: 10,
+      hints: { fakePin: 2, gearReveal: 2 },
+      levelHints: {},
+    };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) saveData = Object.assign(saveData, JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        saveData = Object.assign(saveData, parsed);
+        if (!Number.isFinite(saveData.gems) || saveData.gems < 0) saveData.gems = 10;
+        else saveData.gems = Math.floor(saveData.gems);
+        saveData.hints = {
+          fakePin: Number.isFinite(parsed?.hints?.fakePin) && parsed.hints.fakePin >= 0 ? Math.floor(parsed.hints.fakePin) : 2,
+          gearReveal: Number.isFinite(parsed?.hints?.gearReveal) && parsed.hints.gearReveal >= 0 ? Math.floor(parsed.hints.gearReveal) : 2,
+        };
+        if (!saveData.levelHints || typeof saveData.levelHints !== 'object' || Array.isArray(saveData.levelHints)) {
+          saveData.levelHints = {};
+        }
+        if (!saveData.infiniteCleared || typeof saveData.infiniteCleared !== 'object' || Array.isArray(saveData.infiniteCleared)) {
+          saveData.infiniteCleared = {};
+        }
+        if (!saveData.unlockedInfPacks || typeof saveData.unlockedInfPacks !== 'object' || Array.isArray(saveData.unlockedInfPacks)) {
+          saveData.unlockedInfPacks = {};
+        }
+      }
     } catch (_) {}
 
     function persistSave() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (_) {}
+    }
+
+    function infiniteLevelKey(diff, num) {
+      return `${diff}:${num}`;
+    }
+
+    function isInfPackUnlocked(diff, packIdx) {
+      return packIdx < INF_FREE_PACKS || Boolean(saveData.unlockedInfPacks[`${diff}:${packIdx}`]);
+    }
+
+    function infinitePackTitle(diff, packIdx) {
+      const meta = INF_DIFFICULTIES.find(d => d.id === diff);
+      if (meta && packIdx < meta.packKeys.length) return tr(meta.packKeys[packIdx]);
+      return tr('infPackExtra', { n: packIdx + 1 });
+    }
+
+    function levelHintKey(level) {
+      if (!level) return null;
+      if (isCampaign(level)) return `campaign:${level.id}`;
+      if (level.chapter === 'Infinite' && level.infiniteDiff && level.number) {
+        return `infinite:${level.infiniteDiff}:${level.number}`;
+      }
+      if (level.chapter === 'Custom' && !level.test && level.id) return `custom:${level.id}`;
+      return null;
+    }
+
+    function saveLevelHints(level) {
+      if (!level) return;
+      const disabled = [];
+      let disabledRandom = 0;
+      for (const pegIdx of disabledFakePegs) {
+        const peg = level.pegs[pegIdx];
+        if (!peg || peg.fixed) continue;
+        if (peg.generated) disabledRandom++;
+        else disabled.push(pegIdx);
+      }
+      disabled.sort((a, b) => a - b);
+      const revealed = {};
+      for (const [pegIdx, size] of revealedGears.entries()) {
+        const peg = level.pegs[pegIdx];
+        if (peg && !peg.fixed && !peg.generated) revealed[pegIdx] = size;
+      }
+      const record = { disabled, disabledRandom, revealed };
+      const key = levelHintKey(level);
+      if (key) {
+        if (disabled.length || disabledRandom || Object.keys(revealed).length) {
+          saveData.levelHints[key] = record;
+        } else {
+          delete saveData.levelHints[key];
+        }
+        persistSave();
+      }
+    }
+
+    function restoreLevelHints(level) {
+      disabledFakePegs = new Set();
+      revealedGears = new Map();
+      if (!level) return;
+      const key = levelHintKey(level);
+      const record = key ? saveData.levelHints[key] : null;
+      if (!record || typeof record !== 'object') return;
+
+      const solutionMap = new Map(level.solution.map(s => [s.peg, s.size]));
+      if (Array.isArray(record.disabled)) {
+        for (const idx of record.disabled) {
+          const peg = level.pegs[idx];
+          if (Number.isInteger(idx) && peg && !peg.fixed && !peg.generated && !solutionMap.has(idx)) {
+            disabledFakePegs.add(idx);
+          }
+        }
+      }
+      if (Number.isInteger(record.disabledRandom) && record.disabledRandom > 0) {
+        let left = record.disabledRandom;
+        level.pegs.forEach((peg, idx) => {
+          if (left > 0 && peg.generated && !disabledFakePegs.has(idx)) {
+            disabledFakePegs.add(idx);
+            left--;
+          }
+        });
+      }
+      if (record.revealed && typeof record.revealed === 'object') {
+        for (const [idxStr, size] of Object.entries(record.revealed)) {
+          const idx = Number(idxStr);
+          const peg = level.pegs[idx];
+          if (Number.isInteger(idx) && peg && !peg.fixed && !peg.generated && !disabledFakePegs.has(idx) && solutionMap.get(idx) === size) {
+            revealedGears.set(idx, size);
+          }
+        }
+      }
+      hintsUsed = disabledFakePegs.size + revealedGears.size;
     }
 
     const OPTIONS_KEY = 'gearix_options_v1';
@@ -1704,7 +2888,10 @@
 
     function levelTitle(level) {
       if (level.chapter === 'Custom') return level.title;
-      if (level.chapter === 'Infinite') return tr(level.infiniteDiff);
+      if (level.chapter === 'Infinite') {
+        const packIdx = Math.floor((Math.max(1, level.number) - 1) / INF_PACK_SIZE);
+        return infinitePackTitle(level.infiniteDiff, packIdx);
+      }
       return locales[settings.language].levels[level.id - 1];
     }
 
@@ -1725,7 +2912,9 @@
     let levelCleared = false;
     let clearTimer = 0;
     let solvedSeconds = 0;
-    let hintTarget = null;    // { pegIdx, size }
+    let disabledFakePegs = new Set(); // Fake pegs greyed out by hint
+    let revealedGears = new Map();    // pegIdx -> size revealed by Show Gear hint
+    let activeHintMode = null;        // null | 'gearReveal'
     let selectedItemId = null; // For tap-to-place convenience
     let hasInteractedLv1 = false;
 
@@ -1735,10 +2924,11 @@
     let rejectFlash = null;   // { x, y, r, conflicts, ttl }
     let particles = [];
     let toastTimeout = null;
+    let shopStatusTimeout = null;
     let prevLitCount = 0;
     let prevJam = false;
 
-    let logicalHeight = BOARD_H;
+    let logicalHeight = LOGICAL_H;
 
     // =========================================================================
     // 7. DOM ELEMENTS
@@ -1752,14 +2942,23 @@
     const statusBadge = document.getElementById('statusBadge');
     const boardToast = document.getElementById('boardToast');
     const clearOverlay = document.getElementById('clearOverlay');
+    const leaveOverlay = document.getElementById('leaveOverlay');
     const clearTitle = document.getElementById('clearTitle');
-    const clearStars = document.getElementById('clearStars');
     const clearMoves = document.getElementById('clearMoves');
     const clearTime = document.getElementById('clearTime');
-    const stageModal = document.getElementById('stageModal');
-    const modalBody = document.getElementById('modalBody');
-    const modalProgress = document.getElementById('modalProgress');
+    const stageScene = document.getElementById('stageScene');
+    const stageBody = document.getElementById('stageBody');
+    const stageProgress = document.getElementById('stageProgress');
     const stageProgressBar = document.getElementById('stageProgressBar');
+    const btnStageBack = document.getElementById('btnStageBack');
+    const shopScene = document.getElementById('shopScene');
+    const shopStatus = document.getElementById('shopStatus');
+    const shopOwnedFakePin = document.getElementById('shopOwnedFakePin');
+    const shopOwnedGearReveal = document.getElementById('shopOwnedGearReveal');
+    const buyFakePinBtn = document.getElementById('buyFakePin');
+    const buyGearRevealBtn = document.getElementById('buyGearReveal');
+    const btnHintFakePin = document.getElementById('btnHintFakePin');
+    const btnHintGear = document.getElementById('btnHintGear');
 
     // =========================================================================
     // 8. TRAY LAYOUT & LEVEL STATE
@@ -1787,39 +2986,66 @@
     }
 
     function computeTraySlots() {
-      const padding = 10;
+      const paddingX = 8;
+      const paddingTop = 10;
       const gap = 10;
-      let top = BOARD_H + padding;
+      const slotPad = 4;
+      const rowGap = 4;
+      const maxRowWidth = LOGICAL_W - paddingX * 2;
+      const rows = [];
       let row = [];
       let rowWidth = 0;
-      let rowRadius = 0;
-
-      function finishRow() {
-        let left = (LOGICAL_W - rowWidth) / 2;
-        for (const stack of row) {
-          const radius = gearOuterRadius(stack.size) + 6;
-          stack.slotX = left + radius;
-          stack.slotY = top + rowRadius;
-          left += radius * 2 + gap;
-        }
-        top += Math.ceil(rowRadius * 2) + gap;
-      }
 
       for (const stack of trayStacks) {
-        const radius = gearOuterRadius(stack.size) + 6;
-        if (row.length && rowWidth + gap + radius * 2 > LOGICAL_W - padding * 2) {
-          finishRow();
+        const radius = gearOuterRadius(stack.size) + slotPad;
+        if (row.length && rowWidth + gap + radius * 2 > maxRowWidth) {
+          rows.push({stacks: row, width: rowWidth});
           row = [];
           rowWidth = 0;
-          rowRadius = 0;
         }
         rowWidth += (row.length ? gap : 0) + radius * 2;
-        rowRadius = Math.max(rowRadius, radius);
         row.push(stack);
       }
-      if (row.length) finishRow();
-      logicalHeight = top;
-      canvas.style.aspectRatio = `${LOGICAL_W} / ${logicalHeight}`;
+      if (row.length) rows.push({stacks: row, width: rowWidth});
+
+      for (const entry of rows) {
+        let left = (LOGICAL_W - entry.width) / 2;
+        for (const stack of entry.stacks) {
+          const radius = gearOuterRadius(stack.size) + slotPad;
+          stack.slotX = left + radius;
+          left += radius * 2 + gap;
+        }
+      }
+
+      if (rows.length === 1) {
+        const stacks = rows[0].stacks;
+        const maxRadius = Math.max(...stacks.map(s => gearOuterRadius(s.size) + slotPad));
+        const rowTop = BOARD_H + Math.max(paddingTop, (TRAY_H - maxRadius * 2) / 2);
+        for (const stack of stacks) {
+          stack.slotY = rowTop + gearOuterRadius(stack.size) + slotPad;
+        }
+      } else if (rows.length > 1) {
+        const placed = [];
+        for (let r = 0; r < rows.length; r++) {
+          for (const stack of rows[r].stacks) {
+            const radius = gearOuterRadius(stack.size) + slotPad;
+            let y = BOARD_H + paddingTop + radius;
+            for (const prev of placed) {
+              const prevRadius = gearOuterRadius(prev.size) + slotPad;
+              const minDist = prevRadius + radius + rowGap;
+              const dx = stack.slotX - prev.slotX;
+              if (Math.abs(dx) < minDist) {
+                y = Math.max(y, prev.slotY + Math.sqrt(minDist * minDist - dx * dx));
+              }
+            }
+            stack.slotY = y;
+          }
+          placed.push(...rows[r].stacks);
+        }
+      }
+
+      logicalHeight = LOGICAL_H;
+      canvas.style.aspectRatio = `${LOGICAL_W} / ${LOGICAL_H}`;
     }
 
     function randomPinLayouts(level) {
@@ -1849,17 +3075,153 @@
       return layouts;
     }
 
+    const lastBoardPose = new Map();
+
+    function rigidPoseBounds(basePegs, margins, cx, cy, angle) {
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const rotated = basePegs.map(peg => {
+        const dx = peg.x - cx;
+        const dy = peg.y - cy;
+        return {
+          x: dx * cos - dy * sin,
+          y: dx * sin + dy * cos,
+        };
+      });
+      let minTx = -Infinity;
+      let maxTx = Infinity;
+      let minTy = -Infinity;
+      let maxTy = Infinity;
+      for (let i = 0; i < rotated.length; i++) {
+        const m = margins[i];
+        minTx = Math.max(minTx, m - rotated[i].x);
+        maxTx = Math.min(maxTx, LOGICAL_W - m - rotated[i].x);
+        minTy = Math.max(minTy, m - rotated[i].y);
+        maxTy = Math.min(maxTy, BOARD_H - m - rotated[i].y);
+      }
+      if (minTx > maxTx || minTy > maxTy) return null;
+      return {angle, rotated, minTx, maxTx, minTy, maxTy};
+    }
+
+    function randomizeBoardPose(level, basePegs, prevPegs) {
+      const solutionSizes = Object.fromEntries(level.solution.map(step => [step.peg, step.size]));
+      const margins = basePegs.map((peg, index) => {
+        const size = peg.fixed?.size ?? solutionSizes[index];
+        const origEdge = Math.min(peg.x, LOGICAL_W - peg.x, peg.y, BOARD_H - peg.y);
+        const preferred = size ? gearOuterRadius(size) : 14;
+        const minimum = size ? RAD[size] + 4.01 : 4;
+        return Math.max(minimum, Math.min(preferred, origEdge));
+      });
+      const cx = basePegs.reduce((sum, peg) => sum + peg.x, 0) / basePegs.length;
+      const cy = basePegs.reduce((sum, peg) => sum + peg.y, 0) / basePegs.length;
+
+      const angleSteps = 72;
+      const stepRad = (Math.PI * 2) / angleSteps;
+      const phase = Math.random() * stepRad;
+      const feasible = [];
+      for (let k = 0; k < angleSteps; k++) {
+        const bounds = rigidPoseBounds(basePegs, margins, cx, cy, phase + k * stepRad);
+        if (bounds) feasible.push(bounds);
+      }
+      if (feasible.length < 8) {
+        for (const cardinal of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
+          const bounds = rigidPoseBounds(basePegs, margins, cx, cy, cardinal);
+          if (bounds) feasible.push(bounds);
+        }
+      }
+
+      const candidates = [];
+      if (feasible.length) {
+        const maxAttempts = 48;
+        const targetCandidates = 12;
+        for (let attempt = 0; attempt < maxAttempts && candidates.length < targetCandidates; attempt++) {
+          const b = feasible[Math.floor(Math.random() * feasible.length)];
+          const tx = b.minTx + Math.random() * (b.maxTx - b.minTx);
+          const ty = b.minTy + Math.random() * (b.maxTy - b.minTy);
+          const pegs = basePegs.map((peg, i) => ({
+            ...peg,
+            x: b.rotated[i].x + tx,
+            y: b.rotated[i].y + ty,
+          }));
+          const layouts = randomPinLayouts({...level, pegs});
+          if (layouts.length) candidates.push({pegs, layouts});
+        }
+      }
+
+      if (!candidates.length) {
+        const pegs = basePegs.map(peg => ({...peg}));
+        return {pegs, layouts: randomPinLayouts({...level, pegs})};
+      }
+
+      if (prevPegs && prevPegs.length === basePegs.length && candidates.length > 1) {
+        const scored = candidates.map(candidate => {
+          let totalShift = 0;
+          for (let i = 0; i < basePegs.length; i++) {
+            totalShift += Math.hypot(candidate.pegs[i].x - prevPegs[i].x, candidate.pegs[i].y - prevPegs[i].y);
+          }
+          return {...candidate, delta: totalShift / basePegs.length};
+        });
+        const fresh = scored.filter(c => c.delta >= 40);
+        if (fresh.length) return fresh[Math.floor(Math.random() * fresh.length)];
+        scored.sort((a, b) => b.delta - a.delta);
+        return scored[0];
+      }
+
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function jitterRandomPins(level, basePegs, selectedSites) {
+      const spacing = 48;
+      const margin = 34;
+      const maxJitter = 16;
+      const sizes = Object.fromEntries(level.solution.map(step => [step.peg, step.size]));
+      const occupied = basePegs.map((peg, index) => {
+        const size = peg.fixed?.size ?? sizes[index];
+        const clearance = Math.max(spacing, size ? gearOuterRadius(size) + 15 : 0);
+        return {x: peg.x, y: peg.y, clearance};
+      });
+      const result = selectedSites.map(site => ({...site}));
+      for (let i = 0; i < result.length; i++) {
+        for (let tries = 0; tries < 12; tries++) {
+          const ang = Math.random() * Math.PI * 2;
+          const offset = Math.random() * maxJitter;
+          const nx = result[i].x + Math.cos(ang) * offset;
+          const ny = result[i].y + Math.sin(ang) * offset;
+          if (nx < margin || nx > LOGICAL_W - margin || ny < margin || ny > BOARD_H - margin) continue;
+          if (!occupied.every(peg => Math.hypot(peg.x - nx, peg.y - ny) >= peg.clearance)) continue;
+          let clearOfPins = true;
+          for (let j = 0; j < result.length; j++) {
+            if (j !== i && Math.hypot(result[j].x - nx, result[j].y - ny) < spacing) {
+              clearOfPins = false;
+              break;
+            }
+          }
+          if (clearOfPins) {
+            result[i] = {x: nx, y: ny, generated: true};
+            break;
+          }
+        }
+      }
+      return result;
+    }
+
     function populateRandomPins(level) {
       if (!level.randomPins) return level;
-      const pegs = level.pegs.filter(peg => !peg.generated);
-      const layouts = randomPinLayouts({...level, pegs});
-      if (!layouts.length) return {...level, pegs};
-      const sites = layouts[Math.floor(Math.random() * layouts.length)];
+      const basePegs = (level.basePegs ?? level.pegs.filter(peg => !peg.generated)).map(peg => ({...peg}));
+      const poseKey = level.id ? `${level.chapter || ''}:${level.id}` : (level.test ? 'Custom:test' : null);
+      const prevPegs = level.basePegs
+        ? level.pegs.filter(peg => !peg.generated)
+        : (poseKey ? lastBoardPose.get(poseKey) ?? null : null);
+      const {pegs, layouts} = randomizeBoardPose(level, basePegs, prevPegs);
+      if (poseKey) lastBoardPose.set(poseKey, pegs);
+      if (!layouts.length) return {...level, basePegs, pegs};
+      const sites = layouts[Math.floor(Math.random() * layouts.length)].map(site => ({...site}));
       for (let i = 0; i < level.randomPins; i++) {
         const j = i + Math.floor(Math.random() * (sites.length - i));
         [sites[i], sites[j]] = [sites[j], sites[i]];
       }
-      return {...level, pegs: [...pegs, ...sites.slice(0, level.randomPins)]};
+      const chosen = jitterRandomPins(level, pegs, sites.slice(0, level.randomPins));
+      return {...level, basePegs, pegs: [...pegs, ...chosen]};
     }
 
     function loadLevel(levelObj) {
@@ -1875,13 +3237,15 @@
       levelStartTime = performance.now();
       levelCleared = false;
       clearTimer = 0;
-      hintTarget = null;
+      restoreLevelHints(currentLevel);
+      activeHintMode = null;
       selectedItemId = null;
       drag = null;
       scrollTouch = null;
       rejectFlash = null;
       particles = [];
       clearOverlay.classList.add('hidden');
+      leaveOverlay.classList.add('hidden');
       hideToast();
 
       const extraGears = Array.from({length: currentLevel.randomGears ?? 0},
@@ -1900,10 +3264,14 @@
       if (isCampaign(currentLevel)) {
         saveData.lastLevelId = currentLevel.id;
         persistSave();
+      } else if (currentLevel.chapter === 'Infinite') {
+        infiniteDiff = currentLevel.infiniteDiff || 'normal';
+        infiniteCounter = currentLevel.number || 1;
       }
 
       recomputePhysics(true);
       updateHud();
+      updateInventoryUI();
     }
 
     function loadLevelById(id) {
@@ -1941,39 +3309,33 @@
         levelCleared = true;
         clearTimer = 0.55;
         solvedSeconds = Math.max(1, Math.round((performance.now() - levelStartTime) / 1000));
-        hintTarget = null;
+        activeHintMode = null;
         selectedItemId = null;
         sfx.win();
         for (const t of physics.targets) {
           spawnSparks(t.x, t.y, '#ffd84d', 26);
         }
         if (isCampaign(currentLevel)) {
-          const stars = calcStars();
-          const prev = saveData.cleared[currentLevel.id] || 0;
-          saveData.cleared[currentLevel.id] = Math.max(prev, stars);
+          saveData.cleared[currentLevel.id] = 1;
+          saveData.lastLevelId = Math.min(CAMPAIGN_LEVELS.length, currentLevel.id + 1);
+          persistSave();
+        } else if (currentLevel.chapter === 'Infinite' && currentLevel.infiniteDiff && currentLevel.number) {
+          saveData.infiniteCleared[infiniteLevelKey(currentLevel.infiniteDiff, currentLevel.number)] = 1;
           persistSave();
         }
+        updateInventoryUI();
       }
-    }
-
-    function calcStars() {
-      const ideal = currentLevel.solution.length;
-      if (hintsUsed === 0 && movesCount <= ideal + 2) return 3;
-      if (hintsUsed <= 1 && movesCount <= ideal + 6) return 2;
-      return 1;
     }
 
     function updateHud() {
       if (currentLevel.chapter === 'Custom') {
         hudChapter.textContent = tr('workshop');
       } else if (currentLevel.chapter === 'Infinite') {
-        hudChapter.textContent = `${tr('Infinite')} · #${currentLevel.number}`;
+        hudChapter.textContent = `${tr('Infinite')} · ${tr(currentLevel.infiniteDiff)} · ${String(currentLevel.number).padStart(2, '0')}`;
       } else {
         hudChapter.textContent = `${tr(currentLevel.chapter)} · ${String(currentLevel.id).padStart(2, '0')}`;
       }
       hudTitle.textContent = levelTitle(currentLevel);
-      document.getElementById('btnPrev').disabled = !isCampaign(currentLevel) || currentLevel.id <= 1;
-      document.getElementById('btnNext').disabled = currentLevel.chapter === 'Custom' || (isCampaign(currentLevel) && currentLevel.id >= CAMPAIGN_LEVELS.length);
       document.getElementById('btnUndo').disabled = undoStack.length === 0 || levelCleared;
     }
 
@@ -2005,7 +3367,7 @@
       document.getElementById('btnUndo').disabled = undoStack.length === 0 || levelCleared;
     }
 
-    function showToast(key, kind = 'info') {
+    function showToast(key, kind = 'info', sticky = false) {
       boardToast.dataset.message = key;
       boardToast.textContent = tr(key);
       boardToast.className = 'pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-bold shadow-lg transition-opacity duration-200 whitespace-nowrap z-20 ' +
@@ -2014,7 +3376,7 @@
          'bg-[#382110]/95 text-amber-100 border border-amber-500/50');
       boardToast.style.opacity = '1';
       if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => { boardToast.style.opacity = '0'; }, 2400);
+      if (!sticky) toastTimeout = setTimeout(() => { boardToast.style.opacity = '0'; }, 2400);
     }
 
     function hideToast() {
@@ -2037,22 +3399,31 @@
     function doUndo() {
       if (!undoStack.length || levelCleared) return;
       const snap = undoStack.pop();
-      placedMap = snap.placedMap;
-      pegToItemId = snap.pegToItemId;
+      placedMap = { ...snap.placedMap };
+      pegToItemId = { ...snap.pegToItemId };
       trayItems.forEach((it, i) => {
         it.usedOnPeg = snap.usedMap[i];
         it.trayOrder = snap.trayOrders[i];
       });
-      hintTarget = null;
+      for (const pegIdx of disabledFakePegs) {
+        if (placedMap[pegIdx]) {
+          const item = trayItems[pegToItemId[pegIdx]];
+          delete placedMap[pegIdx];
+          delete pegToItemId[pegIdx];
+          if (item) putOnTray(item);
+        }
+      }
+      activeHintMode = null;
       selectedItemId = null;
       sfx.returnTray();
       recomputePhysics();
       updateHud();
+      updateInventoryUI();
     }
 
     function placeItemOnPeg(itemId, pegIdx) {
       const item = trayItems[itemId];
-      if (!item) return false;
+      if (!item || disabledFakePegs.has(pegIdx)) return false;
       const oldPeg = item.usedOnPeg;
       if (oldPeg === pegIdx) return true;
 
@@ -2101,9 +3472,6 @@
       pegToItemId[pegIdx] = item.id;
       item.usedOnPeg = pegIdx;
       selectedItemId = null;
-      if (hintTarget && hintTarget.pegIdx === pegIdx && hintTarget.size === item.size) {
-        hintTarget = null;
-      }
 
       sfx.snap();
       const peg = currentLevel.pegs[pegIdx];
@@ -2124,57 +3492,162 @@
       recomputePhysics();
     }
 
-    function triggerHint() {
-      if (levelCleared) return;
-      // Find first solution step not yet satisfied
-      let targetStep = null;
-      for (const s of currentLevel.solution) {
-        if (placedMap[s.peg] !== s.size) {
-          targetStep = s;
-          break;
-        }
+    function updateInventoryUI() {
+      for (const el of document.querySelectorAll('[data-gem-count]')) {
+        el.textContent = String(saveData.gems);
       }
-      if (!targetStep) {
-        // Maybe an extra decoy gear is blocking/jamming (e.g. Lv.14 or Lv.19)
-        for (const pegStr of Object.keys(placedMap)) {
-          const pIdx = Number(pegStr);
-          const inSol = currentLevel.solution.some(s => s.peg === pIdx && s.size === placedMap[pIdx]);
-          if (!inSol) {
-            returnItemToTray(pegToItemId[pIdx]);
-            hintsUsed++;
-            showToast('returned', 'info');
-            return;
-          }
-        }
+      for (const el of document.querySelectorAll('[data-hint-count="fakePin"]')) {
+        el.textContent = String(saveData.hints.fakePin);
+      }
+      for (const el of document.querySelectorAll('[data-hint-count="gearReveal"]')) {
+        el.textContent = String(saveData.hints.gearReveal);
+      }
+      shopOwnedFakePin.textContent = tr('owned', {n: saveData.hints.fakePin});
+      shopOwnedGearReveal.textContent = tr('owned', {n: saveData.hints.gearReveal});
+      for (const btn of document.querySelectorAll('[data-buy-product]')) {
+        const product = SHOP_PRODUCTS[btn.dataset.buyProduct];
+        if (product) btn.disabled = saveData.gems < product.cost;
+      }
+      const picking = activeHintMode === 'gearReveal';
+      btnHintGear.classList.toggle('active', picking);
+      btnHintGear.setAttribute('aria-pressed', String(picking));
+      canvas.classList.toggle('hint-picking', picking);
+    }
+
+    function setShopStatus(key = '', type = 'ok') {
+      clearTimeout(shopStatusTimeout);
+      shopStatus.dataset.message = key;
+      shopStatus.textContent = key ? tr(key) : '';
+      shopStatus.classList.toggle('error', type === 'error');
+      if (key) {
+        shopStatusTimeout = setTimeout(() => {
+          shopStatus.dataset.message = '';
+          shopStatus.textContent = '';
+          shopStatus.classList.remove('error');
+        }, 2200);
+      }
+    }
+
+    function buyProduct(productId) {
+      const product = SHOP_PRODUCTS[productId];
+      if (!product) return;
+      if (saveData.gems < product.cost) {
+        sfx.reject();
+        setShopStatus('notEnoughGems', 'error');
         return;
       }
+      saveData.gems -= product.cost;
+      saveData.hints.fakePin += product.fakePin;
+      saveData.hints.gearReveal += product.gearReveal;
+      persistSave();
+      sfx.bulbOn(product.cost >= 10 ? 2 : 1);
+      updateInventoryUI();
+      setShopStatus(product.fakePin + product.gearReveal > 1 ? 'packPurchased' : 'purchased', 'ok');
+    }
 
-      // If same hint already active, auto-place it for the player!
-      if (hintTarget && hintTarget.pegIdx === targetStep.peg && hintTarget.size === targetStep.size) {
-        const candidate = findHintItem(targetStep.size);
-        if (candidate) {
-          // Clear any blocking gear on wrong peg first if needed
-          if (!placeItemOnPeg(candidate.id, targetStep.peg)) {
-            // Remove mis-placed gears that conflict
-            for (const pStr of Object.keys(placedMap)) {
-              const pIdx = Number(pStr);
-              if (!currentLevel.solution.some(s => s.peg === pIdx && s.size === placedMap[pIdx])) {
-                returnItemToTray(pegToItemId[pIdx]);
-              }
-            }
-            placeItemOnPeg(candidate.id, targetStep.peg);
-          }
+    function disableFakePeg(pegIdx) {
+      if (placedMap[pegIdx]) {
+        const item = trayItems[pegToItemId[pegIdx]];
+        delete placedMap[pegIdx];
+        delete pegToItemId[pegIdx];
+        if (item) putOnTray(item);
+        recomputePhysics(true);
+      }
+      disabledFakePegs.add(pegIdx);
+      const peg = currentLevel.pegs[pegIdx];
+      spawnSparks(peg.x, peg.y, '#9ca3af', 12);
+    }
+
+    function useFakePinHint() {
+      if (levelCleared || !currentLevel) return;
+      if (activeHintMode) {
+        activeHintMode = null;
+        updateInventoryUI();
+      }
+      const solutionPegs = new Set(currentLevel.solution.map(s => s.peg));
+      const fakeCandidates = [];
+      currentLevel.pegs.forEach((p, idx) => {
+        if (!p.fixed && !solutionPegs.has(idx) && !disabledFakePegs.has(idx)) {
+          fakeCandidates.push(idx);
         }
+      });
+      if (!fakeCandidates.length) {
+        sfx.reject();
+        showToast('noFakePins', 'info');
         return;
       }
-
+      if (saveData.hints.fakePin <= 0) {
+        sfx.reject();
+        showToast('noHints', 'warn');
+        openShop(cabinet);
+        return;
+      }
+      const pegIdx = fakeCandidates[Math.floor(Math.random() * fakeCandidates.length)];
+      saveData.hints.fakePin--;
       hintsUsed++;
-      hintTarget = {
-        pegIdx: targetStep.peg,
-        size: targetStep.size,
-      };
+      disableFakePeg(pegIdx);
+      saveLevelHints(currentLevel);
+      persistSave();
+      updateInventoryUI();
       sfx.hint();
-      showToast('hintHelp', 'info');
+      showToast('fakePinRemoved', 'info');
+    }
+
+    function toggleGearRevealHint() {
+      if (levelCleared || !currentLevel) return;
+      if (activeHintMode === 'gearReveal') {
+        activeHintMode = null;
+        hideToast();
+        updateInventoryUI();
+        return;
+      }
+      if (saveData.hints.gearReveal <= 0) {
+        sfx.reject();
+        showToast('noHints', 'warn');
+        openShop(cabinet);
+        return;
+      }
+      selectedItemId = null;
+      activeHintMode = 'gearReveal';
+      sfx.pick();
+      showToast('pickHintPin', 'info', true);
+      updateInventoryUI();
+    }
+
+    function applyGearRevealOnPeg(pegIdx) {
+      if (disabledFakePegs.has(pegIdx) || revealedGears.has(pegIdx)) return;
+      const sol = currentLevel.solution.find(s => s.peg === pegIdx);
+      if (sol && placedMap[pegIdx] === sol.size) {
+        activeHintMode = null;
+        updateInventoryUI();
+        sfx.pick();
+        showToast('alreadyCorrectPin', 'info');
+        return;
+      }
+      activeHintMode = null;
+      saveData.hints.gearReveal--;
+      hintsUsed++;
+      if (sol) {
+        if (placedMap[pegIdx] && placedMap[pegIdx] !== sol.size) {
+          const item = trayItems[pegToItemId[pegIdx]];
+          delete placedMap[pegIdx];
+          delete pegToItemId[pegIdx];
+          if (item) putOnTray(item);
+          recomputePhysics(true);
+        }
+        revealedGears.set(pegIdx, sol.size);
+        const peg = currentLevel.pegs[pegIdx];
+        spawnSparks(peg.x, peg.y, '#fde047', 16);
+        sfx.hint();
+        showToast('gearRevealed', 'info');
+      } else {
+        disableFakePeg(pegIdx);
+        sfx.hint();
+        showToast('fakePinRemoved', 'info');
+      }
+      saveLevelHints(currentLevel);
+      persistSave();
+      updateInventoryUI();
     }
 
     // =========================================================================
@@ -2371,8 +3844,43 @@
       c.restore();
     }
 
-    function drawEmptyPeg(c, x, y, isHovered, hoverValid) {
+    function drawEmptyPeg(c, x, y, isHovered, hoverValid, opts = {}) {
+      const { disabled = false, hintSelectable = false } = opts;
       c.save();
+      if (disabled) {
+        // Greyed-out disabled fake pin
+        c.beginPath();
+        c.arc(x, y, 12.5, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(30, 34, 40, 0.55)';
+        c.fill();
+        c.strokeStyle = 'rgba(156, 163, 175, 0.45)';
+        c.lineWidth = 1.4;
+        c.stroke();
+
+        c.beginPath();
+        c.arc(x, y, 8.8, 0, Math.PI * 2);
+        c.fillStyle = '#525866';
+        c.fill();
+
+        c.beginPath();
+        c.arc(x, y, 4.4, 0, Math.PI * 2);
+        c.fillStyle = '#9ca3af';
+        c.fill();
+
+        // Subtle crossed mark indicating disabled fake pin
+        c.strokeStyle = 'rgba(209, 213, 219, 0.72)';
+        c.lineWidth = 1.6;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(x - 5.5, y - 5.5);
+        c.lineTo(x + 5.5, y + 5.5);
+        c.moveTo(x + 5.5, y - 5.5);
+        c.lineTo(x - 5.5, y + 5.5);
+        c.stroke();
+        c.restore();
+        return;
+      }
+
       // Recessed wood socket
       c.beginPath();
       c.arc(x, y, 12.5, 0, Math.PI * 2);
@@ -2385,6 +3893,16 @@
       c.stroke();
 
       drawPegHardware(c, x, y);
+
+      if (hintSelectable) {
+        const pulse = 0.5 + 0.45 * Math.sin(simTime * 6.5);
+        c.beginPath();
+        c.arc(x, y, 16.5 + 2 * pulse, 0, Math.PI * 2);
+        c.strokeStyle = `rgba(253, 224, 71, ${0.45 + 0.45 * pulse})`;
+        c.lineWidth = 2.2;
+        c.setLineDash([4, 4]);
+        c.stroke();
+      }
       c.restore();
     }
 
@@ -2486,19 +4004,24 @@
       ctx.fillStyle = '#715337';
       ctx.fillRect(0, BOARD_H, LOGICAL_W, 2);
 
-      // 2) Draw empty pegs
+      // 2) Draw empty & disabled pegs
       currentLevel.pegs.forEach((p, idx) => {
         if (!p.fixed && (!placedMap[idx] || drag?.fromPeg === idx)) {
-          const isHov = drag && drag.hoverPeg === idx;
-          drawEmptyPeg(ctx, p.x, p.y, isHov, drag ? drag.valid : true);
+          const disabled = disabledFakePegs.has(idx);
+          const isHov = !disabled && drag && drag.hoverPeg === idx;
+          const hintSelectable = activeHintMode === 'gearReveal' && !disabled && !revealedGears.has(idx);
+          drawEmptyPeg(ctx, p.x, p.y, isHov, drag ? drag.valid : true, { disabled, hintSelectable });
         }
       });
 
-      // 4) Draw hint ghost if active
-      if (hintTarget) {
-        const hp = currentLevel.pegs[hintTarget.pegIdx];
-        const pulse = 0.48 + 0.15 * Math.sin(simTime * 5.5);
-        drawGear(ctx, hp.x, hp.y, hintTarget.size, 0, {alpha: pulse, outlineHighlight: '#fff0a9'});
+      // 4) Draw revealed translucent hint gears
+      if (revealedGears.size) {
+        const pulse = 0.45 + 0.14 * Math.sin(simTime * 5.5);
+        for (const [pegIdx, size] of revealedGears.entries()) {
+          if (placedMap[pegIdx] === size) continue;
+          const hp = currentLevel.pegs[pegIdx];
+          if (hp) drawGear(ctx, hp.x, hp.y, size, 0, {alpha: pulse, outlineHighlight: '#fff0a9'});
+        }
       }
 
       // 5) Draw placed & fixed gears
@@ -2529,6 +4052,18 @@
             motorDir: g.motorDir,
             outlineHighlight: isConflicting ? '#ef4444' : null,
           });
+
+          if (activeHintMode === 'gearReveal' && g.type === 'player' && !revealedGears.has(g.pegIdx) && !disabledFakePegs.has(g.pegIdx)) {
+            const pulse = 0.5 + 0.45 * Math.sin(simTime * 6.5);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, 16.5 + 2 * pulse, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(253, 224, 71, ${0.45 + 0.45 * pulse})`;
+            ctx.lineWidth = 2.2;
+            ctx.setLineDash([4, 4]);
+            ctx.stroke();
+            ctx.restore();
+          }
         }
       }
 
@@ -2578,14 +4113,22 @@
         ctx.restore();
       }
 
-      // 8) Draw Bottom Tray Gears
+      // 8) Draw Bottom Tray Gears (clipped cleanly to fixed tray bounds)
+      const hintSizes = new Set();
+      for (const [pegIdx, sz] of revealedGears.entries()) {
+        if (placedMap[pegIdx] !== sz) hintSizes.add(sz);
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, BOARD_H + 2, LOGICAL_W, TRAY_H - 2);
+      ctx.clip();
       trayStacks.forEach(stack => {
         const omittedId = drag?.fromPeg === null ? drag.itemId : -1;
         const {count, top} = stackContents(stack, omittedId);
         const {slotX, slotY, size} = stack;
         const radius = gearOuterRadius(size);
         const isSelected = Boolean(top && selectedItemId === top.id);
-        const isHintItem = Boolean(top && hintTarget?.size === size);
+        const isHintItem = Boolean(top && hintSizes.has(size));
 
         // Recessed slot shadow
         ctx.save();
@@ -2626,6 +4169,7 @@
           }
         }
       });
+      ctx.restore();
 
       // 9) Preview and moving gear use the same sprite dimensions as storage and board.
       if (drag) {
@@ -2670,7 +4214,7 @@
       let bestIdx = -1;
       let bestDist = 42;
       currentLevel.pegs.forEach((p, idx) => {
-        if (p.fixed) return;
+        if (p.fixed || disabledFakePegs.has(idx)) return;
         const d = Math.hypot(p.x - x, p.y - y);
         if (d < bestDist) {
           bestDist = d;
@@ -2692,6 +4236,27 @@
       sfx.init();
       const pt = getLogicalCoords(e);
       const liftY = e.pointerType === 'touch' ? -24 : 0;
+
+      // 0) If Show Gear hint targeting mode is active, pick the tapped pin
+      if (activeHintMode === 'gearReveal') {
+        if (pt.y <= BOARD_H + 12) {
+          let targetPeg = -1;
+          let minD = 36;
+          currentLevel.pegs.forEach((p, idx) => {
+            if (p.fixed || disabledFakePegs.has(idx) || revealedGears.has(idx)) return;
+            const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+            if (d < minD) { minD = d; targetPeg = idx; }
+          });
+          if (targetPeg !== -1) {
+            applyGearRevealOnPeg(targetPeg);
+            return;
+          }
+        }
+        activeHintMode = null;
+        hideToast();
+        updateInventoryUI();
+        return;
+      }
 
       // 1) Check placed player gears on board (top-most first)
       if (pt.y <= BOARD_H + 8) {
@@ -2740,7 +4305,7 @@
           let emptyPeg = -1;
           let minD = 34;
           currentLevel.pegs.forEach((p, idx) => {
-            if (p.fixed || placedMap[idx]) return;
+            if (p.fixed || placedMap[idx] || disabledFakePegs.has(idx)) return;
             const d = Math.hypot(p.x - pt.x, p.y - pt.y);
             if (d < minD) { minD = d; emptyPeg = idx; }
           });
@@ -2885,16 +4450,12 @@
     function showClearModal() {
       const mm = Math.floor(solvedSeconds / 60);
       const ss = String(solvedSeconds % 60).padStart(2, '0');
-      const stars = calcStars();
 
       clearTitle.textContent = currentLevel.chapter === 'Custom' ? levelTitle(currentLevel)
-        : currentLevel.chapter === 'Infinite' ? `${tr('Infinite')} #${currentLevel.number}`
+        : currentLevel.chapter === 'Infinite' ? `${tr(currentLevel.infiniteDiff)} · ${String(currentLevel.number).padStart(2, '0')}`
         : `${String(currentLevel.id).padStart(2, '0')} · ${levelTitle(currentLevel)}`;
       clearMoves.textContent = String(movesCount);
       clearTime.textContent = `${mm}:${ss}`;
-      clearStars.innerHTML = [1, 2, 3].map(n =>
-        `<span class="${n <= stars ? 'text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-amber-900/70'}">★</span>`
-      ).join('');
 
       const nextBtn = document.getElementById('btnClearNext');
       const heart = document.getElementById('levelHeart');
@@ -2902,60 +4463,302 @@
       if (!heart.hidden) editor.updateHeart(currentLevel.id);
       if (currentLevel.chapter === 'Custom') {
         nextBtn.textContent = tr(currentLevel.test ? 'edit' : 'workshop');
-      } else if (currentLevel.chapter === 'Infinite') {
-        nextBtn.textContent = tr('newPuzzle');
-      } else if (currentLevel.id >= CAMPAIGN_LEVELS.length) {
-        nextBtn.textContent = tr('Infinite') + ' ∞';
       } else {
-        nextBtn.textContent = `${tr('next')} · ${String(currentLevel.id + 1).padStart(2, '0')}`;
+        nextBtn.textContent = tr('next');
       }
       clearOverlay.classList.remove('hidden');
     }
 
-    let activeModalChapter = 'Plane';
+    let activeStageChapter = 'Plane';
+    let openInfDiff = null;
+    let openInfPack = null;
+    const infPackCounts = { easy: 4, normal: 4, hard: 4 };
 
-    function renderStageModal() {
-      const clearedCount = Object.keys(saveData.cleared).length;
-      modalProgress.textContent = `${clearedCount} / ${CAMPAIGN_LEVELS.length}`;
-      stageProgressBar.value = clearedCount;
+    function syncInfPackCounts() {
+      for (const key of Object.keys(saveData.infiniteCleared)) {
+        const [diff, numStr] = key.split(':');
+        const num = Number(numStr);
+        if (Object.hasOwn(infPackCounts, diff) && Number.isInteger(num) && num > 0) {
+          const needed = Math.floor((num - 1) / INF_PACK_SIZE) + 1;
+          if (needed > infPackCounts[diff]) infPackCounts[diff] = needed;
+        }
+      }
+      for (const key of Object.keys(saveData.unlockedInfPacks)) {
+        if (!saveData.unlockedInfPacks[key]) continue;
+        const [diff, pStr] = key.split(':');
+        const pIdx = Number(pStr);
+        if (Object.hasOwn(infPackCounts, diff) && Number.isInteger(pIdx) && pIdx + 1 > infPackCounts[diff]) {
+          infPackCounts[diff] = pIdx + 1;
+        }
+      }
+      if (currentLevel?.chapter === 'Infinite' && currentLevel.infiniteDiff && currentLevel.number) {
+        const diff = currentLevel.infiniteDiff;
+        const needed = Math.floor((currentLevel.number - 1) / INF_PACK_SIZE) + 1;
+        if (Object.hasOwn(infPackCounts, diff) && needed > infPackCounts[diff]) {
+          infPackCounts[diff] = needed;
+        }
+      }
+    }
+
+    function countInfClearedInRange(diff, startNum, endNum) {
+      let count = 0;
+      for (let n = startNum; n <= endNum; n++) {
+        if (saveData.infiniteCleared[infiniteLevelKey(diff, n)]) count++;
+      }
+      return count;
+    }
+
+    function countInfClearedForDiff(diff) {
+      let count = 0;
+      const prefix = `${diff}:`;
+      for (const key of Object.keys(saveData.infiniteCleared)) {
+        if (key.startsWith(prefix) && saveData.infiniteCleared[key]) count++;
+      }
+      return count;
+    }
+
+    const CHEVRON_SVG = `<svg class="inf-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+    const CHECK_SVG_SM = `<svg width="12" height="12" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const CHECK_SVG_XS = `<svg width="8" height="8" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const LOCK_SVG = `<svg class="inf-lock-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+    const GEM_SVG_SM = `<svg class="gem-icon" style="width:13px;height:13px;" aria-hidden="true" viewBox="0 0 24 24" fill="none"><polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+
+    const unlockPackOverlay = document.getElementById('unlockPackOverlay');
+    const unlockPackMessage = document.getElementById('unlockPackMessage');
+    const unlockPackError = document.getElementById('unlockPackError');
+    const btnUnlockConfirm = document.getElementById('btnUnlockConfirm');
+    let pendingUnlockPack = null; // { diff, packIdx }
+
+    function openUnlockPackModal(diff, packIdx) {
+      pendingUnlockPack = { diff, packIdx };
+      const startNum = packIdx * INF_PACK_SIZE + 1;
+      const endNum = (packIdx + 1) * INF_PACK_SIZE;
+      const range = `${String(startNum).padStart(2, '0')} ~ ${String(endNum).padStart(2, '0')}`;
+      const name = infinitePackTitle(diff, packIdx);
+      unlockPackMessage.textContent = tr('unlockPackConfirm', { cost: INF_PACK_UNLOCK_COST, name, range });
+      const canAfford = saveData.gems >= INF_PACK_UNLOCK_COST;
+      unlockPackError.textContent = canAfford ? '' : tr('notEnoughGems');
+      btnUnlockConfirm.disabled = !canAfford;
+      unlockPackOverlay.classList.remove('hidden');
+      (canAfford ? btnUnlockConfirm : document.getElementById('btnUnlockCancel')).focus({ preventScroll: true });
+    }
+
+    function closeUnlockPackModal() {
+      pendingUnlockPack = null;
+      unlockPackError.textContent = '';
+      unlockPackOverlay.classList.add('hidden');
+    }
+
+    function confirmUnlockPack() {
+      if (!pendingUnlockPack) return;
+      const { diff, packIdx } = pendingUnlockPack;
+      if (isInfPackUnlocked(diff, packIdx)) {
+        closeUnlockPackModal();
+        renderStageScene();
+        return;
+      }
+      if (saveData.gems < INF_PACK_UNLOCK_COST) {
+        sfx.reject();
+        unlockPackError.textContent = tr('notEnoughGems');
+        btnUnlockConfirm.disabled = true;
+        return;
+      }
+      saveData.gems -= INF_PACK_UNLOCK_COST;
+      const packKey = `${diff}:${packIdx}`;
+      saveData.unlockedInfPacks[packKey] = true;
+      persistSave();
+      sfx.win();
+      openInfDiff = diff;
+      openInfPack = packKey;
+      closeUnlockPackModal();
+      updateInventoryUI();
+      renderStageScene();
+    }
+
+    function renderStageScene() {
+      btnStageBack.hidden = returnScene !== cabinet;
+      updateInventoryUI();
 
       document.querySelectorAll('#chapterTabs button').forEach(btn => {
-        const active = btn.dataset.ch === activeModalChapter;
+        const active = btn.dataset.ch === activeStageChapter;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
 
-      if (activeModalChapter === 'Infinite') {
-        const difficulties = {easy: [3, 2, 'S–L'], normal: [4, 2, 'XL'], hard: [5, 3, '↻']};
-        modalBody.innerHTML = `<div class="space-y-2.5 py-1">
-          ${Object.entries(difficulties).map(([difficulty, [gears, bulbs, rule]]) => `
-            <button data-inf="${difficulty}" class="lv-card w-full p-3.5 rounded-xl flex items-center justify-between gap-2">
-              <span class="font-extrabold text-sm">${tr(difficulty)}</span>
-              <span class="text-xs text-amber-100/75" dir="ltr">⚙ ${gears} · 💡 ${bulbs} · ${rule}</span>
-            </button>`).join('')}
+      if (activeStageChapter === 'Infinite') {
+        syncInfPackCounts();
+        const totalInfLevels = INF_DIFFICULTIES.reduce((sum, d) => sum + infPackCounts[d.id] * INF_PACK_SIZE, 0);
+        const totalInfCleared = INF_DIFFICULTIES.reduce((sum, d) => sum + countInfClearedForDiff(d.id), 0);
+        stageProgress.textContent = `${totalInfCleared} / ${totalInfLevels}`;
+        stageProgressBar.max = totalInfLevels;
+        stageProgressBar.value = Math.min(totalInfCleared, totalInfLevels);
+
+        stageBody.innerHTML = `<div class="inf-acc-list">
+          ${INF_DIFFICULTIES.map(diff => {
+            const isDiffOpen = openInfDiff === diff.id;
+            const packCount = infPackCounts[diff.id];
+            const diffTotal = packCount * INF_PACK_SIZE;
+            const diffCleared = countInfClearedForDiff(diff.id);
+            let packsHtml = '';
+            if (isDiffOpen) {
+              const packItems = [];
+              for (let p = 0; p < packCount; p++) {
+                const packKey = `${diff.id}:${p}`;
+                const unlocked = isInfPackUnlocked(diff.id, p);
+                const isPackOpen = unlocked && openInfPack === packKey;
+                const startNum = p * INF_PACK_SIZE + 1;
+                const endNum = (p + 1) * INF_PACK_SIZE;
+                const rangeStr = `${String(startNum).padStart(2, '0')} ~ ${String(endNum).padStart(2, '0')}`;
+                const packCleared = countInfClearedInRange(diff.id, startNum, endNum);
+                let gridHtml = '';
+                if (isPackOpen) {
+                  const tiles = [];
+                  for (let n = startNum; n <= endNum; n++) {
+                    const isCleared = Boolean(saveData.infiniteCleared[infiniteLevelKey(diff.id, n)]);
+                    const isCurr = currentLevel?.chapter === 'Infinite'
+                      && currentLevel.infiniteDiff === diff.id
+                      && currentLevel.number === n;
+                    tiles.push(`
+                      <button type="button" data-inf-diff="${diff.id}" data-inf-num="${n}" class="inf-lv-tile ${isCleared ? 'cleared' : ''} ${isCurr ? 'current' : ''}" aria-label="${tr(diff.id)} ${String(n).padStart(2, '0')}${isCleared ? ' · ' + tr('repaired') : ''}">
+                        <span>${String(n).padStart(2, '0')}</span>
+                        ${isCleared ? `<span class="inf-lv-check" aria-hidden="true">${CHECK_SVG_XS}</span>` : ''}
+                      </button>
+                    `);
+                  }
+                  gridHtml = `<div class="inf-level-grid">${tiles.join('')}</div>`;
+                }
+                if (unlocked) {
+                  packItems.push(`
+                    <div class="inf-pack-item ${isPackOpen ? 'open' : ''}">
+                      <button type="button" class="inf-pack-btn" data-toggle-pack="${packKey}" aria-expanded="${isPackOpen}">
+                        <div>
+                          <span class="inf-pack-name">${infinitePackTitle(diff.id, p)}</span>
+                          <span class="inf-pack-range" dir="ltr">${rangeStr}</span>
+                        </div>
+                        <span class="inf-diff-right">
+                          <span class="inf-count-pill" dir="ltr">${packCleared} / ${INF_PACK_SIZE}</span>
+                          ${CHEVRON_SVG}
+                        </span>
+                      </button>
+                      ${gridHtml}
+                    </div>
+                  `);
+                } else {
+                  packItems.push(`
+                    <div class="inf-pack-item locked">
+                      <button type="button" class="inf-pack-btn" data-unlock-diff="${diff.id}" data-unlock-pack="${p}" aria-label="${infinitePackTitle(diff.id, p)} ${rangeStr} · ${tr('locked')}">
+                        <div>
+                          <span class="inf-pack-title-row">
+                            ${LOCK_SVG}
+                            <span class="inf-pack-name">${infinitePackTitle(diff.id, p)}</span>
+                          </span>
+                          <span class="inf-pack-range" dir="ltr">${rangeStr}</span>
+                        </div>
+                        <span class="inf-unlock-pill" dir="ltr">
+                          ${GEM_SVG_SM}
+                          <span>${INF_PACK_UNLOCK_COST}</span>
+                        </span>
+                      </button>
+                    </div>
+                  `);
+                }
+              }
+              packsHtml = `
+                <div class="inf-pack-list">
+                  ${packItems.join('')}
+                  <button type="button" class="wood-btn-dark inf-more-btn" data-more-pack="${diff.id}">+ ${tr('loadMorePack')}</button>
+                </div>
+              `;
+            }
+            return `
+              <div class="inf-diff-item ${isDiffOpen ? 'open' : ''}">
+                <button type="button" class="inf-diff-btn" data-toggle-diff="${diff.id}" aria-expanded="${isDiffOpen}">
+                  <span class="inf-diff-left">
+                    <span class="inf-diff-title">${tr(diff.id)}</span>
+                    <span class="inf-diff-rule" dir="ltr">⚙ ${diff.gears} · 💡 ${diff.bulbs} · ${diff.rule}</span>
+                  </span>
+                  <span class="inf-diff-right">
+                    <span class="inf-count-pill" dir="ltr">${diffCleared} / ${diffTotal}</span>
+                    ${CHEVRON_SVG}
+                  </span>
+                </button>
+                ${packsHtml}
+              </div>
+            `;
+          }).join('')}
         </div>`;
-        modalBody.querySelectorAll('button[data-inf]').forEach(btn => {
+
+        stageBody.querySelectorAll('button[data-toggle-diff]').forEach(btn => {
           btn.addEventListener('click', () => {
-            infiniteDiff = btn.dataset.inf;
-            infiniteCounter++;
-            loadLevel(generateInfiniteLevel(infiniteDiff, infiniteCounter));
+            const diffId = btn.dataset.toggleDiff;
+            if (openInfDiff === diffId) {
+              openInfDiff = null;
+              openInfPack = null;
+            } else {
+              openInfDiff = diffId;
+              if (openInfPack && !openInfPack.startsWith(`${diffId}:`)) openInfPack = null;
+            }
+            renderStageScene();
+          });
+        });
+
+        stageBody.querySelectorAll('button[data-toggle-pack]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const packKey = btn.dataset.togglePack;
+            openInfPack = openInfPack === packKey ? null : packKey;
+            renderStageScene();
+          });
+        });
+
+        stageBody.querySelectorAll('button[data-unlock-pack]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openUnlockPackModal(btn.dataset.unlockDiff, Number(btn.dataset.unlockPack));
+          });
+        });
+
+        stageBody.querySelectorAll('button[data-more-pack]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const diffId = btn.dataset.morePack;
+            infPackCounts[diffId]++;
+            openInfDiff = diffId;
+            renderStageScene();
+          });
+        });
+
+        stageBody.querySelectorAll('button[data-inf-num]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const diffId = btn.dataset.infDiff;
+            const num = Number(btn.dataset.infNum);
+            const packIdx = Math.floor((num - 1) / INF_PACK_SIZE);
+            if (!isInfPackUnlocked(diffId, packIdx)) {
+              openUnlockPackModal(diffId, packIdx);
+              return;
+            }
+            infiniteDiff = diffId;
+            infiniteCounter = num;
+            loadLevel(generateInfiniteLevel(diffId, num));
           });
         });
         return;
       }
 
-      const list = CAMPAIGN_LEVELS.filter(l => l.chapter === activeModalChapter);
-      modalBody.innerHTML = `<div class="grid grid-cols-2 gap-2 py-1"></div>`;
-      const grid = modalBody.firstElementChild;
+      const clearedCount = Object.keys(saveData.cleared).length;
+      stageProgress.textContent = `${clearedCount} / ${CAMPAIGN_LEVELS.length}`;
+      stageProgressBar.max = CAMPAIGN_LEVELS.length;
+      stageProgressBar.value = clearedCount;
+
+      const list = CAMPAIGN_LEVELS.filter(l => l.chapter === activeStageChapter);
+      stageBody.innerHTML = `<div class="grid grid-cols-2 gap-2 py-1"></div>`;
+      const grid = stageBody.firstElementChild;
       list.forEach(lv => {
-        const stars = saveData.cleared[lv.id] || 0;
-        const isCurr = currentLevel && currentLevel.id === lv.id;
+        const isCleared = Boolean(saveData.cleared[lv.id]);
+        const isCurr = currentLevel && isCampaign(currentLevel) && currentLevel.id === lv.id;
         const btn = document.createElement('button');
-        btn.className = `lv-card p-3 rounded-xl text-left flex flex-col justify-between min-h-[76px] ${stars > 0 ? 'cleared' : ''} ${isCurr ? 'current' : ''}`;
+        btn.className = `lv-card p-3 rounded-xl text-left flex flex-col justify-between min-h-[76px] ${isCleared ? 'cleared' : ''} ${isCurr ? 'current' : ''}`;
         btn.innerHTML = `
           <div class="flex items-center justify-between gap-1">
             <span class="text-xs font-extrabold text-amber-300">Lv.${String(lv.id).padStart(2, '0')}</span>
-            <span class="text-xs tracking-tighter" aria-label="${tr('stars', {n: stars})}">${[1,2,3].map(n => n <= stars ? '<span class="text-amber-300">★</span>' : '<span class="empty-star">☆</span>').join('')}</span>
+            <span class="clear-check-badge ${isCleared ? '' : 'pending'}" aria-label="${isCleared ? tr('repaired') : ''}">${isCleared ? CHECK_SVG_SM : ''}</span>
           </div>
           <div class="text-xs font-bold text-[#fff7e8] leading-snug mt-1">${levelTitle(lv)}</div>
         `;
@@ -2981,6 +4784,7 @@
     music.preload = 'none';
     let audioAllowed = false;
     let optionsOpenedAt = 0;
+    let shopOpenedAt = 0;
 
     for (const [language, locale] of Object.entries(locales)) {
       const option = new Option(locale.name, language);
@@ -3005,12 +4809,15 @@
         tab.textContent = tr(tab.dataset.ch);
       }
       const campaignStarted = (currentLevel && currentLevel.chapter !== 'Custom')
-        || saveData.lastLevelId > 1 || Object.keys(saveData.cleared).length;
+        || saveData.lastLevelId > 1 || Object.keys(saveData.cleared).length
+        || Object.keys(saveData.infiniteCleared).length;
       document.getElementById('startGame').textContent = tr(campaignStarted ? 'resume' : 'start');
       document.getElementById('musicVolume').setAttribute('aria-label', tr('music') + ' · ' + tr('volume'));
       document.getElementById('effectsVolume').setAttribute('aria-label', tr('effects') + ' · ' + tr('volume'));
       if (boardToast.dataset.message) boardToast.textContent = tr(boardToast.dataset.message);
-      if (!stageModal.hidden) renderStageModal();
+      if (shopStatus.dataset.message) shopStatus.textContent = tr(shopStatus.dataset.message);
+      updateInventoryUI();
+      if (!stageScene.hidden) renderStageScene();
       editor.languageChanged();
       if (currentLevel) {
         updateHud();
@@ -3098,54 +4905,136 @@
     });
 
     let returnScene = homeScene;
+    let shopReturnScene = homeScene;
+    let leaveOpenedAt = 0;
     function showScene(scene) {
-      for (const page of [homeScene, stageModal, cabinet, workshopScene, editorScene]) page.hidden = page !== scene;
-      if (scene !== cabinet) cancelDrag();
-      const focusId = scene === homeScene ? 'startGame' : scene === cabinet ? 'btnMenu'
-        : scene === workshopScene ? 'newLevel' : scene === editorScene ? 'draftTitle' : 'btnCloseModal';
-      document.getElementById(focusId).focus({preventScroll:true});
+      for (const page of [homeScene, stageScene, shopScene, cabinet, workshopScene, editorScene]) page.hidden = page !== scene;
+      if (scene !== cabinet) {
+        cancelDrag();
+        activeHintMode = null;
+        leaveOverlay.classList.add('hidden');
+      }
+      if (scene !== stageScene) {
+        closeUnlockPackModal();
+      }
+      updateInventoryUI();
+      const focusId = scene === homeScene ? 'startGame' : scene === cabinet ? 'btnBackLevel'
+        : scene === workshopScene ? 'newLevel' : scene === editorScene ? 'draftTitle'
+        : scene === shopScene ? 'btnCloseShop' : 'stageOpenShop';
+      document.getElementById(focusId)?.focus({preventScroll:true});
+    }
+    function syncAccordionToLevel(level) {
+      if (level?.chapter === 'Infinite' && level.infiniteDiff && level.number) {
+        const packIdx = Math.floor((level.number - 1) / INF_PACK_SIZE);
+        openInfDiff = level.infiniteDiff;
+        openInfPack = isInfPackUnlocked(level.infiniteDiff, packIdx) ? `${level.infiniteDiff}:${packIdx}` : null;
+      }
     }
     function openLevels() {
-      if (!cabinet.hidden && currentLevel.chapter === 'Custom') {
+      if (!cabinet.hidden && currentLevel?.chapter === 'Custom') {
         editor.exitPlay(currentLevel.test);
         return;
       }
       returnScene = cabinet.hidden ? homeScene : cabinet;
       const chapter = currentLevel?.chapter;
-      activeModalChapter = chapter && chapter !== 'Custom' ? chapter
+      activeStageChapter = chapter && chapter !== 'Custom' ? chapter
         : CAMPAIGN_LEVELS.find(l => l.id === saveData.lastLevelId)?.chapter || 'Plane';
-      renderStageModal();
-      showScene(stageModal);
+      syncAccordionToLevel(currentLevel);
+      renderStageScene();
+      showScene(stageScene);
+    }
+    function openLeaveConfirm() {
+      if (cabinet.hidden || !currentLevel) return;
+      if (levelCleared) {
+        confirmLeaveLevel();
+        return;
+      }
+      cancelDrag();
+      if (activeHintMode) {
+        activeHintMode = null;
+        hideToast();
+        updateInventoryUI();
+      }
+      if (!leaveOverlay.classList.contains('hidden')) return;
+      leaveOpenedAt = performance.now();
+      leaveOverlay.classList.remove('hidden');
+      document.getElementById('btnLeaveCancel').focus({preventScroll: true});
+    }
+    function closeLeaveConfirm() {
+      if (leaveOverlay.classList.contains('hidden')) return;
+      leaveOverlay.classList.add('hidden');
+      if (!cabinet.hidden && !levelCleared && leaveOpenedAt) {
+        levelStartTime += performance.now() - leaveOpenedAt;
+        leaveOpenedAt = 0;
+      }
+      document.getElementById('btnBackLevel').focus({preventScroll: true});
+    }
+    function confirmLeaveLevel() {
+      leaveOverlay.classList.add('hidden');
+      leaveOpenedAt = 0;
+      const leaving = currentLevel;
+      currentLevel = null;
+      if (leaving?.chapter === 'Custom') {
+        editor.exitPlay(leaving.test);
+        return;
+      }
+      returnScene = homeScene;
+      const chapter = leaving?.chapter;
+      activeStageChapter = chapter && chapter !== 'Custom' ? chapter
+        : CAMPAIGN_LEVELS.find(l => l.id === saveData.lastLevelId)?.chapter || 'Plane';
+      syncAccordionToLevel(leaving);
+      renderStageScene();
+      showScene(stageScene);
+    }
+    function openShop(fromScene) {
+      shopReturnScene = fromScene || (cabinet.hidden ? (stageScene.hidden ? homeScene : stageScene) : cabinet);
+      if (shopReturnScene === cabinet && !levelCleared) shopOpenedAt = performance.now();
+      setShopStatus('');
+      showScene(shopScene);
+    }
+    function closeShop() {
+      if (shopReturnScene === cabinet && !levelCleared && shopOpenedAt) {
+        levelStartTime += performance.now() - shopOpenedAt;
+        shopOpenedAt = 0;
+      }
+      if (shopReturnScene === stageScene) renderStageScene();
+      showScene(shopReturnScene);
     }
     document.getElementById('startGame').onclick = () => {
       if (currentLevel && currentLevel.chapter !== 'Custom') showScene(cabinet);
       else loadLevelById(saveData.lastLevelId || 1);
     };
     document.getElementById('selectLevel').onclick = openLevels;
+    document.getElementById('homeShop').onclick = () => openShop(homeScene);
+    document.getElementById('stageOpenShop').onclick = () => openShop(stageScene);
+    document.getElementById('btnOpenShopInGame').onclick = () => openShop(cabinet);
+    document.getElementById('btnCloseShop').onclick = closeShop;
+    shopScene.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-buy-product]');
+      if (btn) buyProduct(btn.dataset.buyProduct);
+    });
     document.getElementById('goHome').onclick = () => showScene(homeScene);
+    btnStageBack.onclick = () => showScene(returnScene);
+    document.getElementById('btnUnlockCancel').onclick = closeUnlockPackModal;
+    btnUnlockConfirm.onclick = confirmUnlockPack;
+    unlockPackOverlay.addEventListener('click', (e) => {
+      if (e.target === unlockPackOverlay) closeUnlockPackModal();
+    });
     // Button listeners
-    document.getElementById('btnMenu').onclick = openLevels;
-    document.getElementById('btnCloseModal').onclick = () => showScene(returnScene);
+    document.getElementById('btnBackLevel').onclick = openLeaveConfirm;
+    document.getElementById('btnLeaveCancel').onclick = closeLeaveConfirm;
+    document.getElementById('btnLeaveConfirm').onclick = confirmLeaveLevel;
+    leaveOverlay.addEventListener('click', (e) => {
+      if (e.target === leaveOverlay) closeLeaveConfirm();
+    });
     document.getElementById('chapterTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-ch]');
       if (!btn) return;
-      activeModalChapter = btn.dataset.ch;
-      renderStageModal();
+      activeStageChapter = btn.dataset.ch;
+      renderStageScene();
     });
-    document.getElementById('btnPrev').addEventListener('click', () => {
-      if (isCampaign(currentLevel) && currentLevel.id > 1) {
-        loadLevelById(currentLevel.id - 1);
-      }
-    });
-    document.getElementById('btnNext').addEventListener('click', () => {
-      if (currentLevel.chapter === 'Infinite') {
-        infiniteCounter++;
-        loadLevel(generateInfiniteLevel(infiniteDiff, infiniteCounter));
-      } else if (isCampaign(currentLevel) && currentLevel.id < CAMPAIGN_LEVELS.length) {
-        loadLevelById(currentLevel.id + 1);
-      }
-    });
-    document.getElementById('btnHint').addEventListener('click', triggerHint);
+    btnHintFakePin.addEventListener('click', useFakePinHint);
+    btnHintGear.addEventListener('click', toggleGearRevealHint);
     document.getElementById('btnUndo').addEventListener('click', doUndo);
     document.getElementById('btnReset').addEventListener('click', () => {
       if (Object.keys(placedMap).length > 0) sfx.returnTray();
@@ -3161,14 +5050,33 @@
       if (currentLevel.chapter === 'Custom') {
         editor.exitPlay(currentLevel.test);
       } else if (currentLevel.chapter === 'Infinite') {
-        infiniteCounter++;
-        loadLevel(generateInfiniteLevel(infiniteDiff, infiniteCounter));
+        const diff = currentLevel.infiniteDiff || 'normal';
+        const nextNum = (currentLevel.number || 0) + 1;
+        const nextPackIdx = Math.floor((nextNum - 1) / INF_PACK_SIZE);
+        if (!isInfPackUnlocked(diff, nextPackIdx)) {
+          clearOverlay.classList.add('hidden');
+          currentLevel = null;
+          returnScene = homeScene;
+          activeStageChapter = 'Infinite';
+          if (nextPackIdx + 1 > infPackCounts[diff]) infPackCounts[diff] = nextPackIdx + 1;
+          openInfDiff = diff;
+          openInfPack = null;
+          renderStageScene();
+          showScene(stageScene);
+          openUnlockPackModal(diff, nextPackIdx);
+          return;
+        }
+        loadLevel(generateInfiniteLevel(diff, nextNum));
       } else if (isCampaign(currentLevel) && currentLevel.id < CAMPAIGN_LEVELS.length) {
         loadLevelById(currentLevel.id + 1);
       } else {
-        infiniteCounter++;
-        loadLevel(generateInfiniteLevel('normal', infiniteCounter));
+        loadLevel(generateInfiniteLevel('easy', 1));
       }
+    });
+    document.getElementById('btnClearHome').addEventListener('click', () => {
+      clearOverlay.classList.add('hidden');
+      currentLevel = null;
+      showScene(homeScene);
     });
 
     // Keyboard shortcuts
@@ -3176,24 +5084,34 @@
       if (optionsDialog.open || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
       const key = e.key.toLowerCase();
       const k = /^[a-z]$/.test(key) || !e.code?.startsWith('Key') ? key : e.code.slice(3).toLowerCase();
-      const previousArrow = document.documentElement.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
-      const nextArrow = previousArrow === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
-      if (!stageModal.hidden && (k === 'm' || k === 'escape')) return showScene(returnScene);
-      if (cabinet.hidden) return;
-      if (k === 'm') return openLevels();
-      if (k === 'r') loadLevel(currentLevel);
-      else if (k === 'h') triggerHint();
-      else if (k === 'z') doUndo();
-      else if (e.key === previousArrow && isCampaign(currentLevel) && currentLevel.id > 1) {
-        loadLevelById(currentLevel.id - 1);
-      } else if (e.key === nextArrow) {
-        if (currentLevel.chapter === 'Infinite') {
-          infiniteCounter++;
-          loadLevel(generateInfiniteLevel(infiniteDiff, infiniteCounter));
-        } else if (isCampaign(currentLevel) && currentLevel.id < CAMPAIGN_LEVELS.length) {
-          loadLevelById(currentLevel.id + 1);
+      if (!shopScene.hidden && k === 'escape') return closeShop();
+      if (!stageScene.hidden) {
+        if (!unlockPackOverlay.classList.contains('hidden')) {
+          if (k === 'escape') closeUnlockPackModal();
+          return;
         }
+        if (k === 'm' || k === 'escape') return showScene(returnScene);
       }
+      if (cabinet.hidden) return;
+      if (!leaveOverlay.classList.contains('hidden')) {
+        if (k === 'escape') closeLeaveConfirm();
+        return;
+      }
+      if (k === 'escape') {
+        if (activeHintMode) {
+          activeHintMode = null;
+          hideToast();
+          updateInventoryUI();
+        } else {
+          openLeaveConfirm();
+        }
+        return;
+      }
+      if (k === 'm') return openLeaveConfirm();
+      if (k === 'r') loadLevel(currentLevel);
+      else if (k === 'h') toggleGearRevealHint();
+      else if (k === 'f') useFakePinHint();
+      else if (k === 'z') doUndo();
     });
 
     let lastFrameTime = performance.now();
