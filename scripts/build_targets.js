@@ -8,7 +8,8 @@ const {execFileSync} = require('child_process');
 
 const root = path.join(__dirname, '..');
 const TARGETS = {
-  itchio: {zip: true}, // no SDK: plain browser build
+  // itch.io sells on the game page, not in-game: gems come from play only, shop keeps singles.
+  itchio: {zip: true, head: "<script>window.GearixStore = 'itchio';</script>"},
 };
 
 const target = process.argv[2];
@@ -20,7 +21,12 @@ if (!TARGETS[target]) {
 const out = path.join(root, 'dist', target);
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
-fs.copyFileSync(path.join(root, 'index.html'), path.join(out, 'index.html'));
+// LEVELS_API=<worker url> points the build at the shared-levels server (server/README.md).
+const api = process.env.LEVELS_API ? `<script>window.GearixLevelsApi = ${JSON.stringify(process.env.LEVELS_API.replace(/\/$/, ''))};</script>` : '';
+// ITCH_URL=https://<user>.itch.io/<game> turns on the in-game support buttons (itch.io donation dialog).
+const support = target === 'itchio' && process.env.ITCH_URL ? `<script>window.GearixSupportUrl = ${JSON.stringify(process.env.ITCH_URL.replace(/\/$/, '') + '/purchase')};</script>` : '';
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+fs.writeFileSync(path.join(out, 'index.html'), html.replace('</head>', `${TARGETS[target].head || ''}${api}${support}\n</head>`));
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), {
   recursive: true,
   filter: src => !src.endsWith('.DS_Store') && !src.includes(`${path.sep}fx${path.sep}src`),

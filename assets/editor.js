@@ -193,6 +193,7 @@ function createGearixEditor(game) {
       const data = normalize(saved.data);
       if (data && !inspect(data).issue) records.set(recordId(data), {
         data, liked: saved.liked === true, builtin: saved.builtin === true,
+        ...(/^[0-9a-f]{16}$/.test(saved.remote) ? {remote: saved.remote} : {}),
         reaction: {
           diff: ['easy', 'ok', 'hard'].includes(saved.reaction?.diff) ? saved.reaction.diff : null,
           fun: ['boring', 'fine', 'fun'].includes(saved.reaction?.fun) ? saved.reaction.fun : null,
@@ -287,6 +288,18 @@ function createGearixEditor(game) {
           $('shareValue').select();
         }),
       );
+      if (game.levelsApi) {
+        const publish = button(record.remote ? 'published' : 'publish', async () => {
+          publish.disabled = true;
+          const result = await send('/levels', {code: encode(record.data)});
+          if (!result?.key) { publish.disabled = false; return setLibraryStatus('uploadFailed'); }
+          record.remote = result.key;
+          persist();
+          renderLibrary();
+        });
+        publish.disabled = Boolean(record.remote);
+        actions.append(publish);
+      }
       card.append(header, actions);
       list.append(card);
     }
@@ -1098,7 +1111,10 @@ function createGearixEditor(game) {
     const row = document.createElement('div');
     row.className = 'react-row';
     const rec = chip(`<span aria-hidden="true">👍</span> ${tr('reactRecommend')}`, record.reaction.rec, () => { record.reaction.rec = !record.reaction.rec; });
-    const heart = chip(record.liked ? '♥' : '♡', record.liked, () => { record.liked = !record.liked; });
+    const heart = chip(record.liked ? '♥' : '♡', record.liked, () => {
+      record.liked = !record.liked;
+      if (record.remote) send('/hearts', {key: record.remote, on: record.liked});
+    });
     heart.classList.add('react-heart');
     heart.setAttribute('aria-label', tr(record.liked ? 'hearted' : 'heart'));
     row.append(rec, heart);
@@ -1108,8 +1124,33 @@ function createGearixEditor(game) {
   // The 500 levels shipped with the game for the user-level tab (assets/community-levels.js), checked by the
   // workshop rules on first use and kept out of "my levels". Stored built-ins that no longer ship are dropped.
   // ponytail: no server yet; replace with a fetch when community uploads exist.
-  // ponytail: placeholder community numbers for built-in levels until a server reports real ones.
+  // ponytail: placeholder community numbers for built-in levels; shared (server) levels overwrite theirs with real ones.
   const sampleStats = new Map();
+
+  // Shared levels: Cloudflare Worker in server/ (game.levelsApi). Empty URL = offline, built-ins only.
+  const device = game.device; // anonymous id from assets/telemetry.js
+  const send = (path, body) => game.levelsApi
+    ? fetch(game.levelsApi + path, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({...body, device})})
+      .then(res => res.json()).catch(() => null)
+    : Promise.resolve(null);
+  let sharedLoading = false;
+  function loadShared() {
+    if (sharedLoading || !game.levelsApi) return;
+    sharedLoading = true;
+    fetch(game.levelsApi + '/levels').then(res => res.json()).then(({levels}) => {
+      for (const shared of levels || []) {
+        const data = readCode(shared.code);
+        if (!data || inspect(data).issue) continue;
+        const id = recordId(data);
+        if (!records.has(id)) records.set(id, {data, builtin: true, liked: false, created: shared.created, plays: [], reaction: {diff: null, fun: null, rec: false}, result: null});
+        const record = records.get(id);
+        record.remote = shared.key;
+        // Server hearts already include this device's heart; heartCount adds it back from record.liked.
+        sampleStats.set(id, {total: shared.plays, recent: shared.recent, hearts: Math.max(0, shared.hearts - (record.liked ? 1 : 0))});
+      }
+      game.refreshStage?.();
+    }).catch(() => { sharedLoading = false; });
+  }
   function fakeStats(id) {
     let x = parseInt(id.slice(0, 8), 16) || 1;
     const next = () => ((x = Math.imul(x ^ (x >>> 15), 2246822507) ^ Math.imul(x ^ (x >>> 13), 3266489909)) >>> 0) / 4294967296;
@@ -1133,11 +1174,13 @@ function createGearixEditor(game) {
         records.set(id, {data, builtin: true, liked: false, created: now - order * 7 * 3600e3, plays: [], reaction: {diff: null, fun: null, rec: false}, result: null});
       }
     });
-    for (const [id, record] of records) if (record.builtin && !shipped.has(id)) records.delete(id);
+    for (const [id, record] of records) if (record.builtin && !record.remote && !shipped.has(id)) records.delete(id);
+    loadShared();
   }
 
   return {
     renderReactions,
+    sharedKey: id => records.get(id)?.remote ?? null,
     // A clear is never downgraded by a later give-up.
     markResult(id, result) {
       const record = records.get(id);
@@ -1157,6 +1200,7 @@ function createGearixEditor(game) {
         enter(record.data.title || tr('untitled'), () => {
           record.plays = [...(record.plays || []), Date.now()].slice(-200);
           persist();
+          if (record.remote) send('/plays', {key: record.remote});
           fromStage = true;
           play(makeLevel(record.data, id));
         });

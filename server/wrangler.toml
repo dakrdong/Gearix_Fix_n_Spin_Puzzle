@@ -1,0 +1,8 @@
+name = "gearix-levels"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gearix-levels"
+database_id = "049e6f8d-0af7-4d07-9562-fc69be56b633"

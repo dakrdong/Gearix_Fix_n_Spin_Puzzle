@@ -302,30 +302,30 @@ window.GearixLocales = (() => {
     "pl": "Kręci się sam. Silniki o przeciwnych kierunkach zacinają się po spotkaniu.|Zębatka, którą gracz wstawia ze skrzynki; na planszy zostaje tylko kołek.|Żarówka świeci, gdy się kręci. Ze strzałką musi kręcić się w tę stronę.|Nieruchoma zębatka; tylko przekazuje obrót.|Usuwa dotkniętą część.|Stała zębatka zmienia zaznaczone rozmiary przy każdym dotknięciu; znajdź właściwy.",
     "sv": "Snurrar själv. Motorer med motsatt riktning kärvar när de möts.|Kugghjul som spelaren sätter från lådan; bara stiftet blir kvar på brädet.|Lampa som lyser när den snurrar. Med pil måste den snurra åt det hållet.|Fast kugghjul; för bara vidare rotationen.|Raderar den tryckta delen.|Fast kugghjul som byter mellan valda storlekar vid varje tryck; hitta rätt storlek."
   };
-  const reactKeys = ['reactEasy', 'reactOk', 'reactHard', 'reactBoring', 'reactFine', 'reactFun', 'reactRecommend', 'userPlayed', 'cleared', 'gaveUp', 'exit', 'flag'];
+  const reactKeys = ['reactEasy', 'reactOk', 'reactHard', 'reactBoring', 'reactFine', 'reactFun', 'reactRecommend', 'userPlayed', 'cleared', 'gaveUp', 'exit', 'flag', 'publish', 'published', 'uploadFailed', 'donate'];
   const reactRows = {
-    "ko": "쉬움|적당함|어려움|재미없음|무난함|재밌음|추천|내가 플레이한|클리어|포기|나가기|국기",
-    "en": "Easy|Just right|Hard|Not fun|Okay|Fun|Recommend|Played|Cleared|Gave up|Exit|Flag",
-    "zh-Hans": "简单|适中|困难|无聊|还行|有趣|推荐|我玩过的|已通关|已放弃|退出|国旗",
-    "zh-Hant": "簡單|適中|困難|無聊|還行|有趣|推薦|我玩過的|已通關|已放棄|退出|國旗",
-    "ja": "簡単|ちょうどいい|難しい|つまらない|まあまあ|面白い|おすすめ|プレイ済み|クリア|ギブアップ|終了|国旗",
-    "es": "Fácil|Justo|Difícil|Aburrido|Normal|Divertido|Recomiendo|Jugados|Superado|Abandonado|Salir|Bandera",
-    "fr": "Facile|Juste bien|Difficile|Ennuyeux|Correct|Amusant|Je recommande|Joués|Réussi|Abandonné|Quitter|Drapeau",
-    "de": "Leicht|Genau richtig|Schwer|Langweilig|Okay|Spaßig|Empfehlen|Gespielt|Geschafft|Aufgegeben|Beenden|Flagge",
-    "it": "Facile|Giusto|Difficile|Noioso|Discreto|Divertente|Consiglio|Giocati|Completato|Abbandonato|Esci|Bandiera",
-    "pt-BR": "Fácil|Na medida|Difícil|Chato|Ok|Divertido|Recomendo|Jogados|Concluído|Desistiu|Sair|Bandeira",
-    "ru": "Легко|В самый раз|Сложно|Скучно|Нормально|Весело|Советую|Сыгранные|Пройдено|Сдался|Выйти|Флаг",
-    "uk": "Легко|Саме те|Складно|Нудно|Нормально|Весело|Раджу|Зіграні|Пройдено|Здався|Вийти|Прапор",
-    "tr": "Kolay|Tam kıvamında|Zor|Sıkıcı|İdare eder|Eğlenceli|Öneririm|Oynadıklarım|Tamamlandı|Vazgeçildi|Çık|Bayrak",
-    "ar": "سهل|مناسب|صعب|ممل|مقبول|ممتع|أنصح به|ما لعبته|مكتمل|انسحاب|خروج|العلم",
-    "hi": "आसान|ठीक|कठिन|बोरिंग|ठीक-ठाक|मज़ेदार|सुझाऊँगा|खेले गए|पूरा किया|छोड़ दिया|बाहर निकलें|झंडा",
-    "th": "ง่าย|พอดี|ยาก|ไม่สนุก|พอใช้|สนุก|แนะนำ|ที่เคยเล่น|ผ่านแล้ว|ยอมแพ้|ออก|ธงชาติ",
-    "vi": "Dễ|Vừa sức|Khó|Chán|Tạm|Vui|Đề xuất|Đã chơi|Đã qua|Bỏ cuộc|Thoát|Quốc kỳ",
-    "id": "Mudah|Pas|Sulit|Membosankan|Lumayan|Seru|Rekomendasi|Dimainkan|Selesai|Menyerah|Keluar|Bendera",
-    "ms": "Mudah|Sesuai|Sukar|Membosankan|Boleh tahan|Seronok|Disyorkan|Dimainkan|Selesai|Menyerah|Keluar|Bendera",
-    "nl": "Makkelijk|Precies goed|Moeilijk|Saai|Prima|Leuk|Aanrader|Gespeeld|Gehaald|Opgegeven|Afsluiten|Vlag",
-    "pl": "Łatwe|W sam raz|Trudne|Nudne|W porządku|Fajne|Polecam|Zagrane|Ukończone|Poddano|Wyjdź|Flaga",
-    "sv": "Lätt|Lagom|Svår|Tråkig|Okej|Rolig|Rekommenderar|Spelade|Klarad|Gav upp|Avsluta|Flagga"
+    "ko": "쉬움|적당함|어려움|재미없음|무난함|재밌음|추천|내가 플레이한|클리어|포기|나가기|국기|올리기|올림|올리지 못했어요. 다시 시도해 주세요|후원하기",
+    "en": "Easy|Just right|Hard|Not fun|Okay|Fun|Recommend|Played|Cleared|Gave up|Exit|Flag|Publish|Published|Could not publish. Try again|Support",
+    "zh-Hans": "简单|适中|困难|无聊|还行|有趣|推荐|我玩过的|已通关|已放弃|退出|国旗|发布|已发布|发布失败，请重试|赞助",
+    "zh-Hant": "簡單|適中|困難|無聊|還行|有趣|推薦|我玩過的|已通關|已放棄|退出|國旗|發布|已發布|發布失敗，請重試|贊助",
+    "ja": "簡単|ちょうどいい|難しい|つまらない|まあまあ|面白い|おすすめ|プレイ済み|クリア|ギブアップ|終了|国旗|公開|公開済み|公開できませんでした。もう一度お試しください|応援する",
+    "es": "Fácil|Justo|Difícil|Aburrido|Normal|Divertido|Recomiendo|Jugados|Superado|Abandonado|Salir|Bandera|Publicar|Publicado|No se pudo publicar. Inténtalo de nuevo|Apoyar",
+    "fr": "Facile|Juste bien|Difficile|Ennuyeux|Correct|Amusant|Je recommande|Joués|Réussi|Abandonné|Quitter|Drapeau|Publier|Publié|Publication impossible. Réessayez|Soutenir",
+    "de": "Leicht|Genau richtig|Schwer|Langweilig|Okay|Spaßig|Empfehlen|Gespielt|Geschafft|Aufgegeben|Beenden|Flagge|Veröffentlichen|Veröffentlicht|Veröffentlichen fehlgeschlagen. Erneut versuchen|Unterstützen",
+    "it": "Facile|Giusto|Difficile|Noioso|Discreto|Divertente|Consiglio|Giocati|Completato|Abbandonato|Esci|Bandiera|Pubblica|Pubblicato|Pubblicazione non riuscita. Riprova|Sostieni",
+    "pt-BR": "Fácil|Na medida|Difícil|Chato|Ok|Divertido|Recomendo|Jogados|Concluído|Desistiu|Sair|Bandeira|Publicar|Publicado|Não foi possível publicar. Tente de novo|Apoiar",
+    "ru": "Легко|В самый раз|Сложно|Скучно|Нормально|Весело|Советую|Сыгранные|Пройдено|Сдался|Выйти|Флаг|Опубликовать|Опубликовано|Не удалось опубликовать. Попробуйте ещё раз|Поддержать",
+    "uk": "Легко|Саме те|Складно|Нудно|Нормально|Весело|Раджу|Зіграні|Пройдено|Здався|Вийти|Прапор|Опублікувати|Опубліковано|Не вдалося опублікувати. Спробуйте ще раз|Підтримати",
+    "tr": "Kolay|Tam kıvamında|Zor|Sıkıcı|İdare eder|Eğlenceli|Öneririm|Oynadıklarım|Tamamlandı|Vazgeçildi|Çık|Bayrak|Yayınla|Yayınlandı|Yayınlanamadı. Tekrar dene|Destekle",
+    "ar": "سهل|مناسب|صعب|ممل|مقبول|ممتع|أنصح به|ما لعبته|مكتمل|انسحاب|خروج|العلم|نشر|تم النشر|تعذّر النشر. حاول مرة أخرى|ادعمنا",
+    "hi": "आसान|ठीक|कठिन|बोरिंग|ठीक-ठाक|मज़ेदार|सुझाऊँगा|खेले गए|पूरा किया|छोड़ दिया|बाहर निकलें|झंडा|प्रकाशित करें|प्रकाशित|प्रकाशित नहीं हो सका। फिर से कोशिश करें|सहयोग करें",
+    "th": "ง่าย|พอดี|ยาก|ไม่สนุก|พอใช้|สนุก|แนะนำ|ที่เคยเล่น|ผ่านแล้ว|ยอมแพ้|ออก|ธงชาติ|เผยแพร่|เผยแพร่แล้ว|เผยแพร่ไม่สำเร็จ ลองอีกครั้ง|สนับสนุน",
+    "vi": "Dễ|Vừa sức|Khó|Chán|Tạm|Vui|Đề xuất|Đã chơi|Đã qua|Bỏ cuộc|Thoát|Quốc kỳ|Đăng|Đã đăng|Không đăng được. Hãy thử lại|Ủng hộ",
+    "id": "Mudah|Pas|Sulit|Membosankan|Lumayan|Seru|Rekomendasi|Dimainkan|Selesai|Menyerah|Keluar|Bendera|Terbitkan|Diterbitkan|Gagal menerbitkan. Coba lagi|Dukung",
+    "ms": "Mudah|Sesuai|Sukar|Membosankan|Boleh tahan|Seronok|Disyorkan|Dimainkan|Selesai|Menyerah|Keluar|Bendera|Terbitkan|Diterbitkan|Gagal menerbitkan. Cuba lagi|Sokong",
+    "nl": "Makkelijk|Precies goed|Moeilijk|Saai|Prima|Leuk|Aanrader|Gespeeld|Gehaald|Opgegeven|Afsluiten|Vlag|Publiceren|Gepubliceerd|Publiceren mislukt. Probeer opnieuw|Steunen",
+    "pl": "Łatwe|W sam raz|Trudne|Nudne|W porządku|Fajne|Polecam|Zagrane|Ukończone|Poddano|Wyjdź|Flaga|Opublikuj|Opublikowano|Nie udało się opublikować. Spróbuj ponownie|Wesprzyj",
+    "sv": "Lätt|Lagom|Svår|Tråkig|Okej|Rolig|Rekommenderar|Spelade|Klarad|Gav upp|Avsluta|Flagga|Publicera|Publicerad|Kunde inte publicera. Försök igen|Stöd"
   };
   for (const [code, locale] of Object.entries(locales)) {
     const values = toolHelpRows[code].split('|');
