@@ -10,6 +10,8 @@ const root = path.join(__dirname, '..');
 const TARGETS = {
   // itch.io sells on the game page, not in-game: gems come from play only, shop keeps singles.
   itchio: {zip: true, head: "<script>window.GearixStore = 'itchio';</script>"},
+  // Nekoland: platform SDK (cube payments), deployed with `neko deploy` from nekogame.json (build: dist/nekoland).
+  nekoland: {head: "<script src=\"/__neko/sdk.js\"></script><script>window.GearixStore = 'nekoland';</script>"},
 };
 
 const target = process.argv[2];

@@ -1,0 +1,19 @@
+{
+  "gameId": "gearix",
+  "title": "Gearix: Fix & Spin Puzzle",
+  "description": "톱니를 돌리고 맞춰 멈춘 기계를 살리는 아늑한 공방 퍼즐. 625개 레벨, 무한 모드, 레벨 공방과 전 세계 유저 레벨.",
+  "category": "puzzle",
+  "orientation": "portrait",
+  "languages": ["ko", "en", "ja", "zh-CN", "zh-TW", "es", "fr", "de", "pt", "ru", "vi", "th", "id"],
+  "build": "dist/nekoland",
+  "thumbnail": "store/nekoland-thumb.png",
+  "threads": false,
+  "products": [
+    {"productId": "gems_10", "type": "consumable", "title": "Gems x10", "priceCoins": 100},
+    {"productId": "gems_35", "type": "consumable", "title": "Gems x35", "priceCoins": 300},
+    {"productId": "gems_80", "type": "consumable", "title": "Gems x80", "priceCoins": 600}
+  ],
+  "media": [
+    {"type": "image", "file": "store/nekoland-media-1.png"}
+  ]
+}

@@ -33,10 +33,11 @@
     }
 
     body { background: radial-gradient(ellipse at 50% 15%, #443126, #161313 69%) !important; }
+    html[data-store="nekoland"] body { padding: var(--inset-t, 0px) var(--inset-r, 0px) var(--inset-b, 0px) var(--inset-l, 0px); }
     /* One window size for every scene: the play screen (HUD bars + 380:614 canvas) defines it. */
     :root {
       --chrome-h: 166px; /* header 56 + bulb bar 50 + hint bar 58 + shell border 2 */
-      --shell-w: min(100vw - 16px, clamp(310px, calc((100svh - 182px) * 380 / 614), 430px));
+      --shell-w: min(100vw - 16px - var(--inset-x, 0px), clamp(310px, calc((100svh - 182px - var(--inset-y, 0px)) * 380 / 614), 430px));
       --shell-h: calc((var(--shell-w) - 2px) * 614 / 380 + var(--chrome-h));
     }
     .workshop-shell {
@@ -778,6 +779,13 @@
       padding-right: 2px;
     }
     html[data-store="itchio"] .shop-section:has(.shop-pack-card, .shop-bundle-card) { display: none; }
+    html:not([data-store="nekoland"]) .gem-charge { display: none; }
+    .gem-charge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .gem-charge-grid .shop-buy-btn { flex-direction: column; gap: 4px; min-height: 72px; padding: 8px 4px; }
+    .gem-charge-amount { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 800; }
+    .gem-charge-amount .gem-icon { width: 22px; height: 22px; }
+    .cube-price { display: inline-flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
+    .cube-icon { width: 14px; height: 14px; }
     .shop-section {
       display: grid;
       gap: 9px;
@@ -1103,7 +1111,7 @@
       body { padding-block: 4px; }
       :root {
         --chrome-h: 142px; /* header 50 + bulb bar 40 + hint bar 50 + shell border 2 */
-        --shell-w: min(100vw - 16px, clamp(270px, calc((100svh - 158px) * 380 / 614), 430px));
+        --shell-w: min(100vw - 16px - var(--inset-x, 0px), clamp(270px, calc((100svh - 158px - var(--inset-y, 0px)) * 380 / 614), 430px));
       }
       .workshop-shell > header { height: 50px; padding-block: 4px; }
       .bulb-rack-bar { height: 40px; padding-inline: 4px; }
@@ -1294,6 +1302,16 @@
     <p id="shopStatus" class="shop-status" role="status"></p>
 
     <div class="shop-catalog">
+      <!-- Gem packs for Nekoland cubes (nekoland build only) -->
+      <div class="shop-section gem-charge">
+        <h3 class="shop-section-title" data-i18n="shopGems">보석 충전</h3>
+        <div class="gem-charge-grid">
+          <button type="button" data-gem-product="gems_10" class="wood-btn shop-buy-btn"><span class="gem-charge-amount" dir="ltr"><svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>10</span><span class="cube-price" dir="ltr"><svg class="cube-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1 15 4.5v7L8 15 1 11.5v-7z" fill="#8fd3ff"/><path d="M8 8 15 4.5v7L8 15z" fill="#4f9fd6"/><path d="M8 8v7L1 11.5v-7z" fill="#6cb8ea"/><path d="M8 1 15 4.5 8 8 1 4.5z" fill="#c9ecff"/></svg>100</span></button>
+          <button type="button" data-gem-product="gems_35" class="wood-btn shop-buy-btn"><span class="gem-charge-amount" dir="ltr"><svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>35</span><span class="cube-price" dir="ltr"><svg class="cube-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1 15 4.5v7L8 15 1 11.5v-7z" fill="#8fd3ff"/><path d="M8 8 15 4.5v7L8 15z" fill="#4f9fd6"/><path d="M8 8v7L1 11.5v-7z" fill="#6cb8ea"/><path d="M8 1 15 4.5 8 8 1 4.5z" fill="#c9ecff"/></svg>300</span></button>
+          <button type="button" data-gem-product="gems_80" class="wood-btn shop-buy-btn"><span class="gem-charge-amount" dir="ltr"><svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>80</span><span class="cube-price" dir="ltr"><svg class="cube-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1 15 4.5v7L8 15 1 11.5v-7z" fill="#8fd3ff"/><path d="M8 8 15 4.5v7L8 15z" fill="#4f9fd6"/><path d="M8 8v7L1 11.5v-7z" fill="#6cb8ea"/><path d="M8 1 15 4.5 8 8 1 4.5z" fill="#c9ecff"/></svg>600</span></button>
+        </div>
+      </div>
+
       <!-- Packages Section -->
       <div class="shop-section">
         <h3 class="shop-section-title" data-i18n="shopPackages">패키지 상품</h3>
@@ -3007,6 +3025,10 @@
     // Store builds (scripts/build_targets.js) set window.GearixStore; itch.io has no in-game sales, so 1 gem every 5 levels.
     const STORE = window.GearixStore || 'web';
     document.documentElement.dataset.store = STORE;
+    // Nekoland build: platform SDK (/__neko/sdk.js) for cube payments, pause/resume and screen insets.
+    const neko = STORE === 'nekoland' ? window.Nekoland?.sdk : null;
+    const GEM_PRODUCTS = {gems_10: 10, gems_35: 35, gems_80: 80}; // productId -> gems, prices live in nekogame.json
+    let platformPaused = false;
     // Shared levels + analytics server (server/), set at build time by LEVELS_API; empty = offline.
     const LEVELS_API = window.GearixLevelsApi || '';
     const SUPPORT_URL = window.GearixSupportUrl || '';
@@ -3174,7 +3196,18 @@
     const OPTIONS_KEY = 'gearix_options_v1';
     const locales = window.GearixLocales;
     const FLAGS = 'KR CN JP US AU GB CA DE FR IT ES PT NL BE CH AT SE NO DK FI IE PL CZ HU RO GR TR UA RU IL SA AE EG ZA NG KE IN PK BD ID MY SG TH VN PH TW HK MO NZ MX BR AR CL CO PE'.split(' ');
-    const settings = { language: 'ko', flag: FLAGS.find(c => c === new Intl.Locale(navigator.language).maximize().region) || 'KR', music: true, musicVolume: 38, effects: true, effectsVolume: 80 };
+    // First visit: the first browser language we support (zh by script, pt as pt-BR), else English.
+    const detectLanguage = () => {
+      for (const tag of navigator.languages || [navigator.language]) {
+        try {
+          const l = new Intl.Locale(tag).maximize();
+          const code = l.language === 'zh' ? 'zh-' + l.script : l.language === 'pt' ? 'pt-BR' : l.language;
+          if (Object.hasOwn(locales, code)) return code;
+        } catch {}
+      }
+      return 'en';
+    };
+    const settings = { language: detectLanguage(), flag: FLAGS.find(c => c === new Intl.Locale(navigator.language).maximize().region) || 'KR', music: true, musicVolume: 38, effects: true, effectsVolume: 80 };
     try {
       const saved = JSON.parse(localStorage.getItem(OPTIONS_KEY)) || {};
       if (Object.hasOwn(locales, saved.language)) settings.language = saved.language;
@@ -5512,7 +5545,7 @@
 
     function syncMusic() {
       music.volume = settings.musicVolume / 100;
-      if (!settings.music || !settings.musicVolume || document.hidden) {
+      if (!settings.music || !settings.musicVolume || document.hidden || platformPaused) {
         music.pause();
       } else if (audioAllowed && music.paused) {
         music.play().catch(() => {});
@@ -5528,7 +5561,7 @@
         range.value = volume;
         document.getElementById(channel + 'VolumeValue').value = volume + '%';
       }
-      sfx.setVolume(settings.effects && !document.hidden ? settings.effectsVolume / 100 : 0);
+      sfx.setVolume(settings.effects && !document.hidden && !platformPaused ? settings.effectsVolume / 100 : 0);
       syncMusic();
     }
 
@@ -5540,10 +5573,48 @@
     document.addEventListener('click', allowAudio);
     document.addEventListener('keydown', allowAudio);
     document.addEventListener('visibilitychange', () => {
-      sfx.setVolume(!document.hidden && settings.effects ? settings.effectsVolume / 100 : 0);
-      syncMusic();
+      updateAudioControls();
     });
     window.addEventListener('pagehide', () => { music.pause(); sfx.setVolume(0); });
+
+    if (neko) {
+      const grantGems = async purchase => {
+        const gems = GEM_PRODUCTS[purchase.productId];
+        if (!gems || purchase.state !== 'completed') return;
+        saveData.gems += gems;
+        persistSave(); // save the grant before consume, so a crash never loses it
+        updateInventoryUI();
+        await neko.payments.consume(purchase.purchaseId);
+      };
+      const applyInsets = ({menu, safeArea: a = {top: 0, right: 0, bottom: 0, left: 0}} = {}) => {
+        const root = document.documentElement.style;
+        // Platform menu button sits top-left: push content below it only when it overlaps the window.
+        const shellLeft = (innerWidth - Math.min(innerWidth, 432)) / 2;
+        const top = Math.max(a.top, menu && menu.x < shellLeft + 60 ? menu.y + menu.height + 4 : 0);
+        root.setProperty('--inset-t', top + 'px'); root.setProperty('--inset-b', a.bottom + 'px');
+        root.setProperty('--inset-l', a.left + 'px'); root.setProperty('--inset-r', a.right + 'px');
+        root.setProperty('--inset-y', top + a.bottom + 'px'); root.setProperty('--inset-x', a.left + a.right + 'px');
+      };
+      neko.init({gameId: 'gearix'}).then(async () => {
+        applyInsets(neko.insets);
+        neko.on('insets.changed', applyInsets);
+        neko.on('pause', () => { platformPaused = true; updateAudioControls(); });
+        neko.on('resume', () => { platformPaused = false; updateAudioControls(); });
+        if (!cabinet.hidden) neko.gameplayStart();
+        for (const purchase of await neko.payments.getPurchases()) await grantGems(purchase); // recover ungranted buys
+      }).catch(err => console.warn('Nekoland SDK', err));
+      for (const btn of document.querySelectorAll('[data-gem-product]')) {
+        btn.onclick = async () => {
+          btn.disabled = true;
+          try {
+            await grantGems(await neko.payments.purchase({productId: btn.dataset.gemProduct}));
+            sfx.bulbOn(2);
+          } catch (err) {
+            if (err?.code !== 'USER_CANCELLED') setShopStatus('purchaseFailed', 'error');
+          } finally { btn.disabled = false; }
+        };
+      }
+    }
     window.addEventListener('pageshow', updateAudioControls);
 
     for (const channel of ['music', 'effects']) {
@@ -5593,6 +5664,7 @@
     let leaveOpenedAt = 0;
     function showScene(scene) {
       for (const page of [homeScene, stageScene, shopScene, cabinet, workshopScene, editorScene]) page.hidden = page !== scene;
+      if (neko) scene === cabinet ? neko.gameplayStart() : neko.gameplayStop();
       if (scene !== cabinet && scene !== shopScene) telemetry.endLevel(false); // left the level (shop trips keep the attempt open)
       if (scene !== cabinet) {
         cancelDrag();
