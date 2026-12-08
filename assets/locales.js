@@ -338,30 +338,30 @@ window.GearixLocales = (() => {
     for (const [index, key] of reactKeys.entries()) locale.text[key] = values[index];
   }
 
-  const tooEasyKeys = ['tooEasyTitle', 'yes', 'no', 'challengeYourLevel'];
+  const tooEasyKeys = ['tooEasyTitle', 'yes', 'no'];
   const tooEasyRows = {
-    "ko": "레벨이 너무 쉬운가요?|예|아니요|당신에게 맞는 레벨에 도전하세요",
-    "en": "Are the levels too easy?|Yes|No|Challenge a level that fits you",
-    "zh-Hans": "关卡太简单了吗？|是|否|挑战适合你的关卡吧",
-    "zh-Hant": "關卡太簡單了嗎？|是|否|挑戰適合你的關卡吧",
-    "ja": "レベルが簡単すぎますか？|はい|いいえ|あなたに合ったレベルに挑戦しましょう",
-    "es": "¿Los niveles son muy fáciles?|Sí|No|Desafía un nivel a tu medida",
-    "fr": "Les niveaux sont-ils trop faciles ?|Oui|Non|Relevez un niveau à votre mesure",
-    "de": "Sind die Level zu leicht?|Ja|Nein|Fordere ein Level heraus, das zu dir passt",
-    "it": "I livelli sono troppo facili?|Sì|No|Sfida un livello adatto a te",
-    "pt-BR": "As fases estão fáceis demais?|Sim|Não|Desafie uma fase no seu nível",
-    "ru": "Уровни слишком простые?|Да|Нет|Попробуйте уровень под ваш навык",
-    "uk": "Рівні занадто прості?|Так|Ні|Спробуйте рівень, що пасує саме вам",
-    "tr": "Bölümler fazla mı kolay?|Evet|Hayır|Seviyene uygun bir bölüme meydan oku",
-    "ar": "هل المراحل سهلة جدًا؟|نعم|لا|تحدَّ مرحلة تناسب مستواك",
-    "hi": "क्या लेवल बहुत आसान हैं?|हाँ|नहीं|अपने स्तर के अनुरूप लेवल की चुनौती लें",
-    "th": "ด่านง่ายเกินไปไหม?|ใช่|ไม่|ท้าทายด่านที่เหมาะกับคุณ",
-    "vi": "Màn chơi quá dễ phải không?|Có|Không|Hãy thử thách màn chơi phù hợp với bạn",
-    "id": "Level terlalu mudah?|Ya|Tidak|Tantang level yang sesuai denganmu",
-    "ms": "Tahap terlalu mudah?|Ya|Tidak|Cabar tahap yang sesuai dengan anda",
-    "nl": "Zijn de levels te makkelijk?|Ja|Nee|Daag een level uit dat bij je past",
-    "pl": "Czy poziomy są za łatwe?|Tak|Nie|Rzuć wyzwanie poziomowi na miarę swoich sił",
-    "sv": "Är nivåerna för lätta?|Ja|Nej|Utmana en nivå som passar dig",
+    "ko": "레벨이 너무 쉬운가요?|예|아니요",
+    "en": "Are the levels too easy?|Yes|No",
+    "zh-Hans": "关卡太简单了吗？|是|否",
+    "zh-Hant": "關卡太簡單了嗎？|是|否",
+    "ja": "レベルが簡単すぎますか？|はい|いいえ",
+    "es": "¿Los niveles son muy fáciles?|Sí|No",
+    "fr": "Les niveaux sont-ils trop faciles ?|Oui|Non",
+    "de": "Sind die Level zu leicht?|Ja|Nein",
+    "it": "I livelli sono troppo facili?|Sì|No",
+    "pt-BR": "As fases estão fáceis demais?|Sim|Não",
+    "ru": "Уровни слишком простые?|Да|Нет",
+    "uk": "Рівні занадто прості?|Так|Ні",
+    "tr": "Bölümler fazla mı kolay?|Evet|Hayır",
+    "ar": "هل المراحل سهلة جدًا؟|نعم|لا",
+    "hi": "क्या लेवल बहुत आसान हैं?|हाँ|नहीं",
+    "th": "ด่านง่ายเกินไปไหม?|ใช่|ไม่",
+    "vi": "Màn chơi quá dễ phải không?|Có|Không",
+    "id": "Level terlalu mudah?|Ya|Tidak",
+    "ms": "Tahap terlalu mudah?|Ya|Tidak",
+    "nl": "Zijn de levels te makkelijk?|Ja|Nee",
+    "pl": "Czy poziomy są za łatwe?|Tak|Nie",
+    "sv": "Är nivåerna för lätta?|Ja|Nej",
   };
   for (const [code, locale] of Object.entries(locales)) {
     const values = tooEasyRows[code].split('|');

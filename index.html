@@ -777,30 +777,6 @@
     #stageScene {
       position: relative;
     }
-    .stage-toast {
-      position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-6px);
-      max-width: calc(100% - 28px);
-      padding: 8px 15px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #5c2a12f5, #3a190af7);
-      border: 1.5px solid #fde047;
-      color: #fffbeb;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(253, 224, 71, 0.35);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 35;
-    }
-    .stage-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
     .shop-stock-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1309,8 +1285,6 @@
         </div>
       </div>
     </div>
-
-    <div id="stageToast" role="status" class="stage-toast" aria-live="polite"></div>
   </section>
 
   <!-- Hint Shop Scene -->
@@ -3331,7 +3305,6 @@
     let rejectFlash = null;   // { x, y, r, conflicts, ttl }
     let particles = [];
     let toastTimeout = null;
-    let stageToastTimeout = null;
     let shopStatusTimeout = null;
     let prevLitCount = 0;
     let prevLitKeys = new Set();
@@ -3353,7 +3326,6 @@
     const statusText = document.getElementById('statusText');
     const statusBadge = document.getElementById('statusBadge');
     const boardToast = document.getElementById('boardToast');
-    const stageToast = document.getElementById('stageToast');
     const clearOverlay = document.getElementById('clearOverlay');
     const leaveOverlay = document.getElementById('leaveOverlay');
     const tooEasyOverlay = document.getElementById('tooEasyOverlay');
@@ -5196,20 +5168,6 @@
       }
     }
 
-    function showStageToast(key, duration = 4600) {
-      stageToast.dataset.message = key;
-      stageToast.textContent = tr(key);
-      stageToast.classList.add('show');
-      clearTimeout(stageToastTimeout);
-      stageToastTimeout = setTimeout(hideStageToast, duration);
-    }
-
-    function hideStageToast() {
-      clearTimeout(stageToastTimeout);
-      stageToast.classList.remove('show');
-      delete stageToast.dataset.message;
-    }
-
     function openTooEasyModal() {
       tooEasyOverlay.classList.remove('hidden');
       document.getElementById('btnTooEasyYes').focus({ preventScroll: true });
@@ -5230,7 +5188,6 @@
       highlightedInfLevel = { diff: 'hard', num: 1 };
       renderStageScene();
       showScene(stageScene);
-      showStageToast('challengeYourLevel');
       requestAnimationFrame(() => {
         const tile = stageBody.querySelector('button[data-inf-diff="hard"][data-inf-num="1"]');
         if (tile) {
@@ -5665,7 +5622,6 @@
       document.getElementById('musicVolume').setAttribute('aria-label', tr('music') + ' · ' + tr('volume'));
       document.getElementById('effectsVolume').setAttribute('aria-label', tr('effects') + ' · ' + tr('volume'));
       if (boardToast.dataset.message) boardToast.textContent = tr(boardToast.dataset.message);
-      if (stageToast.dataset.message) stageToast.textContent = tr(stageToast.dataset.message);
       if (shopStatus.dataset.message) shopStatus.textContent = tr(shopStatus.dataset.message);
       updateInventoryUI();
       if (!stageScene.hidden) renderStageScene();
@@ -5809,7 +5765,6 @@
       if (scene !== stageScene) {
         closeUnlockPackModal();
         highlightedInfLevel = null;
-        hideStageToast();
       }
       updateInventoryUI();
       if (scene === homeScene) updateStartButton();
