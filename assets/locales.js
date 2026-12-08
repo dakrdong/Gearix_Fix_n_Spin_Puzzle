@@ -302,30 +302,30 @@ window.GearixLocales = (() => {
     "pl": "Kręci się sam. Silniki o przeciwnych kierunkach zacinają się po spotkaniu.|Zębatka, którą gracz wstawia ze skrzynki; na planszy zostaje tylko kołek.|Żarówka świeci, gdy się kręci. Ze strzałką musi kręcić się w tę stronę.|Nieruchoma zębatka; tylko przekazuje obrót.|Usuwa dotkniętą część.|Stała zębatka zmienia zaznaczone rozmiary przy każdym dotknięciu; znajdź właściwy.",
     "sv": "Snurrar själv. Motorer med motsatt riktning kärvar när de möts.|Kugghjul som spelaren sätter från lådan; bara stiftet blir kvar på brädet.|Lampa som lyser när den snurrar. Med pil måste den snurra åt det hållet.|Fast kugghjul; för bara vidare rotationen.|Raderar den tryckta delen.|Fast kugghjul som byter mellan valda storlekar vid varje tryck; hitta rätt storlek."
   };
-  const reactKeys = ['reactEasy', 'reactOk', 'reactHard', 'reactBoring', 'reactFine', 'reactFun', 'reactRecommend', 'userPlayed', 'cleared', 'gaveUp', 'exit', 'flag', 'publish', 'published', 'uploadFailed', 'donate', 'shopGems', 'purchaseFailed'];
+  const reactKeys = ['reactEasy', 'reactOk', 'reactHard', 'reactBoring', 'reactFine', 'reactFun', 'reactRecommend', 'userPlayed', 'cleared', 'gaveUp', 'exit', 'flag', 'publish', 'published', 'uploadFailed', 'donate', 'shopGems', 'purchaseFailed', 'platformMenu'];
   const reactRows = {
-    "ko": "쉬움|적당함|어려움|재미없음|무난함|재밌음|추천|내가 플레이한|클리어|포기|나가기|국기|올리기|올림|올리지 못했어요. 다시 시도해 주세요|후원하기|보석 충전|구매 실패",
-    "en": "Easy|Just right|Hard|Not fun|Okay|Fun|Recommend|Played|Cleared|Gave up|Exit|Flag|Publish|Published|Could not publish. Try again|Support|Gems|Purchase failed",
-    "zh-Hans": "简单|适中|困难|无聊|还行|有趣|推荐|我玩过的|已通关|已放弃|退出|国旗|发布|已发布|发布失败，请重试|赞助|宝石|购买失败",
-    "zh-Hant": "簡單|適中|困難|無聊|還行|有趣|推薦|我玩過的|已通關|已放棄|退出|國旗|發布|已發布|發布失敗，請重試|贊助|寶石|購買失敗",
-    "ja": "簡単|ちょうどいい|難しい|つまらない|まあまあ|面白い|おすすめ|プレイ済み|クリア|ギブアップ|終了|国旗|公開|公開済み|公開できませんでした。もう一度お試しください|応援する|ジェム|購入に失敗しました",
-    "es": "Fácil|Justo|Difícil|Aburrido|Normal|Divertido|Recomiendo|Jugados|Superado|Abandonado|Salir|Bandera|Publicar|Publicado|No se pudo publicar. Inténtalo de nuevo|Apoyar|Gemas|Error en la compra",
-    "fr": "Facile|Juste bien|Difficile|Ennuyeux|Correct|Amusant|Je recommande|Joués|Réussi|Abandonné|Quitter|Drapeau|Publier|Publié|Publication impossible. Réessayez|Soutenir|Gemmes|Échec de l'achat",
-    "de": "Leicht|Genau richtig|Schwer|Langweilig|Okay|Spaßig|Empfehlen|Gespielt|Geschafft|Aufgegeben|Beenden|Flagge|Veröffentlichen|Veröffentlicht|Veröffentlichen fehlgeschlagen. Erneut versuchen|Unterstützen|Edelsteine|Kauf fehlgeschlagen",
-    "it": "Facile|Giusto|Difficile|Noioso|Discreto|Divertente|Consiglio|Giocati|Completato|Abbandonato|Esci|Bandiera|Pubblica|Pubblicato|Pubblicazione non riuscita. Riprova|Sostieni|Gemme|Acquisto non riuscito",
-    "pt-BR": "Fácil|Na medida|Difícil|Chato|Ok|Divertido|Recomendo|Jogados|Concluído|Desistiu|Sair|Bandeira|Publicar|Publicado|Não foi possível publicar. Tente de novo|Apoiar|Gemas|Falha na compra",
-    "ru": "Легко|В самый раз|Сложно|Скучно|Нормально|Весело|Советую|Сыгранные|Пройдено|Сдался|Выйти|Флаг|Опубликовать|Опубликовано|Не удалось опубликовать. Попробуйте ещё раз|Поддержать|Самоцветы|Ошибка покупки",
-    "uk": "Легко|Саме те|Складно|Нудно|Нормально|Весело|Раджу|Зіграні|Пройдено|Здався|Вийти|Прапор|Опублікувати|Опубліковано|Не вдалося опублікувати. Спробуйте ще раз|Підтримати|Самоцвіти|Помилка покупки",
-    "tr": "Kolay|Tam kıvamında|Zor|Sıkıcı|İdare eder|Eğlenceli|Öneririm|Oynadıklarım|Tamamlandı|Vazgeçildi|Çık|Bayrak|Yayınla|Yayınlandı|Yayınlanamadı. Tekrar dene|Destekle|Mücevherler|Satın alma başarısız",
-    "ar": "سهل|مناسب|صعب|ممل|مقبول|ممتع|أنصح به|ما لعبته|مكتمل|انسحاب|خروج|العلم|نشر|تم النشر|تعذّر النشر. حاول مرة أخرى|ادعمنا|جواهر|فشل الشراء",
-    "hi": "आसान|ठीक|कठिन|बोरिंग|ठीक-ठाक|मज़ेदार|सुझाऊँगा|खेले गए|पूरा किया|छोड़ दिया|बाहर निकलें|झंडा|प्रकाशित करें|प्रकाशित|प्रकाशित नहीं हो सका। फिर से कोशिश करें|सहयोग करें|रत्न|खरीद विफल",
-    "th": "ง่าย|พอดี|ยาก|ไม่สนุก|พอใช้|สนุก|แนะนำ|ที่เคยเล่น|ผ่านแล้ว|ยอมแพ้|ออก|ธงชาติ|เผยแพร่|เผยแพร่แล้ว|เผยแพร่ไม่สำเร็จ ลองอีกครั้ง|สนับสนุน|อัญมณี|ซื้อไม่สำเร็จ",
-    "vi": "Dễ|Vừa sức|Khó|Chán|Tạm|Vui|Đề xuất|Đã chơi|Đã qua|Bỏ cuộc|Thoát|Quốc kỳ|Đăng|Đã đăng|Không đăng được. Hãy thử lại|Ủng hộ|Đá quý|Mua thất bại",
-    "id": "Mudah|Pas|Sulit|Membosankan|Lumayan|Seru|Rekomendasi|Dimainkan|Selesai|Menyerah|Keluar|Bendera|Terbitkan|Diterbitkan|Gagal menerbitkan. Coba lagi|Dukung|Permata|Pembelian gagal",
-    "ms": "Mudah|Sesuai|Sukar|Membosankan|Boleh tahan|Seronok|Disyorkan|Dimainkan|Selesai|Menyerah|Keluar|Bendera|Terbitkan|Diterbitkan|Gagal menerbitkan. Cuba lagi|Sokong|Permata|Pembelian gagal",
-    "nl": "Makkelijk|Precies goed|Moeilijk|Saai|Prima|Leuk|Aanrader|Gespeeld|Gehaald|Opgegeven|Afsluiten|Vlag|Publiceren|Gepubliceerd|Publiceren mislukt. Probeer opnieuw|Steunen|Edelstenen|Aankoop mislukt",
-    "pl": "Łatwe|W sam raz|Trudne|Nudne|W porządku|Fajne|Polecam|Zagrane|Ukończone|Poddano|Wyjdź|Flaga|Opublikuj|Opublikowano|Nie udało się opublikować. Spróbuj ponownie|Wesprzyj|Klejnoty|Zakup nieudany",
-    "sv": "Lätt|Lagom|Svår|Tråkig|Okej|Rolig|Rekommenderar|Spelade|Klarad|Gav upp|Avsluta|Flagga|Publicera|Publicerad|Kunde inte publicera. Försök igen|Stöd|Ädelstenar|Köpet misslyckades"
+    "ko": "쉬움|적당함|어려움|재미없음|무난함|재밌음|추천|내가 플레이한|클리어|포기|나가기|국기|올리기|올림|올리지 못했어요. 다시 시도해 주세요|후원하기|보석 충전|구매 실패|네코랜드 메뉴",
+    "en": "Easy|Just right|Hard|Not fun|Okay|Fun|Recommend|Played|Cleared|Gave up|Exit|Flag|Publish|Published|Could not publish. Try again|Support|Gems|Purchase failed|Nekoland menu",
+    "zh-Hans": "简单|适中|困难|无聊|还行|有趣|推荐|我玩过的|已通关|已放弃|退出|国旗|发布|已发布|发布失败，请重试|赞助|宝石|购买失败|Nekoland 菜单",
+    "zh-Hant": "簡單|適中|困難|無聊|還行|有趣|推薦|我玩過的|已通關|已放棄|退出|國旗|發布|已發布|發布失敗，請重試|贊助|寶石|購買失敗|Nekoland 選單",
+    "ja": "簡単|ちょうどいい|難しい|つまらない|まあまあ|面白い|おすすめ|プレイ済み|クリア|ギブアップ|終了|国旗|公開|公開済み|公開できませんでした。もう一度お試しください|応援する|ジェム|購入に失敗しました|Nekolandメニュー",
+    "es": "Fácil|Justo|Difícil|Aburrido|Normal|Divertido|Recomiendo|Jugados|Superado|Abandonado|Salir|Bandera|Publicar|Publicado|No se pudo publicar. Inténtalo de nuevo|Apoyar|Gemas|Error en la compra|Menú de Nekoland",
+    "fr": "Facile|Juste bien|Difficile|Ennuyeux|Correct|Amusant|Je recommande|Joués|Réussi|Abandonné|Quitter|Drapeau|Publier|Publié|Publication impossible. Réessayez|Soutenir|Gemmes|Échec de l'achat|Menu Nekoland",
+    "de": "Leicht|Genau richtig|Schwer|Langweilig|Okay|Spaßig|Empfehlen|Gespielt|Geschafft|Aufgegeben|Beenden|Flagge|Veröffentlichen|Veröffentlicht|Veröffentlichen fehlgeschlagen. Erneut versuchen|Unterstützen|Edelsteine|Kauf fehlgeschlagen|Nekoland-Menü",
+    "it": "Facile|Giusto|Difficile|Noioso|Discreto|Divertente|Consiglio|Giocati|Completato|Abbandonato|Esci|Bandiera|Pubblica|Pubblicato|Pubblicazione non riuscita. Riprova|Sostieni|Gemme|Acquisto non riuscito|Menu Nekoland",
+    "pt-BR": "Fácil|Na medida|Difícil|Chato|Ok|Divertido|Recomendo|Jogados|Concluído|Desistiu|Sair|Bandeira|Publicar|Publicado|Não foi possível publicar. Tente de novo|Apoiar|Gemas|Falha na compra|Menu Nekoland",
+    "ru": "Легко|В самый раз|Сложно|Скучно|Нормально|Весело|Советую|Сыгранные|Пройдено|Сдался|Выйти|Флаг|Опубликовать|Опубликовано|Не удалось опубликовать. Попробуйте ещё раз|Поддержать|Самоцветы|Ошибка покупки|Меню Nekoland",
+    "uk": "Легко|Саме те|Складно|Нудно|Нормально|Весело|Раджу|Зіграні|Пройдено|Здався|Вийти|Прапор|Опублікувати|Опубліковано|Не вдалося опублікувати. Спробуйте ще раз|Підтримати|Самоцвіти|Помилка покупки|Меню Nekoland",
+    "tr": "Kolay|Tam kıvamında|Zor|Sıkıcı|İdare eder|Eğlenceli|Öneririm|Oynadıklarım|Tamamlandı|Vazgeçildi|Çık|Bayrak|Yayınla|Yayınlandı|Yayınlanamadı. Tekrar dene|Destekle|Mücevherler|Satın alma başarısız|Nekoland menüsü",
+    "ar": "سهل|مناسب|صعب|ممل|مقبول|ممتع|أنصح به|ما لعبته|مكتمل|انسحاب|خروج|العلم|نشر|تم النشر|تعذّر النشر. حاول مرة أخرى|ادعمنا|جواهر|فشل الشراء|قائمة Nekoland",
+    "hi": "आसान|ठीक|कठिन|बोरिंग|ठीक-ठाक|मज़ेदार|सुझाऊँगा|खेले गए|पूरा किया|छोड़ दिया|बाहर निकलें|झंडा|प्रकाशित करें|प्रकाशित|प्रकाशित नहीं हो सका। फिर से कोशिश करें|सहयोग करें|रत्न|खरीद विफल|Nekoland मेनू",
+    "th": "ง่าย|พอดี|ยาก|ไม่สนุก|พอใช้|สนุก|แนะนำ|ที่เคยเล่น|ผ่านแล้ว|ยอมแพ้|ออก|ธงชาติ|เผยแพร่|เผยแพร่แล้ว|เผยแพร่ไม่สำเร็จ ลองอีกครั้ง|สนับสนุน|อัญมณี|ซื้อไม่สำเร็จ|เมนู Nekoland",
+    "vi": "Dễ|Vừa sức|Khó|Chán|Tạm|Vui|Đề xuất|Đã chơi|Đã qua|Bỏ cuộc|Thoát|Quốc kỳ|Đăng|Đã đăng|Không đăng được. Hãy thử lại|Ủng hộ|Đá quý|Mua thất bại|Menu Nekoland",
+    "id": "Mudah|Pas|Sulit|Membosankan|Lumayan|Seru|Rekomendasi|Dimainkan|Selesai|Menyerah|Keluar|Bendera|Terbitkan|Diterbitkan|Gagal menerbitkan. Coba lagi|Dukung|Permata|Pembelian gagal|Menu Nekoland",
+    "ms": "Mudah|Sesuai|Sukar|Membosankan|Boleh tahan|Seronok|Disyorkan|Dimainkan|Selesai|Menyerah|Keluar|Bendera|Terbitkan|Diterbitkan|Gagal menerbitkan. Cuba lagi|Sokong|Permata|Pembelian gagal|Menu Nekoland",
+    "nl": "Makkelijk|Precies goed|Moeilijk|Saai|Prima|Leuk|Aanrader|Gespeeld|Gehaald|Opgegeven|Afsluiten|Vlag|Publiceren|Gepubliceerd|Publiceren mislukt. Probeer opnieuw|Steunen|Edelstenen|Aankoop mislukt|Nekoland-menu",
+    "pl": "Łatwe|W sam raz|Trudne|Nudne|W porządku|Fajne|Polecam|Zagrane|Ukończone|Poddano|Wyjdź|Flaga|Opublikuj|Opublikowano|Nie udało się opublikować. Spróbuj ponownie|Wesprzyj|Klejnoty|Zakup nieudany|Menu Nekoland",
+    "sv": "Lätt|Lagom|Svår|Tråkig|Okej|Rolig|Rekommenderar|Spelade|Klarad|Gav upp|Avsluta|Flagga|Publicera|Publicerad|Kunde inte publicera. Försök igen|Stöd|Ädelstenar|Köpet misslyckades|Nekoland-meny"
   };
   for (const [code, locale] of Object.entries(locales)) {
     const values = toolHelpRows[code].split('|');

@@ -30,6 +30,7 @@
       overflow-x: hidden;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     body { background: radial-gradient(ellipse at 50% 15%, #443126, #161313 69%) !important; }
@@ -797,7 +798,7 @@
       padding-right: 2px;
     }
     html[data-store="itchio"] .shop-section:has(.shop-pack-card, .shop-bundle-card) { display: none; }
-    html:not([data-store="nekoland"]) .gem-charge { display: none; }
+    html:not([data-store="nekoland"]) :is(.gem-charge, .neko-only) { display: none; }
     .gem-charge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .gem-charge-grid .shop-buy-btn { flex-direction: column; gap: 4px; min-height: 72px; padding: 8px 4px; }
     .gem-charge-amount { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 800; }
@@ -1793,6 +1794,9 @@
           <label class="audio-volume" for="effectsVolume">
             <span data-i18n="volume">음량</span><input id="effectsVolume" type="range" min="0" max="100"><output for="effectsVolume" id="effectsVolumeValue"></output>
           </label>
+        </div>
+        <div class="settings-group neko-only">
+          <button id="nekoMenu" type="button" class="wood-btn-dark w-full h-11 px-4 rounded-xl text-sm font-bold" data-i18n="platformMenu">네코랜드 메뉴</button>
         </div>
       </div>
     </form>
@@ -3131,8 +3135,11 @@
       }
     } catch (_) {}
 
+    let cloudSave = null; // Nekoland: sdk.storage writer once the cloud save is loaded
     function persistSave() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (_) {}
+      const json = JSON.stringify(saveData);
+      try { localStorage.setItem(STORAGE_KEY, json); } catch (_) {}
+      return cloudSave?.(json);
     }
 
     function infiniteLevelKey(diff, num) {
@@ -3232,8 +3239,8 @@
     const locales = window.GearixLocales;
     const FLAGS = 'KR CN JP US AU GB CA DE FR IT ES PT NL BE CH AT SE NO DK FI IE PL CZ HU RO GR TR UA RU IL SA AE EG ZA NG KE IN PK BD ID MY SG TH VN PH TW HK MO NZ MX BR AR CL CO PE'.split(' ');
     // First visit: the first browser language we support (zh by script, pt as pt-BR), else English.
-    const detectLanguage = () => {
-      for (const tag of navigator.languages || [navigator.language]) {
+    const detectLanguage = (tags = navigator.languages || [navigator.language]) => {
+      for (const tag of tags) {
         try {
           const l = new Intl.Locale(tag).maximize();
           const code = l.language === 'zh' ? 'zh-' + l.script : l.language === 'pt' ? 'pt-BR' : l.language;
@@ -3242,10 +3249,11 @@
       }
       return 'en';
     };
+    let languagePicked = false; // a saved language beats the platform account locale
     const settings = { language: detectLanguage(), flag: FLAGS.find(c => c === new Intl.Locale(navigator.language).maximize().region) || 'KR', music: true, musicVolume: 38, effects: true, effectsVolume: 80 };
     try {
       const saved = JSON.parse(localStorage.getItem(OPTIONS_KEY)) || {};
-      if (Object.hasOwn(locales, saved.language)) settings.language = saved.language;
+      if (Object.hasOwn(locales, saved.language)) { settings.language = saved.language; languagePicked = true; }
       if (FLAGS.includes(saved.flag)) settings.flag = saved.flag;
       for (const key of ['music', 'effects']) {
         if (typeof saved[key] === 'boolean') settings[key] = saved[key];
@@ -5671,9 +5679,13 @@
       const grantGems = async purchase => {
         const gems = GEM_PRODUCTS[purchase.productId];
         if (!gems || purchase.state !== 'completed') return;
-        saveData.gems += gems;
-        persistSave(); // save the grant before consume, so a crash never loses it
-        updateInventoryUI();
+        const granted = saveData.grantedIds = Array.isArray(saveData.grantedIds) ? saveData.grantedIds : [];
+        if (!granted.includes(purchase.purchaseId)) {
+          saveData.gems += gems;
+          saveData.grantedIds = [...granted, purchase.purchaseId].slice(-50);
+          await persistSave(); // save the grant (cloud too) before consume, so neither a crash nor a retry double-grants
+          updateInventoryUI();
+        }
         await neko.payments.consume(purchase.purchaseId);
       };
       const applyInsets = ({menu, safeArea: a = {top: 0, right: 0, bottom: 0, left: 0}} = {}) => {
@@ -5687,10 +5699,28 @@
       };
       neko.init({gameId: 'gearix'}).then(async () => {
         applyInsets(neko.insets);
+        if (!languagePicked && neko.player?.locale) {
+          const code = detectLanguage([neko.player.locale]);
+          if (code !== settings.language) { settings.language = code; applyLanguage(); }
+        }
+        document.getElementById('nekoMenu').onclick = () => { optionsDialog.close(); neko.openMenu().catch(() => {}); };
         neko.on('insets.changed', applyInsets);
         neko.on('pause', () => { platformPaused = true; updateAudioControls(); });
         neko.on('resume', () => { platformPaused = false; updateAudioControls(); });
         if (!cabinet.hidden) neko.gameplayStart();
+        // Cloud save is the source of truth: a newer one from another device replaces this one (single reload),
+        // an empty one takes this device's progress. ponytail: workshop drafts and options stay per device.
+        const cloud = (await neko.storage.get(['save'])).save;
+        const local = JSON.stringify(saveData);
+        if (cloud && cloud !== local && !sessionStorage.getItem('gearixCloudSync')) {
+          sessionStorage.setItem('gearixCloudSync', '1');
+          localStorage.setItem(STORAGE_KEY, cloud);
+          return location.reload();
+        }
+        sessionStorage.removeItem('gearixCloudSync');
+        cloudSave = json => neko.storage.set({save: json}).catch(err => console.warn('cloud save', err));
+        if (cloud !== local) await persistSave();
+        neko.on('player.changed', () => location.reload()); // signed in / switched account: load that account's save
         for (const purchase of await neko.payments.getPurchases()) await grantGems(purchase); // recover ungranted buys
       }).catch(err => console.warn('Nekoland SDK', err));
       for (const btn of document.querySelectorAll('[data-gem-product]')) {
