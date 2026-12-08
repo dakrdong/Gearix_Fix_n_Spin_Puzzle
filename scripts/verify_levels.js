@@ -815,6 +815,12 @@ function buildLevels() {
   }
 
   levels.forEach((level, i) => { level.id = i + 1; }); // ids follow list order
+  // Variable fixed gears (verified at their answer size; the game starts them smaller).
+  for (const [id, peg] of [[15, 3], [18, 4], [21, 1], [24, 1]]) {
+    const level = levels[id - 1];
+    level.pegs[peg].fixed = { type: 'fixed', size: level.solution.find(step => step.peg === peg).size };
+    level.solution = level.solution.filter(step => step.peg !== peg);
+  }
   return levels;
 }
 

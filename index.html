@@ -306,7 +306,7 @@
       gap: 8px;
       font-weight: 700;
     }
-    #languageSelect {
+    #languageSelect, #flagSelect {
       width: 100%;
       min-height: 44px;
       padding: 6px 9px;
@@ -317,7 +317,7 @@
       color-scheme: dark;
       cursor: pointer;
     }
-    #languageSelect, #languageSelect option { direction: ltr; text-align: left; }
+    #languageSelect, #languageSelect option, #flagSelect, #flagSelect option { direction: ltr; text-align: left; }
     .audio-toggle {
       appearance: none;
       position: relative;
@@ -1720,6 +1720,10 @@
           <select id="languageSelect" autocomplete="off" dir="ltr"></select>
         </div>
         <div class="settings-group">
+          <label for="flagSelect" data-i18n="flag">국기</label>
+          <select id="flagSelect" autocomplete="off" dir="ltr"></select>
+        </div>
+        <div class="settings-group">
           <label><span data-i18n="music">배경 음악</span><input id="musicEnabled" class="audio-toggle" type="checkbox" role="switch"></label>
           <label class="audio-volume" for="musicVolume">
             <span data-i18n="volume">음량</span><input id="musicVolume" type="range" min="0" max="100"><output for="musicVolume" id="musicVolumeValue"></output>
@@ -1737,6 +1741,7 @@
 
   <script src="assets/locales.js"></script>
   <script src="assets/editor.js"></script>
+  <script src="assets/community-levels.js"></script>
   <script>
   (() => {
     'use strict';
@@ -2540,6 +2545,14 @@
       }
 
       levels.forEach((level, i) => { level.id = i + 1; }); // ids follow list order
+      // Saw and Spanner each get two variable fixed gears: one answer gear becomes fixed, starts at its
+      // smallest size and must be tapped up to the answer. Its tray gear stays as a decoy.
+      for (const [id, peg, sizes] of [[15, 3, ['S', 'M', 'L']], [18, 4, ['S', 'M', 'L']], [21, 1, ['S', 'M', 'L']], [24, 1, ['M', 'L', 'XL']]]) {
+        const level = levels[id - 1];
+        const answer = level.solution.find(step => step.peg === peg).size;
+        level.pegs[peg].fixed = { type: 'fixed', size: answer, sizes, answer, start: sizes[0] };
+        level.solution = level.solution.filter(step => step.peg !== peg);
+      }
       return levels;
     }
 
@@ -2561,6 +2574,14 @@
         t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
+    }
+
+    function isVariableInfinite(difficulty, seedIdx) {
+      const block = Math.floor((seedIdx - 1) / 10);
+      const rng = makeSeededRng(`gearix-var-${difficulty}-${block}`);
+      const first = Math.floor(rng() * 10);
+      const second = (first + 1 + Math.floor(rng() * 9)) % 10;
+      return [first, second].includes((seedIdx - 1) % 10);
     }
 
     function generateInfiniteLevel(difficulty = 'normal', seedIdx = 1) {
@@ -2680,6 +2701,26 @@
           delete without[s.peg];
           return evaluatePhysics(lv, without).solved;
         })) continue;
+
+        // Two levels in every block of ten turn one answer gear into a variable fixed gear that starts
+        // small and has to be tapped up to its answer; its tray gear stays as a decoy.
+        if (isVariableInfinite(difficulty, seedIdx)) {
+          const picks = lv.solution.filter(s => SIZE_ORDER.indexOf(s.size) > 0).map(step => {
+            const ai = SIZE_ORDER.indexOf(step.size);
+            const sizes = SIZE_ORDER.slice(Math.max(0, ai - 2), ai + 1);
+            const at = size => ({ ...lv, pegs: lv.pegs.map((p, i) => (i === step.peg ? { ...p, fixed: { type: 'fixed', size } } : p)) });
+            const rest = { ...solMap };
+            delete rest[step.peg];
+            const ok = sizes.every(size => !evaluatePhysics(at(size), {}).solved)
+              && sizes.slice(0, -1).every(size => !evaluatePhysics(at(size), rest).solved);
+            return ok && { step, sizes };
+          }).filter(Boolean);
+          if (!picks.length) continue;
+          const { step, sizes } = picks[Math.floor(rng() * picks.length)];
+          lv.pegs[step.peg].fixed = { type: 'fixed', size: step.size, sizes, answer: step.size, start: sizes[0] };
+          lv.solution = lv.solution.filter(s => s !== step);
+          delete solMap[step.peg];
+        }
 
         // Add fake pins + unused gears for Normal (2-3) and Hard (3-5)
         if (cfg.decoyMax > 0) {
@@ -3107,10 +3148,12 @@
 
     const OPTIONS_KEY = 'gearix_options_v1';
     const locales = window.GearixLocales;
-    const settings = { language: 'ko', music: true, musicVolume: 38, effects: true, effectsVolume: 80 };
+    const FLAGS = 'KR CN JP US AU GB CA DE FR IT ES PT NL BE CH AT SE NO DK FI IE PL CZ HU RO GR TR UA RU IL SA AE EG ZA NG KE IN PK BD ID MY SG TH VN PH TW HK MO NZ MX BR AR CL CO PE'.split(' ');
+    const settings = { language: 'ko', flag: FLAGS.find(c => c === new Intl.Locale(navigator.language).maximize().region) || 'KR', music: true, musicVolume: 38, effects: true, effectsVolume: 80 };
     try {
       const saved = JSON.parse(localStorage.getItem(OPTIONS_KEY)) || {};
       if (Object.hasOwn(locales, saved.language)) settings.language = saved.language;
+      if (FLAGS.includes(saved.flag)) settings.flag = saved.flag;
       for (const key of ['music', 'effects']) {
         if (typeof saved[key] === 'boolean') settings[key] = saved[key];
       }
@@ -3444,10 +3487,12 @@
       return {angle, rotated, minTx, maxTx, minTy, maxTy};
     }
 
-    function randomizeBoardPose(level, basePegs, prevPegs) {
+    // Rigidly rotates and shifts the whole layout; with needLayouts only poses that still fit random pins count.
+    function randomizeBoardPose(level, basePegs, prevPegs, needLayouts = true) {
       const solutionSizes = Object.fromEntries(level.solution.map(step => [step.peg, step.size]));
       const margins = basePegs.map((peg, index) => {
-        const size = peg.fixed?.size ?? solutionSizes[index];
+        // A variable gear keeps room for its largest size.
+        const size = peg.fixed?.sizes ? peg.fixed.sizes.reduce((a, b) => (RAD[b] > RAD[a] ? b : a)) : peg.fixed?.size ?? solutionSizes[index];
         const origEdge = Math.min(peg.x, LOGICAL_W - peg.x, peg.y, BOARD_H - peg.y);
         const preferred = size ? gearOuterRadius(size) : 14;
         const minimum = size ? RAD[size] + 4.01 : 4;
@@ -3484,14 +3529,14 @@
             x: b.rotated[i].x + tx,
             y: b.rotated[i].y + ty,
           }));
-          const layouts = randomPinLayouts({...level, pegs});
-          if (layouts.length) candidates.push({pegs, layouts});
+          const layouts = needLayouts ? randomPinLayouts({...level, pegs}) : [];
+          if (layouts.length || !needLayouts) candidates.push({pegs, layouts});
         }
       }
 
       if (!candidates.length) {
         const pegs = basePegs.map(peg => ({...peg}));
-        return {pegs, layouts: randomPinLayouts({...level, pegs})};
+        return {pegs, layouts: needLayouts ? randomPinLayouts({...level, pegs}) : []};
       }
 
       if (prevPegs && prevPegs.length === basePegs.length && candidates.length > 1) {
@@ -3546,16 +3591,16 @@
       return result;
     }
 
+    // Every entry shows the layout at a fresh angle and position; random pins are then added around it.
     function populateRandomPins(level) {
-      if (!level.randomPins) return level;
       const basePegs = (level.basePegs ?? level.pegs.filter(peg => !peg.generated)).map(peg => ({...peg}));
       const poseKey = level.id ? `${level.chapter || ''}:${level.id}` : (level.test ? 'Custom:test' : null);
       const prevPegs = level.basePegs
         ? level.pegs.filter(peg => !peg.generated)
         : (poseKey ? lastBoardPose.get(poseKey) ?? null : null);
-      const {pegs, layouts} = randomizeBoardPose(level, basePegs, prevPegs);
+      const {pegs, layouts} = randomizeBoardPose(level, basePegs, prevPegs, Boolean(level.randomPins));
       if (poseKey) lastBoardPose.set(poseKey, pegs);
-      if (!layouts.length) return {...level, basePegs, pegs};
+      if (!level.randomPins || !layouts.length) return {...level, basePegs, pegs};
       const sites = layouts[Math.floor(Math.random() * layouts.length)].map(site => ({...site}));
       for (let i = 0; i < level.randomPins; i++) {
         const j = i + Math.floor(Math.random() * (sites.length - i));
@@ -3791,19 +3836,24 @@
 
     function cycleVarGear(pegIdx) {
       const peg = currentLevel.pegs[pegIdx], f = peg.fixed;
-      const next = f.sizes[(f.sizes.indexOf(f.size) + 1) % f.sizes.length];
-      const r = RAD[next];
-      const conflicts = [];
-      currentLevel.pegs.forEach((o, idx) => {
-        const size = idx !== pegIdx && (o.fixed ? o.fixed.size : placedMap[idx]);
-        if (size && dist(peg, o) < r + RAD[size] - CENTER_ROUNDING_TOLERANCE) {
-          conflicts.push({ type: 'gear', pegIdx: idx, x: o.x, y: o.y, r: RAD[size] });
-        }
-      });
-      // A bigger size never pushes gears away: clear the way first.
-      if (conflicts.length || peg.x - r < 4 || peg.x + r > LOGICAL_W - 4 || peg.y - r < 4 || peg.y + r > BOARD_H - 4) {
+      const blockers = size => {
+        const r = RAD[size], conflicts = [];
+        currentLevel.pegs.forEach((o, idx) => {
+          const other = idx !== pegIdx && (o.fixed ? o.fixed.size : placedMap[idx]);
+          if (other && dist(peg, o) < r + RAD[other] - CENTER_ROUNDING_TOLERANCE) {
+            conflicts.push({ type: 'gear', pegIdx: idx, x: o.x, y: o.y, r: RAD[other] });
+          }
+        });
+        const out = peg.x - r < 4 || peg.x + r > LOGICAL_W - 4 || peg.y - r < 4 || peg.y + r > BOARD_H - 4;
+        return conflicts.length || out ? conflicts : null;
+      };
+      // A bigger size never pushes gears away: sizes that would hit a gear are skipped.
+      const order = f.sizes.map((_, k) => f.sizes[(f.sizes.indexOf(f.size) + 1 + k) % f.sizes.length]).slice(0, -1);
+      const next = order.find(size => !blockers(size));
+      if (!next) {
+        const conflicts = blockers(order[0]);
         sfx.reject();
-        rejectFlash = { x: peg.x, y: peg.y, r: gearOuterRadius(next), conflicts, ttl: 0.45 };
+        rejectFlash = { x: peg.x, y: peg.y, r: gearOuterRadius(order[0]), conflicts, ttl: 0.45 };
         showToast('noSpace', 'error');
         return;
       }
@@ -4426,7 +4476,8 @@
         return stack && {from: {x: stack.slotX, y: stack.slotY}, to: peg, size: stack.size};
       }
       // Variable gear intro: tap the red button until the gear reaches its answer size.
-      const varPeg = currentLevel.pegs.find(p => p.fixed?.answer && p.fixed.size !== p.fixed.answer);
+      const firstVariable = CAMPAIGN_LEVELS.find(l => l.pegs.some(p => p.fixed?.sizes));
+      const varPeg = currentLevel.id === firstVariable?.id && currentLevel.pegs.find(p => p.fixed?.answer && p.fixed.size !== p.fixed.answer);
       if (varPeg) return {from: varPeg, to: varPeg, size: null};
       const preset = currentLevel.id === 2 && currentLevel.preset?.[0];
       if (preset && placedMap[preset.peg] === preset.size) {
@@ -5362,6 +5413,8 @@
       tr, showScene, play: loadLevel, home: () => showScene(homeScene),
       stage: () => { currentLevel = null; returnScene = homeScene; renderStageScene(); showScene(stageScene); },
       art: boardArt, atlas: gearAtlas, drawGear, drawGearDepth, drawEmptyPeg, drawMountedGearPin,
+      flag: () => settings.flag,
+      communityLevels: () => window.GearixCommunityLevels || [], // scripts/generate_community_levels.js
     });
     const optionsDialog = document.getElementById('optionsDialog');
     const languageSelect = document.getElementById('languageSelect');
@@ -5379,7 +5432,16 @@
       languageSelect.add(option);
     }
 
+    const flagSelect = document.getElementById('flagSelect');
+    flagSelect.addEventListener('change', () => { settings.flag = flagSelect.value; saveOptions(); });
+    function renderFlags() {
+      const names = new Intl.DisplayNames([settings.language], {type: 'region'});
+      flagSelect.replaceChildren(...FLAGS.map(code => new Option(String.fromCodePoint(...[...code].map(c => 0x1F1A5 + c.charCodeAt(0))) + ' ' + names.of(code), code)));
+      flagSelect.value = settings.flag;
+    }
+
     function applyLanguage() {
+      renderFlags();
       document.documentElement.lang = settings.language;
       document.documentElement.dir = locales[settings.language].dir;
       languageSelect.value = settings.language;

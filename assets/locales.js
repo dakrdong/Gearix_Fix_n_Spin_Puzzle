@@ -302,30 +302,30 @@ window.GearixLocales = (() => {
     "pl": "Kręci się sam. Silniki o przeciwnych kierunkach zacinają się po spotkaniu.|Zębatka, którą gracz wstawia ze skrzynki; na planszy zostaje tylko kołek.|Żarówka świeci, gdy się kręci. Ze strzałką musi kręcić się w tę stronę.|Nieruchoma zębatka; tylko przekazuje obrót.|Usuwa dotkniętą część.|Stała zębatka zmienia zaznaczone rozmiary przy każdym dotknięciu; znajdź właściwy.",
     "sv": "Snurrar själv. Motorer med motsatt riktning kärvar när de möts.|Kugghjul som spelaren sätter från lådan; bara stiftet blir kvar på brädet.|Lampa som lyser när den snurrar. Med pil måste den snurra åt det hållet.|Fast kugghjul; för bara vidare rotationen.|Raderar den tryckta delen.|Fast kugghjul som byter mellan valda storlekar vid varje tryck; hitta rätt storlek."
   };
-  const reactKeys = ['reactEasy', 'reactOk', 'reactHard', 'reactBoring', 'reactFine', 'reactFun', 'reactRecommend', 'userPlayed', 'cleared', 'gaveUp', 'exit'];
+  const reactKeys = ['reactEasy', 'reactOk', 'reactHard', 'reactBoring', 'reactFine', 'reactFun', 'reactRecommend', 'userPlayed', 'cleared', 'gaveUp', 'exit', 'flag'];
   const reactRows = {
-    "ko": "쉬움|적당함|어려움|재미없음|무난함|재밌음|추천|내가 플레이한|클리어|포기|나가기",
-    "en": "Easy|Just right|Hard|Not fun|Okay|Fun|Recommend|Played|Cleared|Gave up|Exit",
-    "zh-Hans": "简单|适中|困难|无聊|还行|有趣|推荐|我玩过的|已通关|已放弃|退出",
-    "zh-Hant": "簡單|適中|困難|無聊|還行|有趣|推薦|我玩過的|已通關|已放棄|退出",
-    "ja": "簡単|ちょうどいい|難しい|つまらない|まあまあ|面白い|おすすめ|プレイ済み|クリア|ギブアップ|終了",
-    "es": "Fácil|Justo|Difícil|Aburrido|Normal|Divertido|Recomiendo|Jugados|Superado|Abandonado|Salir",
-    "fr": "Facile|Juste bien|Difficile|Ennuyeux|Correct|Amusant|Je recommande|Joués|Réussi|Abandonné|Quitter",
-    "de": "Leicht|Genau richtig|Schwer|Langweilig|Okay|Spaßig|Empfehlen|Gespielt|Geschafft|Aufgegeben|Beenden",
-    "it": "Facile|Giusto|Difficile|Noioso|Discreto|Divertente|Consiglio|Giocati|Completato|Abbandonato|Esci",
-    "pt-BR": "Fácil|Na medida|Difícil|Chato|Ok|Divertido|Recomendo|Jogados|Concluído|Desistiu|Sair",
-    "ru": "Легко|В самый раз|Сложно|Скучно|Нормально|Весело|Советую|Сыгранные|Пройдено|Сдался|Выйти",
-    "uk": "Легко|Саме те|Складно|Нудно|Нормально|Весело|Раджу|Зіграні|Пройдено|Здався|Вийти",
-    "tr": "Kolay|Tam kıvamında|Zor|Sıkıcı|İdare eder|Eğlenceli|Öneririm|Oynadıklarım|Tamamlandı|Vazgeçildi|Çık",
-    "ar": "سهل|مناسب|صعب|ممل|مقبول|ممتع|أنصح به|ما لعبته|مكتمل|انسحاب|خروج",
-    "hi": "आसान|ठीक|कठिन|बोरिंग|ठीक-ठाक|मज़ेदार|सुझाऊँगा|खेले गए|पूरा किया|छोड़ दिया|बाहर निकलें",
-    "th": "ง่าย|พอดี|ยาก|ไม่สนุก|พอใช้|สนุก|แนะนำ|ที่เคยเล่น|ผ่านแล้ว|ยอมแพ้|ออก",
-    "vi": "Dễ|Vừa sức|Khó|Chán|Tạm|Vui|Đề xuất|Đã chơi|Đã qua|Bỏ cuộc|Thoát",
-    "id": "Mudah|Pas|Sulit|Membosankan|Lumayan|Seru|Rekomendasi|Dimainkan|Selesai|Menyerah|Keluar",
-    "ms": "Mudah|Sesuai|Sukar|Membosankan|Boleh tahan|Seronok|Disyorkan|Dimainkan|Selesai|Menyerah|Keluar",
-    "nl": "Makkelijk|Precies goed|Moeilijk|Saai|Prima|Leuk|Aanrader|Gespeeld|Gehaald|Opgegeven|Afsluiten",
-    "pl": "Łatwe|W sam raz|Trudne|Nudne|W porządku|Fajne|Polecam|Zagrane|Ukończone|Poddano|Wyjdź",
-    "sv": "Lätt|Lagom|Svår|Tråkig|Okej|Rolig|Rekommenderar|Spelade|Klarad|Gav upp|Avsluta"
+    "ko": "쉬움|적당함|어려움|재미없음|무난함|재밌음|추천|내가 플레이한|클리어|포기|나가기|국기",
+    "en": "Easy|Just right|Hard|Not fun|Okay|Fun|Recommend|Played|Cleared|Gave up|Exit|Flag",
+    "zh-Hans": "简单|适中|困难|无聊|还行|有趣|推荐|我玩过的|已通关|已放弃|退出|国旗",
+    "zh-Hant": "簡單|適中|困難|無聊|還行|有趣|推薦|我玩過的|已通關|已放棄|退出|國旗",
+    "ja": "簡単|ちょうどいい|難しい|つまらない|まあまあ|面白い|おすすめ|プレイ済み|クリア|ギブアップ|終了|国旗",
+    "es": "Fácil|Justo|Difícil|Aburrido|Normal|Divertido|Recomiendo|Jugados|Superado|Abandonado|Salir|Bandera",
+    "fr": "Facile|Juste bien|Difficile|Ennuyeux|Correct|Amusant|Je recommande|Joués|Réussi|Abandonné|Quitter|Drapeau",
+    "de": "Leicht|Genau richtig|Schwer|Langweilig|Okay|Spaßig|Empfehlen|Gespielt|Geschafft|Aufgegeben|Beenden|Flagge",
+    "it": "Facile|Giusto|Difficile|Noioso|Discreto|Divertente|Consiglio|Giocati|Completato|Abbandonato|Esci|Bandiera",
+    "pt-BR": "Fácil|Na medida|Difícil|Chato|Ok|Divertido|Recomendo|Jogados|Concluído|Desistiu|Sair|Bandeira",
+    "ru": "Легко|В самый раз|Сложно|Скучно|Нормально|Весело|Советую|Сыгранные|Пройдено|Сдался|Выйти|Флаг",
+    "uk": "Легко|Саме те|Складно|Нудно|Нормально|Весело|Раджу|Зіграні|Пройдено|Здався|Вийти|Прапор",
+    "tr": "Kolay|Tam kıvamında|Zor|Sıkıcı|İdare eder|Eğlenceli|Öneririm|Oynadıklarım|Tamamlandı|Vazgeçildi|Çık|Bayrak",
+    "ar": "سهل|مناسب|صعب|ممل|مقبول|ممتع|أنصح به|ما لعبته|مكتمل|انسحاب|خروج|العلم",
+    "hi": "आसान|ठीक|कठिन|बोरिंग|ठीक-ठाक|मज़ेदार|सुझाऊँगा|खेले गए|पूरा किया|छोड़ दिया|बाहर निकलें|झंडा",
+    "th": "ง่าย|พอดี|ยาก|ไม่สนุก|พอใช้|สนุก|แนะนำ|ที่เคยเล่น|ผ่านแล้ว|ยอมแพ้|ออก|ธงชาติ",
+    "vi": "Dễ|Vừa sức|Khó|Chán|Tạm|Vui|Đề xuất|Đã chơi|Đã qua|Bỏ cuộc|Thoát|Quốc kỳ",
+    "id": "Mudah|Pas|Sulit|Membosankan|Lumayan|Seru|Rekomendasi|Dimainkan|Selesai|Menyerah|Keluar|Bendera",
+    "ms": "Mudah|Sesuai|Sukar|Membosankan|Boleh tahan|Seronok|Disyorkan|Dimainkan|Selesai|Menyerah|Keluar|Bendera",
+    "nl": "Makkelijk|Precies goed|Moeilijk|Saai|Prima|Leuk|Aanrader|Gespeeld|Gehaald|Opgegeven|Afsluiten|Vlag",
+    "pl": "Łatwe|W sam raz|Trudne|Nudne|W porządku|Fajne|Polecam|Zagrane|Ukończone|Poddano|Wyjdź|Flaga",
+    "sv": "Lätt|Lagom|Svår|Tråkig|Okej|Rolig|Rekommenderar|Spelade|Klarad|Gav upp|Avsluta|Flagga"
   };
   for (const [code, locale] of Object.entries(locales)) {
     const values = toolHelpRows[code].split('|');

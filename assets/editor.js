@@ -111,6 +111,7 @@ function createGearixEditor(game) {
       v: 1, title: tidyTitle(value.title), parts,
       ...(randomPins ? {randomPins} : {}),
       ...(randomGears ? {randomGears} : {}),
+      ...(/^[A-Z]{2}$/.test(value.flag ?? "") ? {flag: value.flag} : {}),
     };
   }
 
@@ -162,6 +163,8 @@ function createGearixEditor(game) {
     return {level, placed, issue: result.solved ? null : 'connectTarget'};
   }
 
+  const flagEmoji = code => String.fromCodePoint(...[...code].map(c => 0x1F1A5 + c.charCodeAt(0)));
+
   function encode(data) {
     const bytes = new TextEncoder().encode(JSON.stringify(data));
     return 'G1.' + btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -189,7 +192,7 @@ function createGearixEditor(game) {
     for (const saved of stored.levels || []) {
       const data = normalize(saved.data);
       if (data && !inspect(data).issue) records.set(recordId(data), {
-        data, liked: saved.liked === true,
+        data, liked: saved.liked === true, builtin: saved.builtin === true,
         reaction: {
           diff: ['easy', 'ok', 'hard'].includes(saved.reaction?.diff) ? saved.reaction.diff : null,
           fun: ['boring', 'fine', 'fun'].includes(saved.reaction?.fun) ? saved.reaction.fun : null,
@@ -206,9 +209,11 @@ function createGearixEditor(game) {
     }
   } catch (_) {}
 
+  // Built-in levels are only stored once the player has touched them (played, liked, reacted).
+  const touched = r => r.liked || r.plays?.length || r.result || r.reaction?.diff || r.reaction?.fun || r.reaction?.rec;
   function persist(levels = records) {
     try {
-      localStorage.setItem(WORKSHOP_KEY, JSON.stringify({levels: [...levels.values()]}));
+      localStorage.setItem(WORKSHOP_KEY, JSON.stringify({levels: [...levels.values()].filter(r => !r.builtin || touched(r))}));
       return true;
     } catch (_) {
       return false;
@@ -256,8 +261,9 @@ function createGearixEditor(game) {
   function renderLibrary() {
     const list = $('customLevels');
     list.replaceChildren();
-    if (!records.size) list.append(emptyArt());
-    for (const [id, record] of [...records].reverse()) {
+    const own = [...records].filter(([, record]) => !record.builtin);
+    if (!own.length) list.append(emptyArt());
+    for (const [id, record] of own.reverse()) {
       const card = document.createElement('article');
       card.className = 'creator-card';
       const header = document.createElement('div');
@@ -884,7 +890,7 @@ function createGearixEditor(game) {
 
   function saveLevel() {
     if (!draft || gesture?.position) return;
-    const saved = normalize({...draft, title: draft.title.trim()});
+    const saved = normalize({...draft, flag: draft.flag || game.flag?.(), title: draft.title.trim()});
     if (!saved || inspect(saved).issue) return;
     const id = recordId(saved);
     const nextRecords = new Map(records);
@@ -1099,6 +1105,27 @@ function createGearixEditor(game) {
     host.append(row);
   }
 
+  // The 500 levels shipped with the game for the user-level tab (assets/community-levels.js), checked by the
+  // workshop rules on first use and kept out of "my levels". Stored built-ins that no longer ship are dropped.
+  // ponytail: no server yet; replace with a fetch when community uploads exist.
+  let builtinsReady = false;
+  function addBuiltins() {
+    if (builtinsReady || !game.communityLevels) return;
+    builtinsReady = true;
+    const now = Date.now();
+    const shipped = new Set();
+    game.communityLevels().forEach((raw, order) => {
+      const data = normalize(raw);
+      if (!data || inspect(data).issue) return;
+      const id = recordId(data);
+      shipped.add(id);
+      if (!records.has(id)) {
+        records.set(id, {data, builtin: true, liked: false, created: now - order * 7 * 3600e3, plays: [], reaction: {diff: null, fun: null, rec: false}, result: null});
+      }
+    });
+    for (const [id, record] of records) if (record.builtin && !shipped.has(id)) records.delete(id);
+  }
+
   return {
     renderReactions,
     // A clear is never downgraded by a later give-up.
@@ -1112,6 +1139,7 @@ function createGearixEditor(game) {
     // levels stored on this device and this device's own play/like counts. Swap `rows` for a
     // fetch per category when a backend exists.
     stageList(category, enter) {
+      addBuiltins();
       const list = document.createElement('div');
       list.className = 'user-level-list';
       const start = id => {
@@ -1151,6 +1179,8 @@ function createGearixEditor(game) {
       const DAY = 864e5, now = Date.now();
       const recent = r => (r.plays || []).filter(t => now - t < DAY).length;
       const total = r => (r.plays || []).length;
+      const rtf = new Intl.RelativeTimeFormat(document.documentElement.lang, {numeric: 'auto'});
+      const ago = ms => ms < 6e4 ? rtf.format(0, 'second') : ms < 36e5 ? rtf.format(-Math.floor(ms / 6e4), 'minute') : rtf.format(-Math.floor(ms / 36e5), 'hour');
       const rows = [...records];
       const picked = {
         new: () => rows.filter(([, r]) => now - (r.created || 0) < DAY).sort((a, b) => b[1].created - a[1].created),
@@ -1167,8 +1197,15 @@ function createGearixEditor(game) {
         const title = document.createElement('span');
         title.dir = 'auto';
         title.textContent = record.data.title || tr('untitled');
+        if (record.data.flag) title.prepend(flagEmoji(record.data.flag) + ' ');
+        // ponytail: counts are this device only (no server); swap for server totals when one exists.
         const heart = document.createElement('span');
-        heart.textContent = record.liked ? '♥' : '♡';
+        const hearts = record.liked ? 1 : 0;
+        heart.textContent = {
+          new: () => ago(now - (record.created || now)),
+          hot: () => '👤 ' + recent(record),
+          popular: () => '👤 ' + total(record),
+        }[category]?.() ?? (hearts ? '♥ ' : '♡ ') + hearts;
         card.append(title);
         if (record.result) {
           const badge = document.createElement('span');
