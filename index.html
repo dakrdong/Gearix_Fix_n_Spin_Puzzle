@@ -703,6 +703,24 @@
       box-shadow: inset 0 0 0 1.5px #f3c97d;
       border-color: #f3c97d;
     }
+    .inf-lv-tile.recommended {
+      background: linear-gradient(180deg, #991b1b, #5b1414);
+      border: 2px solid #fde047;
+      color: #fffbeb;
+      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.45), 0 0 16px rgba(248, 113, 113, 0.7);
+      animation: recommendPulse 1.2s ease-in-out infinite;
+      z-index: 2;
+    }
+    @keyframes recommendPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.45), 0 0 14px rgba(248, 113, 113, 0.65);
+      }
+      50% {
+        transform: scale(1.07);
+        box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.72), 0 0 22px rgba(251, 191, 36, 0.85);
+      }
+    }
     .inf-lv-check {
       position: absolute;
       top: 3px;
@@ -758,6 +776,30 @@
     }
     #stageScene {
       position: relative;
+    }
+    .stage-toast {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      max-width: calc(100% - 28px);
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #5c2a12f5, #3a190af7);
+      border: 1.5px solid #fde047;
+      color: #fffbeb;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(253, 224, 71, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 35;
+    }
+    .stage-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
     .shop-stock-bar {
       display: grid;
@@ -1267,6 +1309,8 @@
         </div>
       </div>
     </div>
+
+    <div id="stageToast" role="status" class="stage-toast" aria-live="polite"></div>
   </section>
 
   <!-- Hint Shop Scene -->
@@ -1630,6 +1674,17 @@
           <div class="flex items-center gap-2 pt-1">
             <button id="btnLeaveCancel" type="button" data-i18n="keepPlaying" class="wood-btn flex-1 h-11 rounded-xl text-sm font-extrabold">계속하기</button>
             <button id="btnLeaveConfirm" type="button" data-i18n="giveUpLeave" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">포기하고 나가기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Too Easy Difficulty Recommendation Popup -->
+      <div id="tooEasyOverlay" class="hidden absolute inset-0 modal-backdrop z-40 flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-labelledby="tooEasyTitle">
+        <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-4">
+          <h2 id="tooEasyTitle" class="text-xl font-extrabold text-[#fff7e6]" data-i18n="tooEasyTitle">레벨이 너무 쉬운가요?</h2>
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btnTooEasyNo" type="button" data-i18n="no" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">아니요</button>
+            <button id="btnTooEasyYes" type="button" data-i18n="yes" class="wood-btn flex-1 h-11 rounded-xl text-sm font-extrabold">예</button>
           </div>
         </div>
       </div>
@@ -3052,6 +3107,8 @@
       cleared: {},
       infiniteCleared: {},
       unlockedInfPacks: {},
+      tutorialClearTimes: {},
+      tooEasyPrompted: false,
       lastLevelId: 1,
       campaignVersion: 2,
       gems: 10,
@@ -3093,6 +3150,10 @@
         if (!saveData.unlockedInfPacks || typeof saveData.unlockedInfPacks !== 'object' || Array.isArray(saveData.unlockedInfPacks)) {
           saveData.unlockedInfPacks = {};
         }
+        if (!saveData.tutorialClearTimes || typeof saveData.tutorialClearTimes !== 'object' || Array.isArray(saveData.tutorialClearTimes)) {
+          saveData.tutorialClearTimes = {};
+        }
+        saveData.tooEasyPrompted = Boolean(saveData.tooEasyPrompted);
       }
     } catch (_) {}
 
@@ -3270,11 +3331,14 @@
     let rejectFlash = null;   // { x, y, r, conflicts, ttl }
     let particles = [];
     let toastTimeout = null;
+    let stageToastTimeout = null;
     let shopStatusTimeout = null;
     let prevLitCount = 0;
     let prevLitKeys = new Set();
     let lastGemReward = 0;
     let prevJam = false;
+    let pendingTooEasyPrompt = false;
+    let highlightedInfLevel = null; // { diff, num }
 
     let logicalHeight = LOGICAL_H;
 
@@ -3289,8 +3353,10 @@
     const statusText = document.getElementById('statusText');
     const statusBadge = document.getElementById('statusBadge');
     const boardToast = document.getElementById('boardToast');
+    const stageToast = document.getElementById('stageToast');
     const clearOverlay = document.getElementById('clearOverlay');
     const leaveOverlay = document.getElementById('leaveOverlay');
+    const tooEasyOverlay = document.getElementById('tooEasyOverlay');
     const clearTitle = document.getElementById('clearTitle');
     const clearMoves = document.getElementById('clearMoves');
     const clearTime = document.getElementById('clearTime');
@@ -3703,6 +3769,8 @@
       particles = [];
       clearOverlay.classList.add('hidden');
       leaveOverlay.classList.add('hidden');
+      tooEasyOverlay.classList.add('hidden');
+      pendingTooEasyPrompt = false;
       hideToast();
 
       const extraGears = Array.from({length: currentLevel.randomGears ?? 0},
@@ -3793,7 +3861,23 @@
         boardFx('fireworkBurst', 200, 90, 1.4, {delay: 1.7});
         lastGemReward = 0;
         if (isCampaign(currentLevel)) {
-          if (!saveData.cleared[currentLevel.id]) lastGemReward = tutorialGemReward(currentLevel.id);
+          const wasCleared = Boolean(saveData.cleared[currentLevel.id]);
+          if (!wasCleared) lastGemReward = tutorialGemReward(currentLevel.id);
+          if (currentLevel.id >= 1 && currentLevel.id <= 4) {
+            if (!wasCleared || !Number.isFinite(saveData.tutorialClearTimes[currentLevel.id])) {
+              saveData.tutorialClearTimes[currentLevel.id] = solvedSeconds;
+            }
+          }
+          if (currentLevel.id === 4 && !wasCleared && !saveData.tooEasyPrompted) {
+            const times = [1, 2, 3, 4].map(id => saveData.tutorialClearTimes[id]);
+            if (times.every(t => Number.isFinite(t) && t > 0)) {
+              const avg = (times[0] + times[1] + times[2] + times[3]) / 4;
+              if (avg <= 20) {
+                pendingTooEasyPrompt = true;
+                saveData.tooEasyPrompted = true;
+              }
+            }
+          }
           saveData.cleared[currentLevel.id] = 1;
           saveData.lastLevelId = Math.min(CAMPAIGN_LEVELS.length, currentLevel.id + 1);
         } else if (currentLevel.chapter === 'Infinite' && currentLevel.infiniteDiff && currentLevel.number) {
@@ -5106,6 +5190,54 @@
         const gem = document.getElementById('clearGems');
         playFx('burstGem', gem, gem.offsetWidth / 2, gem.offsetHeight / 2 + 40, 0.9, {delay: 0.35});
       }
+      if (pendingTooEasyPrompt) {
+        pendingTooEasyPrompt = false;
+        openTooEasyModal();
+      }
+    }
+
+    function showStageToast(key, duration = 4600) {
+      stageToast.dataset.message = key;
+      stageToast.textContent = tr(key);
+      stageToast.classList.add('show');
+      clearTimeout(stageToastTimeout);
+      stageToastTimeout = setTimeout(hideStageToast, duration);
+    }
+
+    function hideStageToast() {
+      clearTimeout(stageToastTimeout);
+      stageToast.classList.remove('show');
+      delete stageToast.dataset.message;
+    }
+
+    function openTooEasyModal() {
+      tooEasyOverlay.classList.remove('hidden');
+      document.getElementById('btnTooEasyYes').focus({ preventScroll: true });
+    }
+
+    function closeTooEasyModal() {
+      tooEasyOverlay.classList.add('hidden');
+    }
+
+    function acceptTooEasyPrompt() {
+      closeTooEasyModal();
+      clearOverlay.classList.add('hidden');
+      currentLevel = null;
+      returnScene = homeScene;
+      stageTab = 'official';
+      openInfDiff = 'hard';
+      openInfPack = 'hard:0';
+      highlightedInfLevel = { diff: 'hard', num: 1 };
+      renderStageScene();
+      showScene(stageScene);
+      showStageToast('challengeYourLevel');
+      requestAnimationFrame(() => {
+        const tile = stageBody.querySelector('button[data-inf-diff="hard"][data-inf-num="1"]');
+        if (tile) {
+          tile.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          tile.focus({ preventScroll: true });
+        }
+      });
     }
 
     const TUTORIAL_CHAPTERS = ['Plane', 'Hammer', 'Saw', 'Spanner'];
@@ -5346,8 +5478,9 @@
                     const isCurr = currentLevel?.chapter === 'Infinite'
                       && currentLevel.infiniteDiff === diff.id
                       && currentLevel.number === n;
+                    const isRec = highlightedInfLevel?.diff === diff.id && highlightedInfLevel?.num === n;
                     tiles.push(`
-                      <button type="button" data-inf-diff="${diff.id}" data-inf-num="${n}" class="inf-lv-tile ${isCleared ? 'cleared' : ''} ${isCurr ? 'current' : ''}" aria-label="${tr(diff.id)} ${String(n).padStart(2, '0')}${isCleared ? ' · ' + tr('repaired') : ''}">
+                      <button type="button" data-inf-diff="${diff.id}" data-inf-num="${n}" class="inf-lv-tile ${isCleared ? 'cleared' : ''} ${isCurr ? 'current' : ''} ${isRec ? 'recommended' : ''}" aria-label="${tr(diff.id)} ${String(n).padStart(2, '0')}${isCleared ? ' · ' + tr('repaired') : ''}">
                         <span>${String(n).padStart(2, '0')}</span>
                         ${isCleared ? `<span class="inf-lv-check" aria-hidden="true">${CHECK_SVG_XS}</span>` : infiniteGemReward(n) ? rewardPill(infiniteGemReward(n)) : ''}
                       </button>
@@ -5532,6 +5665,7 @@
       document.getElementById('musicVolume').setAttribute('aria-label', tr('music') + ' · ' + tr('volume'));
       document.getElementById('effectsVolume').setAttribute('aria-label', tr('effects') + ' · ' + tr('volume'));
       if (boardToast.dataset.message) boardToast.textContent = tr(boardToast.dataset.message);
+      if (stageToast.dataset.message) stageToast.textContent = tr(stageToast.dataset.message);
       if (shopStatus.dataset.message) shopStatus.textContent = tr(shopStatus.dataset.message);
       updateInventoryUI();
       if (!stageScene.hidden) renderStageScene();
@@ -5670,9 +5804,12 @@
         cancelDrag();
         activeHintMode = null;
         leaveOverlay.classList.add('hidden');
+        closeTooEasyModal();
       }
       if (scene !== stageScene) {
         closeUnlockPackModal();
+        highlightedInfLevel = null;
+        hideStageToast();
       }
       updateInventoryUI();
       if (scene === homeScene) updateStartButton();
@@ -5813,6 +5950,11 @@
     leaveOverlay.addEventListener('click', (e) => {
       if (e.target === leaveOverlay) closeLeaveConfirm();
     });
+    document.getElementById('btnTooEasyNo').onclick = closeTooEasyModal;
+    document.getElementById('btnTooEasyYes').onclick = acceptTooEasyPrompt;
+    tooEasyOverlay.addEventListener('click', (e) => {
+      if (e.target === tooEasyOverlay) closeTooEasyModal();
+    });
     btnHintFakePin.addEventListener('click', useFakePinHint);
     // "?" on each hint item: a short explanation bubble under the toolbar.
     const hintBubble = document.getElementById('hintBubble');
@@ -5899,6 +6041,10 @@
         if (k === 'm' || k === 'escape') return showScene(returnScene);
       }
       if (cabinet.hidden) return;
+      if (!tooEasyOverlay.classList.contains('hidden')) {
+        if (k === 'escape') closeTooEasyModal();
+        return;
+      }
       if (!leaveOverlay.classList.contains('hidden')) {
         if (k === 'escape') closeLeaveConfirm();
         return;
