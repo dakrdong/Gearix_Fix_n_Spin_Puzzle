@@ -24,7 +24,7 @@ fs.mkdirSync(out, {recursive: true});
 // LEVELS_API=<worker url> points the build at the shared-levels server (server/README.md).
 const api = process.env.LEVELS_API ? `<script>window.GearixLevelsApi = ${JSON.stringify(process.env.LEVELS_API.replace(/\/$/, ''))};</script>` : '';
 // ITCH_URL=https://<user>.itch.io/<game> turns on the in-game support buttons (itch.io donation dialog).
-const support = target === 'itchio' && process.env.ITCH_URL ? `<script>window.GearixSupportUrl = ${JSON.stringify(process.env.ITCH_URL.replace(/\/$/, '') + '/purchase')};</script>` : '';
+const support = target === 'itchio' && process.env.ITCH_URL ? `<script>window.GearixSupportUrl = ${JSON.stringify(process.env.ITCH_URL.replace(/\/$/, '') + '/donate')};</script>` : '';
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 fs.writeFileSync(path.join(out, 'index.html'), html.replace('</head>', `${TARGETS[target].head || ''}${api}${support}\n</head>`));
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), {
