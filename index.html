@@ -1,0 +1,3207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gearix: Fix &amp; Spin Puzzle</title>
+  
+  <style id="offline-tailwind">
+*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.left-1\/2{left:50%}.top-2\.5{top:0.625rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-9{height:2.25rem}.max-h-\[92\%\]{max-height:92%}.min-h-\[36px\]{min-height:36px}.min-h-screen{min-height:100vh}.min-h-\[76px\]{min-height:76px}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-\[310px\]{max-width:310px}.max-w-\[360px\]{max-width:360px}.max-w-\[430px\]{max-width:430px}.flex-1{flex:1 1 0%}.flex-\[1\.5\]{flex:1.5}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#6e4526\]\/70{border-color:rgb(110 69 38 / 0.7)}.border-amber-200\/60{border-color:rgb(253 230 138 / 0.6)}.border-amber-700\/35{border-color:rgb(180 83 9 / 0.35)}.border-amber-700\/40{border-color:rgb(180 83 9 / 0.4)}.border-amber-700\/50{border-color:rgb(180 83 9 / 0.5)}.border-amber-800\/40{border-color:rgb(146 64 14 / 0.4)}.border-amber-300\/70{border-color:rgb(252 211 77 / 0.7)}.border-amber-500\/50{border-color:rgb(245 158 11 / 0.5)}.border-emerald-400\/70{border-color:rgb(52 211 153 / 0.7)}.border-red-400\/60{border-color:rgb(248 113 113 / 0.6)}.border-red-500\/70{border-color:rgb(239 68 68 / 0.7)}.bg-\[\#2c190c\]{--tw-bg-opacity:1;background-color:rgb(44 25 12 / var(--tw-bg-opacity, 1))}.bg-\[\#9eb3c6\]{--tw-bg-opacity:1;background-color:rgb(158 179 198 / var(--tw-bg-opacity, 1))}.bg-\[\#c9975b\]{--tw-bg-opacity:1;background-color:rgb(201 151 91 / var(--tw-bg-opacity, 1))}.bg-\[\#cf7638\]{--tw-bg-opacity:1;background-color:rgb(207 118 56 / var(--tw-bg-opacity, 1))}.bg-\[\#d94f4f\]{--tw-bg-opacity:1;background-color:rgb(217 79 79 / var(--tw-bg-opacity, 1))}.bg-\[\#e2a93b\]{--tw-bg-opacity:1;background-color:rgb(226 169 59 / var(--tw-bg-opacity, 1))}.bg-\[var\(--background\)\]{background-color:var(--background)}.bg-amber-950\/80{background-color:rgb(69 26 3 / 0.8)}.bg-black\/25{background-color:rgb(0 0 0 / 0.25)}.bg-\[\#382110\]\/95{background-color:rgb(56 33 16 / 0.95)}.bg-amber-400\/20{background-color:rgb(251 191 36 / 0.2)}.bg-amber-800\/95{background-color:rgb(146 64 14 / 0.95)}.bg-emerald-950\/90{background-color:rgb(2 44 34 / 0.9)}.bg-red-900\/95{background-color:rgb(127 29 29 / 0.95)}.bg-red-950\/90{background-color:rgb(69 10 10 / 0.9)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgb(252 211 77 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.pb-2\.5{padding-bottom:0.625rem}.pr-0\.5{padding-right:0.125rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.tracking-tighter{letter-spacing:-0.05em}.text-\[\#2b1505\]{--tw-text-opacity:1;color:rgb(43 21 5 / var(--tw-text-opacity, 1))}.text-\[\#fff6e5\]{--tw-text-opacity:1;color:rgb(255 246 229 / var(--tw-text-opacity, 1))}.text-\[\#fff7e6\]{--tw-text-opacity:1;color:rgb(255 247 230 / var(--tw-text-opacity, 1))}.text-\[var\(--foreground\)\]{color:var(--foreground)}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-200\/65{color:rgb(253 230 138 / 0.65)}.text-amber-200\/70{color:rgb(253 230 138 / 0.7)}.text-amber-200\/75{color:rgb(253 230 138 / 0.75)}.text-amber-200\/80{color:rgb(253 230 138 / 0.8)}.text-amber-200\/85{color:rgb(253 230 138 / 0.85)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-300\/95{color:rgb(252 211 77 / 0.95)}.text-\[\#fff7e8\]{--tw-text-opacity:1;color:rgb(255 247 232 / var(--tw-text-opacity, 1))}.text-amber-100\/75{color:rgb(254 243 199 / 0.75)}.text-amber-50{--tw-text-opacity:1;color:rgb(255 251 235 / var(--tw-text-opacity, 1))}.text-amber-900\/70{color:rgb(120 53 15 / 0.7)}.text-black\/35{color:rgb(0 0 0 / 0.35)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-red-100{--tw-text-opacity:1;color:rgb(254 226 226 / var(--tw-text-opacity, 1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-\[0_0_24px_rgba\(251\2c 191\2c 36\2c 0\.7\)\]{--tw-shadow:0 0 24px rgba(251,191,36,0.7);--tw-shadow-colored:0 0 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow-\[0_0_8px_rgba\(251\2c 191\2c 36\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 0 8px rgba(251,191,36,0.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}@media (min-width: 640px){.sm\:p-4{padding:1rem}}
+    :root {
+      --background: #1d120a;
+      --foreground: #f8ecd8;
+      --card: #3b2211;
+      --border: #6b4226;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at 50% 25%, #342012 0%, #1c1109 70%, #120b05 100%) !important;
+      color: #f8ecd8 !important;
+    }
+  </style>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body { background: radial-gradient(ellipse at 50% 15%, #443126, #161313 69%) !important; }
+    .workshop-shell {
+      width: min(100%, clamp(310px, calc((100svh - 104px) * .56), 430px));
+      flex: none;
+      background: #211913;
+      border: 1px solid #705745;
+      box-shadow: 0 24px 68px #100a08aa;
+    }
+    .wood-bar { background: #2a211a; }
+    .wood-btn {
+      background: linear-gradient(180deg, #f3d39b, #d6a65f);
+      color: #302115;
+      border: 1px solid #f0cc88;
+      box-shadow: inset 0 1px #fff3d199, 0 2px 0 #4c351e;
+      transition: transform 0.1s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+    .wood-btn:hover { filter: brightness(1.07); }
+    .wood-btn:active, .wood-btn-dark:active { transform: translateY(1px); }
+    .wood-btn:disabled, .wood-btn-dark:disabled { opacity: .45; cursor: default; }
+    .wood-btn-dark {
+      background: linear-gradient(180deg, #45372b, #34291f);
+      color: #f5e3c8;
+      border: 1px solid #6d5641;
+      box-shadow: inset 0 1px #d7ad7422;
+      cursor: pointer;
+    }
+    .wood-btn-dark:hover:not(:disabled) { filter: brightness(1.15); }
+    button:focus-visible { outline: 2px solid #ffe6a5; outline-offset: 2px; }
+
+    .bulb-socket {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: clamp(18px, 6vw, 26px);
+      height: 28px;
+    }
+    .bulb-glass {
+      width: 17px;
+      height: 17px;
+      border-radius: 50% 50% 42% 42%;
+      border: 1.5px solid rgba(255, 240, 200, 0.38);
+      background: radial-gradient(circle at 38% 34%, #6a6257 0%, #3a342c 65%, #231f1a 100%);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .bulb-glass.lit {
+      border-color: #fff6c2;
+      background: radial-gradient(circle at 42% 38%, #ffffff 0%, #ffe66d 38%, #f59e0b 85%, #d97706 100%);
+      box-shadow:
+        0 0 12px 4px rgba(255, 214, 70, 0.85),
+        0 0 26px 8px rgba(245, 158, 11, 0.45);
+    }
+    .bulb-glass.wrong-dir {
+      border-color: #fdba74;
+      background: radial-gradient(circle at 42% 38%, #fff1dc 0%, #fb923c 55%, #c2410c 100%);
+      box-shadow: 0 0 10px 2px rgba(249, 115, 22, 0.65);
+      animation: pulseWarn 0.9s infinite ease-in-out;
+    }
+    .bulb-base {
+      width: 10px;
+      height: 6px;
+      margin-top: -2px;
+      border-radius: 2px 2px 3px 3px;
+      background: linear-gradient(90deg, #757068 0%, #c8c1b4 45%, #666159 100%);
+      border-top: 1px solid #3a342c;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.92); opacity: 0.72; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.84); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #382c22;
+      touch-action: none;
+      cursor: grab;
+    }
+    #gameCanvas.dragging { cursor: grabbing; }
+
+    .modal-backdrop {
+      background: rgba(18, 10, 4, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .modal-panel {
+      background: linear-gradient(180deg, #52311a 0%, #382010 100%);
+      border: 2px solid #966439;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 228, 182, 0.28);
+      color: #fdf3e1;
+    }
+
+    .chapter-tab {
+      background: rgba(25, 13, 5, 0.45);
+      color: #d4b692;
+      border: 1px solid rgba(176, 125, 76, 0.35);
+      transition: all 0.15s ease;
+    }
+    .chapter-tab.active {
+      background: linear-gradient(180deg, #eab758 0%, #c48324 100%);
+      color: #2b1505;
+      border-color: #fde3a4;
+      font-weight: 700;
+    }
+
+    .lv-card {
+      background: linear-gradient(180deg, #684225 0%, #4b2d17 100%);
+      border: 1.5px solid #8a5c38;
+      color: #fdf3e1;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .lv-card:hover { transform: translateY(-2px); border-color: #f3c76d; }
+    .lv-card.cleared {
+      background: linear-gradient(180deg, #586c2f 0%, #3a491d 100%);
+      border-color: #b4d86b;
+    }
+    .lv-card.current {
+      border-color: #ffd66b;
+      box-shadow: 0 0 0 2px rgba(255, 214, 107, 0.45);
+    }
+  
+    [hidden] { display: none !important; }
+    .entry-scene {
+      width: min(100%, 430px);
+      min-height: clamp(470px, 86svh, 650px);
+      padding: clamp(16px, 5vw, 28px);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #806249;
+      border-radius: 20px;
+      box-shadow: 0 24px 68px #100a08bb;
+    }
+    #homeScene {
+      background: linear-gradient(180deg, #1e150ee0, #1e150e24 40%, #20171020 60%, #201710 94%),
+        #3c2a1e url("assets/workshop.webp") center / cover;
+      justify-content: space-between;
+      gap: 248px;
+    }
+    .shop-sign {
+      width: min(100%, 350px);
+      margin: 10px auto 0;
+      filter: drop-shadow(0 6px 10px #130c09ad);
+    }
+    .shop-sign img { width: 100%; height: auto; }
+    .home-actions { display: grid; gap: 12px; }
+    .home-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) 48px; gap: 8px; }
+    .home-secondary > button { padding-inline: 4px; overflow-wrap: anywhere; }
+    .settings-icon { display: grid; place-items: center; }
+    #optionsDialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(calc(100% - 28px), 364px);
+      max-height: calc(100% - 32px);
+      overflow: auto;
+      padding: 20px;
+      border-radius: 16px;
+      background: #2c221b;
+      border: 1px solid #997253;
+      color: #fff2dc;
+    }
+    #optionsDialog::backdrop { background: #140e0bd9; backdrop-filter: blur(5px); }
+    .settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .settings-heading button { width: 44px; height: 44px; border-radius: 9px; flex: none; }
+    .settings-heading svg { width: 18px; height: 18px; }
+    .settings-fields { display: grid; gap: 12px; margin-block-start: 16px; }
+    .settings-group {
+      border: 1px solid #654c3a;
+      background: #372b22;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .settings-group > label:first-child {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      gap: 8px;
+      font-weight: 700;
+    }
+    #languageSelect {
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 9px;
+      border: 1px solid #997253;
+      border-radius: 7px;
+      background: #231a14;
+      color: #fff2dc;
+      color-scheme: dark;
+      cursor: pointer;
+    }
+    #languageSelect, #languageSelect option { direction: ltr; text-align: left; }
+    .audio-toggle {
+      appearance: none;
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 16px;
+      border: 1px solid #94765f;
+      background: #241b16;
+      flex: none;
+      cursor: pointer;
+    }
+    .audio-toggle::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 3px;
+      inset-inline-start: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #e3ccac;
+    }
+    .audio-toggle:checked { background: #dfb476; border-color: #dfb476; }
+    .audio-toggle:checked::after { inset-inline-start: 21px; background: #382a23; }
+    .audio-volume {
+      display: grid;
+      grid-template-columns: 1fr minmax(4rem, 1.35fr) 44px;
+      min-height: 36px;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      color: #f4ddbc;
+    }
+    .audio-volume input { width: 100%; min-width: 0; accent-color: #e2b677; cursor: pointer; }
+    .audio-volume input:disabled { opacity: .55; cursor: default; }
+    .audio-volume output { direction: ltr; text-align: end; font-variant-numeric: tabular-nums; }
+    #optionsDialog :is(select, input):focus-visible { outline: 2px solid #ffe6a5; outline-offset: 3px; }
+    #boardToast { max-width: calc(100% - 24px); width: max-content; white-space: normal; text-align: center; }
+    [dir="rtl"] :is(#btnPrev, #btnNext) svg { transform: scaleX(-1); }
+    .home-actions button { min-height: 48px; border-radius: 10px; font-weight: 800; }
+    #stageModal {
+      justify-content: center;
+      background: linear-gradient(#271c15b0, #251a13e8), url("assets/workshop.webp") center / cover;
+    }
+    #stageModal .modal-panel { background: #2c221bf2; border-color: #80664f; }
+    .stage-heading { font-size: 22px; font-weight: 850; }
+    .stage-progress { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 5px; }
+    .stage-progress progress {
+      grid-column: 1 / -1;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border: 0;
+      border-radius: 4px;
+      background: #504033;
+      color: #d7b272;
+    }
+    .stage-progress progress::-webkit-progress-bar { background: #504033; border-radius: 4px; }
+    .stage-progress progress::-webkit-progress-value { background: #d7b272; border-radius: 4px; }
+    .stage-progress progress::-moz-progress-bar { background: #d7b272; border-radius: 4px; }
+    #stageModal .home-link { margin-left: auto; min-height: 44px; padding: 0 9px; border-radius: 8px; }
+    #stageModal .chapter-tab { min-height: 44px; font-size: 12px; line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
+    .lv-card { background: #3d3026; border-color: #775c46; cursor: pointer; }
+    .lv-card.cleared { background: #383f29; border-color: #697449; }
+    .lv-card.current { box-shadow: inset 0 0 0 1px #f3c97d; border-color: #f3c97d; }
+    .lv-card .empty-star { color: #b49b82; }
+    .bulb-rack-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 8px;
+      background: #221a14;
+      border-block: 1px solid #624833;
+    }
+    #btnOptions, #btnUndo, #btnCloseModal { width: 44px; height: 44px; padding: 0; justify-content: center; }
+    #bulbRack { gap: 2px; }
+    #statusText, #modalProgress { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #statusBadge { max-inline-size: 64px; }
+    #statusText { white-space: normal; overflow-wrap: anywhere; }
+    #hudTitle { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
+    @media (max-width: 355px) {
+      #stageModal { padding: 10px; }
+      #stageModal .modal-panel { padding: 10px; }
+      #hudTitle { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; font-size: 12px; }
+    }
+    @media (max-height: 730px) and (max-width: 520px) {
+      body { padding-block: 4px; }
+      .workshop-shell { width: min(100%, clamp(270px, calc((100svh - 115px) * .53), 430px)); }
+      .workshop-shell header { padding-block: 4px; }
+      .bulb-rack-bar { padding-inline: 4px; }
+      #bulbRack .bulb-socket { width: 17px; }
+      #statusBadge { padding-inline: 5px; }
+    }
+    @media (max-height: 630px) { #homeScene { gap: 180px; } }
+  </style>
+  <link rel="stylesheet" href="assets/editor.css">
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col items-center justify-center min-h-screen p-2 sm:p-4">
+
+  <section id="homeScene" class="entry-scene" aria-labelledby="homeTitle">
+    <h1 id="homeTitle" class="shop-sign">
+      <img src="assets/gearix-title.webp" width="960" height="378" alt="Gearix: Fix &amp; Spin Puzzle">
+    </h1>
+    <div class="home-actions">
+      <button id="startGame" class="wood-btn">작업 시작</button>
+      <div class="home-secondary">
+        <button id="selectLevel" class="wood-btn-dark" data-i18n="levels">레벨 선택</button>
+        <button id="homeWorkshop" class="wood-btn-dark" data-i18n="workshop">레벨 공방</button>
+        <button id="homeOptions" class="wood-btn-dark settings-icon" aria-label="옵션" data-label="settings">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9.8 3-.5 2.2a7 7 0 0 0-1.5.9l-2.2-.7-2 3.4 1.7 1.6a8 8 0 0 0 0 1.9l-1.7 1.6 2 3.4 2.2-.7a7 7 0 0 0 1.5.9l.5 2.2h4l.5-2.2a7 7 0 0 0 1.5-.9l2.2.7 2-3.4-1.7-1.6a8 8 0 0 0 0-1.9L20 8.8l-2-3.4-2.2.7a7 7 0 0 0-1.5-.9L13.8 3z"/>
+          <circle cx="11.8" cy="11.4" r="3"/>
+        </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+      <!-- Stage Select & Infinite Workshop Modal -->
+      <div id="stageModal" data-label="levels" class="entry-scene" hidden aria-label="레벨 선택">
+        <div class="modal-panel pop-in w-full max-w-[360px] max-h-[92%] rounded-2xl p-4 flex flex-col gap-3 overflow-hidden">
+          <div class="flex items-center justify-between gap-2 border-b border-amber-700/40 pb-2.5">
+            <h2 class="stage-heading" data-i18n="levels">레벨 선택</h2>
+            <button id="goHome" data-i18n="home" class="wood-btn-dark home-link">메인</button>
+            <button id="btnCloseModal" data-label="close" class="wood-btn-dark w-10 h-10 rounded-xl flex items-center justify-center" aria-label="닫기">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="stage-progress text-xs text-amber-200/85">
+            <span data-i18n="repaired">수리 완료</span>
+            <span id="modalProgress" class="font-extrabold text-amber-300">0 / 24</span>
+            <progress id="stageProgressBar" data-label="repaired" value="0" max="24" aria-label="수리 완료"></progress>
+          </div>
+
+          <!-- Chapter Tabs -->
+          <div id="chapterTabs" class="grid grid-cols-5 gap-1">
+            <button data-ch="Plane" class="chapter-tab active px-1 h-9 rounded-lg text-[11px] font-semibold truncate">대패</button>
+            <button data-ch="Hammer" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">망치</button>
+            <button data-ch="Saw" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">톱</button>
+            <button data-ch="Spanner" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">렌치</button>
+            <button data-ch="Infinite" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">무한</button>
+          </div>
+
+          <!-- Level Grid or Infinite Panel -->
+          <div id="modalBody" class="overflow-y-auto flex-1 pr-0.5"></div>
+        </div>
+      </div>
+  <!-- Main Workshop Game Cabinet -->
+  <div hidden id="cabinet" class="workshop-shell rounded-2xl overflow-hidden flex flex-col relative">
+
+    <!-- Top Wooden HUD Bar -->
+    <header class="wood-bar px-2 py-2 flex items-center justify-between gap-1 relative z-10">
+      <button id="btnMenu" data-label="levels" class="wood-btn w-11 h-11 rounded-xl flex items-center justify-center shrink-0" title="스테이지 선택 (M)" aria-label="스테이지 선택">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Center Level Pill -->
+      <div class="flex items-center gap-1 min-w-0 flex-1 justify-center">
+        <button id="btnPrev" data-label="previous" class="wood-btn-dark w-11 h-11 rounded-xl flex items-center justify-center shrink-0" title="이전 레벨 (←)" aria-label="이전 레벨">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="text-center min-w-0 px-1 flex-1">
+          <div id="hudChapter" class="text-[11px] font-bold tracking-wider text-amber-300/95 leading-tight truncate">대패 · 01</div>
+          <div id="hudTitle" class="text-sm font-extrabold text-[#fff6e5] leading-tight truncate">첫 번째 맞물림</div>
+        </div>
+        <button id="btnNext" data-label="next" class="wood-btn-dark w-11 h-11 rounded-xl flex items-center justify-center shrink-0" title="다음 레벨 (→)" aria-label="다음 레벨">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <button id="btnOptions" class="wood-btn-dark rounded-lg settings-icon shrink-0" aria-label="옵션" data-label="settings">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9.8 3-.5 2.2a7 7 0 0 0-1.5.9l-2.2-.7-2 3.4 1.7 1.6a8 8 0 0 0 0 1.9l-1.7 1.6 2 3.4 2.2-.7a7 7 0 0 0 1.5.9l.5 2.2h4l.5-2.2a7 7 0 0 0 1.5-.9l2.2.7 2-3.4-1.7-1.6a8 8 0 0 0 0-1.9L20 8.8l-2-3.4-2.2.7a7 7 0 0 0-1.5-.9L13.8 3z"/>
+          <circle cx="11.8" cy="11.4" r="3"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Lightbulb Status Rack -->
+    <div class="bulb-rack-bar relative z-10">
+      <div class="flex items-center gap-1.5 text-xs font-semibold shrink-0 text-amber-200/80">
+        <span id="statusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-700/50 text-amber-200 text-xs">
+          <span id="statusText" aria-live="polite">0 / 1</span>
+        </span>
+      </div>
+      <div id="bulbRack" class="flex items-center justify-center gap-2 min-h-[36px]" aria-hidden="true"></div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btnHint" data-label="hint" class="wood-btn-dark w-11 h-11 rounded-lg flex items-center justify-center" title="힌트 (H)" aria-label="힌트">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"/><path d="M10 22h4"/>
+            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+          </svg>
+        </button>
+        <button id="btnReset" data-label="reset" class="wood-btn-dark w-11 h-11 rounded-lg flex items-center justify-center" title="다시 배치 (R)" aria-label="리셋">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>
+          </svg>
+        </button>
+        <button id="btnUndo" data-label="undo" class="wood-btn-dark px-2.5 h-9 rounded-lg text-xs font-bold flex items-center gap-1" title="실행 취소 (Z)" aria-label="되돌리기">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Interactive Canvas (Board + Bottom Wooden Tray combined for seamless drag!) -->
+    <div class="relative w-full">
+      <canvas id="gameCanvas" width="380" height="560"></canvas>
+
+      <!-- Floating Toast for Jam / Direction Warning -->
+      <div id="boardToast" role="status" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-bold shadow-lg opacity-0 transition-opacity duration-200 whitespace-nowrap z-20"></div>
+
+      <!-- Clear Celebration Overlay -->
+      <div id="clearOverlay" class="hidden absolute inset-0 modal-backdrop z-30 flex items-center justify-center p-5">
+        <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 text-[#2b1505] shadow-[0_0_24px_rgba(251,191,36,0.7)] mx-auto">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div>
+              <h2 id="clearTitle" class="text-xl font-extrabold text-[#fff7e6] mt-0.5">Lv.1 수리 완료</h2>
+          </div>
+          <div id="clearStars" class="flex items-center justify-center gap-2 text-2xl"></div>
+          <div class="grid grid-cols-2 gap-2 text-xs bg-black/25 rounded-xl p-2.5 border border-amber-700/35">
+            <div>
+              <div class="text-amber-200/70" data-i18n="moves">배치 횟수</div>
+              <div id="clearMoves" class="font-bold text-sm text-amber-100 mt-0.5">1회</div>
+            </div>
+            <div>
+              <div class="text-amber-200/70" data-i18n="time">소요 시간</div>
+              <div id="clearTime" dir="ltr" class="font-bold text-sm text-amber-100 mt-0.5">0:05</div>
+            </div>
+          </div>
+          <button id="levelHeart" hidden class="wood-btn-dark heart-button rounded-lg" type="button" aria-pressed="false" data-label="heart">♡</button>
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btnClearReplay" data-i18n="replay" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">다시 하기</button>
+            <button id="btnClearNext" class="wood-btn flex-[1.5] h-11 rounded-xl text-sm font-extrabold">다음 레벨 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <section id="workshopScene" class="creator-scene" aria-labelledby="workshopTitle" hidden>
+    <header class="creator-heading">
+      <h2 id="workshopTitle" data-i18n="workshop">레벨 공방</h2>
+      <button id="exitWorkshop" class="wood-btn-dark rounded-lg" data-i18n="home">메인</button>
+    </header>
+    <button id="newLevel" class="wood-btn rounded-lg" data-i18n="createLevel">레벨 만들기</button>
+    <div id="customLevels" class="creator-list"></div>
+    <form id="importLevelForm" class="creator-panel">
+      <label for="levelCode" data-i18n="shareCode">공유 코드</label>
+      <textarea id="levelCode" rows="2" maxlength="6000" spellcheck="false" dir="ltr"></textarea>
+      <button class="wood-btn-dark rounded-lg" data-i18n="importLevel">가져오기</button>
+    </form>
+    <p id="workshopStatus" class="creator-status" role="status" hidden></p>
+    <div id="sharePanel" class="creator-panel" hidden>
+      <label for="shareValue" data-i18n="shareCode">공유 코드</label>
+      <textarea id="shareValue" rows="2" dir="ltr" spellcheck="false" readonly></textarea>
+      <div class="creator-actions">
+        <button id="copyLevel" class="wood-btn rounded-lg" data-i18n="copy">복사</button>
+        <button id="closeShare" class="wood-btn-dark rounded-lg" data-i18n="close">닫기</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="editorScene" class="creator-scene editor-scene" aria-labelledby="editorTitle" hidden>
+    <header class="creator-heading">
+      <h2 id="editorTitle" data-i18n="edit">레벨 편집</h2>
+      <button id="exitEditor" class="wood-btn-dark rounded-lg" data-i18n="workshop">레벨 공방</button>
+    </header>
+    <label class="editor-name">
+      <span data-i18n="levelName">레벨 이름</span>
+      <input id="draftTitle" type="text" maxlength="48" autocomplete="off" dir="auto">
+    </label>
+    <div class="editor-tools">
+      <div class="editor-tool-picker" id="editorToolPicker">
+        <span id="editorToolLabel" data-i18n="tool">도구</span>
+        <button id="editorTool" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="editorToolsList" aria-labelledby="editorToolLabel editorToolTitle">
+          <span id="editorToolFace"></span>
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+        </button>
+        <div id="editorToolsList" role="listbox" aria-labelledby="editorToolLabel" hidden></div>
+      </div>
+      <label id="editorSizeField"><span data-i18n="size">크기</span>
+        <select id="editorSize" dir="ltr"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
+      </label>
+      <label id="editorDirectionField"><span data-i18n="direction">회전</span>
+        <select id="editorDirection" dir="ltr"><option value="1">↻</option><option value="-1">↺</option><option id="eitherDirection" value="0">↔</option></select>
+      </label>
+      <button id="deleteEditorPart" type="button" class="wood-btn-dark rounded-lg settings-icon" data-label="erase" aria-label="지우개" hidden>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></svg>
+      </button>
+    </div>
+    <div id="editorRandomCounts" class="editor-random-counts" hidden>
+      <label><span data-i18n="randomPins">무작위 빈 핀</span>
+        <select id="randomPinsCount" dir="ltr"></select>
+      </label>
+      <label><span data-i18n="randomGears">무작위 기어</span>
+        <select id="randomGearsCount" dir="ltr"></select>
+      </label>
+    </div>
+    <div class="editor-board" dir="ltr">
+      <button id="editorMagnet" type="button" class="wood-btn-dark settings-icon" data-label="guideSnap" aria-label="가이드 스냅" aria-pressed="true">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4h5v9a2 2 0 0 0 4 0V4h5v9a7 7 0 0 1-14 0V4zm0 4h5m4 0h5"/>
+        </svg>
+      </button>
+      <div id="horizontalRuler" class="guide-ruler guide-ruler-top" data-guides="y">
+        <button type="button" class="guide-ruler-button" data-label="horizontalGuide" aria-label="가로 가이드"></button>
+      </div>
+      <div id="verticalRuler" class="guide-ruler guide-ruler-left" data-guides="x">
+        <button type="button" class="guide-ruler-button" data-label="verticalGuide" aria-label="세로 가이드"></button>
+      </div>
+      <div class="editor-board-surface">
+        <canvas id="editorCanvas" width="380" height="430" tabindex="0" data-label="edit" dir="ltr"></canvas>
+        <div id="editorGuides" class="editor-guides" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p id="editorStatus" class="creator-status" role="status"></p>
+    <div class="creator-actions editor-actions">
+      <button id="editorUndo" class="wood-btn-dark rounded-lg settings-icon" data-label="undo" aria-label="되돌리기">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-5 5 5 5m-5-5h9a5 5 0 0 1 0 10"/></svg>
+      </button>
+      <button id="editorRedo" class="wood-btn-dark rounded-lg settings-icon" data-label="redo" aria-label="다시 실행">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5-5 5m5-5h-9a5 5 0 0 0 0 10"/></svg>
+      </button>
+      <button id="testLevel" class="wood-btn-dark rounded-lg" data-i18n="test">시험 플레이</button>
+      <button id="saveLevel" class="wood-btn rounded-lg" data-i18n="save">저장</button>
+    </div>
+  </section>
+
+  <dialog id="optionsDialog" class="modal-panel" aria-labelledby="optionsTitle">
+    <form method="dialog">
+      <div class="settings-heading">
+        <h2 id="optionsTitle" class="stage-heading" data-i18n="settings">옵션</h2>
+        <button id="closeOptions" value="close" class="wood-btn-dark settings-icon" aria-label="닫기" data-label="close">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="settings-fields">
+        <div class="settings-group">
+          <label for="languageSelect" data-i18n="language">언어</label>
+          <select id="languageSelect" autocomplete="off" dir="ltr"></select>
+        </div>
+        <div class="settings-group">
+          <label><span data-i18n="music">배경 음악</span><input id="musicEnabled" class="audio-toggle" type="checkbox" role="switch"></label>
+          <label class="audio-volume" for="musicVolume">
+            <span data-i18n="volume">음량</span><input id="musicVolume" type="range" min="0" max="100"><output for="musicVolume" id="musicVolumeValue"></output>
+          </label>
+        </div>
+        <div class="settings-group">
+          <label><span data-i18n="effects">효과음</span><input id="effectsEnabled" class="audio-toggle" type="checkbox" role="switch"></label>
+          <label class="audio-volume" for="effectsVolume">
+            <span data-i18n="volume">음량</span><input id="effectsVolume" type="range" min="0" max="100"><output for="effectsVolume" id="effectsVolumeValue"></output>
+          </label>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/locales.js"></script>
+  <script src="assets/editor.js"></script>
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // 1. CONSTANTS & EXACT GEAR GEOMETRY (Module m = 6px -> R = 3 * teeth)
+    // =========================================================================
+    const LOGICAL_W = 380;
+    const BOARD_H = 430;
+
+    const RAD = { S: 24, M: 36, L: 48, XL: 60 };
+    const TEETH = { S: 8, M: 12, L: 16, XL: 20 };
+    const SIZE_ORDER = ['S', 'M', 'L', 'XL'];
+    const TOL = 4.0;
+    const CENTER_ROUNDING_TOLERANCE = 0.15;
+    const BASE_LINEAR_SPEED = 42; // pitch pixels / sec (so omega = speed / R)
+
+    const SPRITE_MATERIAL_ROW = { player: 0, motor: 1, fixed: 2, target: 3 };
+    const SPRITE_TILE = 256;
+    const gearAtlas = new Image();
+    const gearSideAtlas = document.createElement('canvas');
+    gearSideAtlas.width = 0;
+    gearAtlas.addEventListener('load', () => {
+      gearSideAtlas.width = gearAtlas.naturalWidth;
+      gearSideAtlas.height = gearAtlas.naturalHeight;
+      const side = gearSideAtlas.getContext('2d');
+      side.drawImage(gearAtlas, 0, 0);
+      side.globalCompositeOperation = 'source-atop';
+      side.fillStyle = 'rgba(35, 22, 14, 0.66)';
+      side.fillRect(0, 0, gearSideAtlas.width, gearSideAtlas.height);
+    });
+    gearAtlas.src = 'assets/gears.webp';
+    const boardArt = new Image();
+    boardArt.src = 'assets/bench.webp';
+
+    function gearOuterRadius(size) {
+      return RAD[size] + 4.2;
+    }
+
+    // =========================================================================
+    // 2. PROCEDURAL WEB AUDIO ENGINE (Zero External Audio Files)
+    // =========================================================================
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.output = null;
+        this.volume = 0.8;
+      }
+      init() {
+        if (!this.volume) return;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          this.ctx = new AC();
+          this.output = this.ctx.createGain();
+          this.output.gain.value = this.volume;
+          this.output.connect(this.ctx.destination);
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+      setVolume(volume) {
+        this.volume = volume;
+        if (this.output) this.output.gain.setTargetAtTime(volume, this.ctx.currentTime, 0.012);
+      }
+      tone(freq, dur, type = 'triangle', gainVal = 0.14, delay = 0, slideTo = null) {
+        if (!this.volume) return;
+        this.init();
+        if (!this.ctx) return;
+        const t0 = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(gainVal, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g);
+        g.connect(this.output);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+      pick() {
+        this.tone(420, 0.06, 'triangle', 0.11, 0, 560);
+      }
+      snap() {
+        this.tone(190, 0.075, 'triangle', 0.18, 0, 110);
+        this.tone(680, 0.045, 'sine', 0.09, 0.01, 480);
+      }
+      returnTray() {
+        this.tone(330, 0.07, 'sine', 0.10, 0, 210);
+      }
+      reject() {
+        this.tone(150, 0.11, 'sawtooth', 0.10, 0, 95);
+        this.tone(120, 0.12, 'triangle', 0.11, 0.05, 85);
+      }
+      jam() {
+        this.tone(110, 0.09, 'sawtooth', 0.08, 0, 95);
+        this.tone(102, 0.09, 'sawtooth', 0.08, 0.10, 88);
+      }
+      bulbOn(index = 0) {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const f = notes[Math.min(index, notes.length - 1)];
+        this.tone(f, 0.22, 'sine', 0.13, 0);
+        this.tone(f * 2, 0.14, 'triangle', 0.05, 0.02);
+      }
+      hint() {
+        this.tone(587.33, 0.12, 'sine', 0.10, 0);
+        this.tone(880, 0.18, 'sine', 0.10, 0.08);
+      }
+      win() {
+        const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        chord.forEach((f, i) => {
+          this.tone(f, 0.34, 'triangle', 0.13, i * 0.075);
+          this.tone(f * 1.5, 0.22, 'sine', 0.05, i * 0.075 + 0.02);
+        });
+      }
+    }
+    const sfx = new SoundFX();
+
+    // =========================================================================
+    // 3. LEVEL GEOMETRY HELPERS & 24 VERIFIED CAMPAIGN LEVELS
+    // =========================================================================
+    function polar(origin, rSum, deg) {
+      const rad = (deg * Math.PI) / 180;
+      return {
+        x: Math.round((origin.x + rSum * Math.cos(rad)) * 10) / 10,
+        y: Math.round((origin.y + rSum * Math.sin(rad)) * 10) / 10,
+      };
+    }
+
+    function dist(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function trilaterate(p1, r1, p2, r2, pick = 1) {
+      const d = dist(p1, p2);
+      const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
+      const h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+      const xm = p1.x + (a * (p2.x - p1.x)) / d;
+      const ym = p1.y + (a * (p2.y - p1.y)) / d;
+      const rx = -(p2.y - p1.y) * (h / d);
+      const ry = (p2.x - p1.x) * (h / d);
+      return {
+        x: Math.round((xm + pick * rx) * 10) / 10,
+        y: Math.round((ym + pick * ry) * 10) / 10,
+      };
+    }
+
+    function centerLevel(level) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const p of level.pegs) {
+        const r = p.fixed ? RAD[p.fixed.size] : 40;
+        minX = Math.min(minX, p.x - r);
+        maxX = Math.max(maxX, p.x + r);
+        minY = Math.min(minY, p.y - r);
+        maxY = Math.max(maxY, p.y + r);
+      }
+      for (const s of level.solution) {
+        const p = level.pegs[s.peg];
+        const r = RAD[s.size];
+        minX = Math.min(minX, p.x - r);
+        maxX = Math.max(maxX, p.x + r);
+        minY = Math.min(minY, p.y - r);
+        maxY = Math.max(maxY, p.y + r);
+      }
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      const dx = Math.round((LOGICAL_W / 2 - cx) * 10) / 10;
+      const dy = Math.round((BOARD_H / 2 - cy) * 10) / 10;
+      level.pegs.forEach(p => {
+        p.x = Math.round((p.x + dx) * 10) / 10;
+        p.y = Math.round((p.y + dy) * 10) / 10;
+      });
+      return level;
+    }
+
+    function buildCampaignLevels() {
+      const levels = [];
+
+      // --- CHAPTER 1: PLANE (Lv 1 - 6) ---
+      {
+        const p0 = { x: 100, y: 215 };
+        const p1 = polar(p0, RAD.M + RAD.M, 0);
+        const p2 = polar(p1, RAD.M + RAD.M, 0);
+        levels.push(centerLevel({
+          id: 1, chapter: 'Plane', title: '첫 번째 맞물림',
+          pegs: [
+            { x: p0.x, y: p0.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y, fixed: { type: 'target', size: 'M' } },
+          ],
+          tray: ['M'],
+          solution: [{ peg: 1, size: 'M' }],
+        }));
+      }
+      {
+        const p0 = { x: 90, y: 215 };
+        const p1 = polar(p0, RAD.M + RAD.S, -25);
+        const p2 = polar(p1, RAD.S + RAD.L, 20);
+        const p3 = polar(p2, RAD.L + RAD.M, -25);
+        levels.push(centerLevel({
+          id: 2, chapter: 'Plane', title: '크기를 맞춰라',
+          pegs: [
+            { x: p0.x, y: p0.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y, fixed: { type: 'target', size: 'M' } },
+          ],
+          tray: ['L', 'S'],
+          solution: [{ peg: 1, size: 'S' }, { peg: 2, size: 'L' }],
+        }));
+      }
+      {
+        const p0 = { x: 190, y: 310 };
+        const p1 = polar(p0, RAD.M + RAD.L, -90);
+        const p2 = polar(p1, RAD.L + RAD.S, -145);
+        const p3 = polar(p2, RAD.S + RAD.M, -110);
+        const p4 = polar(p1, RAD.L + RAD.M, -35);
+        const p5 = polar(p4, RAD.M + RAD.S, -70);
+        levels.push(centerLevel({
+          id: 3, chapter: 'Plane', title: '쌍둥이 전구',
+          pegs: [
+            { x: p0.x, y: p0.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y, fixed: { type: 'target', size: 'M' } },
+            { x: p4.x, y: p4.y },
+            { x: p5.x, y: p5.y, fixed: { type: 'target', size: 'S' } },
+          ],
+          tray: ['M', 'L', 'S'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }, { peg: 4, size: 'M' }],
+        }));
+      }
+      {
+        const nose = { x: 190, y: 235 };
+        const leftEye = polar(nose, RAD.L + RAD.M, -142);
+        const rightEye = polar(nose, RAD.L + RAD.M, -38);
+        const leftEar = polar(leftEye, RAD.M + RAD.S, -108);
+        const rightEar = polar(rightEye, RAD.M + RAD.S, -72);
+        const chin = polar(nose, RAD.L + RAD.M, 90);
+        const leftCheek = polar(nose, RAD.L + RAD.S, 155);
+        const rightCheek = polar(nose, RAD.L + RAD.S, 25);
+        levels.push(centerLevel({
+          id: 4, chapter: 'Plane', title: '공방 고양이',
+          pegs: [
+            { x: chin.x, y: chin.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: nose.x, y: nose.y },
+            { x: leftEye.x, y: leftEye.y },
+            { x: rightEye.x, y: rightEye.y },
+            { x: leftEar.x, y: leftEar.y, fixed: { type: 'target', size: 'S' } },
+            { x: rightEar.x, y: rightEar.y, fixed: { type: 'target', size: 'S' } },
+            { x: leftCheek.x, y: leftCheek.y, fixed: { type: 'fixed', size: 'S' } },
+            { x: rightCheek.x, y: rightCheek.y, fixed: { type: 'fixed', size: 'S' } },
+          ],
+          tray: ['M', 'L', 'M'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'M' }, { peg: 3, size: 'M' }],
+        }));
+      }
+      {
+        const p0 = { x: 90, y: 280 };
+        const p1 = polar(p0, RAD.M + RAD.S, -60);
+        const p2 = polar(p1, RAD.S + RAD.M, 0);
+        const p3 = polar(p2, RAD.M + RAD.L, 55);
+        const p4 = polar(p3, RAD.L + RAD.S, -20);
+        const decoy = polar(p0, RAD.M + RAD.M, 15);
+        levels.push(centerLevel({
+          id: 5, chapter: 'Plane', title: '좁은 틈새',
+          pegs: [
+            { x: p0.x, y: p0.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: p4.x, y: p4.y, fixed: { type: 'target', size: 'S' } },
+            { x: decoy.x, y: decoy.y },
+          ],
+          tray: ['L', 'S', 'M'],
+          solution: [{ peg: 1, size: 'S' }, { peg: 2, size: 'M' }, { peg: 3, size: 'L' }],
+        }));
+      }
+      {
+        const p0 = { x: 100, y: 310 };
+        const p1 = polar(p0, RAD.S + RAD.L, -65);
+        const p2 = polar(p1, RAD.L + RAD.S, 10);
+        const p3 = polar(p2, RAD.S + RAD.M, -75);
+        const p4 = polar(p2, RAD.S + RAD.L, 70);
+        const p5 = polar(p4, RAD.L + RAD.M, 15);
+        levels.push(centerLevel({
+          id: 6, chapter: 'Plane', title: '대패 작업대',
+          pegs: [
+            { x: p0.x, y: p0.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y, fixed: { type: 'target', size: 'M' } },
+            { x: p4.x, y: p4.y },
+            { x: p5.x, y: p5.y, fixed: { type: 'target', size: 'M' } },
+          ],
+          tray: ['S', 'L', 'L'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }, { peg: 4, size: 'L' }],
+        }));
+      }
+
+      // --- CHAPTER 2: HAMMER (Lv 7 - 12) ---
+      {
+        const p0 = { x: 190, y: 340 };
+        const p1 = polar(p0, RAD.S + RAD.XL, -90);
+        const p2 = polar(p1, RAD.XL + RAD.M, -150);
+        const p3 = polar(p1, RAD.XL + RAD.S, -30);
+        const p4 = polar(p2, RAD.M + RAD.S, -90);
+        const p5 = polar(p3, RAD.S + RAD.M, -90);
+        levels.push(centerLevel({
+          id: 7, chapter: 'Hammer', title: '거대한 톱니',
+          pegs: [
+            { x: p0.x, y: p0.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: p4.x, y: p4.y, fixed: { type: 'target', size: 'S' } },
+            { x: p5.x, y: p5.y, fixed: { type: 'target', size: 'M' } },
+          ],
+          tray: ['M', 'XL', 'S'],
+          solution: [{ peg: 1, size: 'XL' }, { peg: 2, size: 'M' }, { peg: 3, size: 'S' }],
+        }));
+      }
+      {
+        const relay = { x: 190, y: 215 };
+        const p0 = polar(relay, RAD.M + RAD.L, 155);
+        const motor = polar(p0, RAD.L + RAD.S, 100);
+        const p1 = polar(relay, RAD.M + RAD.S, -45);
+        const t1 = polar(p1, RAD.S + RAD.L, -100);
+        const p2 = polar(relay, RAD.M + RAD.M, 45);
+        const t2 = polar(p2, RAD.M + RAD.S, 95);
+        const decoy = polar(relay, RAD.M + RAD.M, -135);
+        levels.push(centerLevel({
+          id: 8, chapter: 'Hammer', title: '중계축 연결',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: p0.x, y: p0.y },
+            { x: relay.x, y: relay.y, fixed: { type: 'fixed', size: 'M' } },
+            { x: p1.x, y: p1.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'L' } },
+            { x: p2.x, y: p2.y },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'S' } },
+            { x: decoy.x, y: decoy.y },
+          ],
+          tray: ['S', 'M', 'L'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 3, size: 'S' }, { peg: 5, size: 'M' }],
+        }));
+      }
+      {
+        const hub = { x: 190, y: 225 };
+        const motor = polar(hub, RAD.XL + RAD.M, 90);
+        const a = polar(hub, RAD.XL + RAD.S, -90);
+        const ta = polar(a, RAD.S + RAD.M, -90);
+        const b = polar(hub, RAD.XL + RAD.M, -165);
+        const tb = polar(b, RAD.M + RAD.S, -110);
+        const c = polar(hub, RAD.XL + RAD.L, -15);
+        const tc = polar(c, RAD.L + RAD.S, -70);
+        levels.push(centerLevel({
+          id: 9, chapter: 'Hammer', title: '삼중 전구탑',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: hub.x, y: hub.y },
+            { x: a.x, y: a.y },
+            { x: ta.x, y: ta.y, fixed: { type: 'target', size: 'M' } },
+            { x: b.x, y: b.y },
+            { x: tb.x, y: tb.y, fixed: { type: 'target', size: 'S' } },
+            { x: c.x, y: c.y },
+            { x: tc.x, y: tc.y, fixed: { type: 'target', size: 'S' } },
+          ],
+          tray: ['L', 'S', 'XL', 'M'],
+          solution: [{ peg: 1, size: 'XL' }, { peg: 2, size: 'S' }, { peg: 4, size: 'M' }, { peg: 6, size: 'L' }],
+        }));
+      }
+      {
+        const motor = { x: 80, y: 330 };
+        const p1 = polar(motor, RAD.M + RAD.L, -55);
+        const p2 = polar(p1, RAD.L + RAD.S, 15);
+        const p3 = polar(p2, RAD.S + RAD.XL, -60);
+        const p4 = polar(p3, RAD.XL + RAD.S, -150);
+        const t1 = polar(p4, RAD.S + RAD.M, -100);
+        const t2 = polar(p3, RAD.XL + RAD.M, 35);
+        const d1 = polar(motor, RAD.M + RAD.M, 5);
+        const d2 = polar(p1, RAD.L + RAD.M, -125);
+        levels.push(centerLevel({
+          id: 10, chapter: 'Hammer', title: '숨은 경로',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: p4.x, y: p4.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M' } },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'M' } },
+            { x: d1.x, y: d1.y },
+            { x: d2.x, y: d2.y },
+          ],
+          tray: ['XL', 'S', 'L', 'S'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }, { peg: 3, size: 'XL' }, { peg: 4, size: 'S' }],
+        }));
+      }
+      {
+        const body = { x: 190, y: 220 };
+        const motor = polar(body, RAD.S + RAD.M, 90);
+        const lWing = polar(body, RAD.S + RAD.XL, -165);
+        const rWing = polar(body, RAD.S + RAD.XL, -15);
+        const lTop = polar(lWing, RAD.XL + RAD.S, -70);
+        const rTop = polar(rWing, RAD.XL + RAD.S, -110);
+        const lBot = polar(lWing, RAD.XL + RAD.M, 95);
+        const rBot = polar(rWing, RAD.XL + RAD.M, 85);
+        const lTail = polar(lBot, RAD.M + RAD.S, 140);
+        const rTail = polar(rBot, RAD.M + RAD.S, 40);
+        levels.push(centerLevel({
+          id: 11, chapter: 'Hammer', title: '나비 태엽',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: body.x, y: body.y, fixed: { type: 'fixed', size: 'S' } },
+            { x: lWing.x, y: lWing.y },
+            { x: rWing.x, y: rWing.y },
+            { x: lTop.x, y: lTop.y, fixed: { type: 'target', size: 'S' } },
+            { x: rTop.x, y: rTop.y, fixed: { type: 'target', size: 'S' } },
+            { x: lBot.x, y: lBot.y },
+            { x: rBot.x, y: rBot.y },
+            { x: lTail.x, y: lTail.y, fixed: { type: 'target', size: 'S' } },
+            { x: rTail.x, y: rTail.y, fixed: { type: 'target', size: 'S' } },
+          ],
+          tray: ['M', 'XL', 'M', 'XL'],
+          solution: [{ peg: 2, size: 'XL' }, { peg: 3, size: 'XL' }, { peg: 6, size: 'M' }, { peg: 7, size: 'M' }],
+        }));
+      }
+      {
+        const motor = { x: 80, y: 350 };
+        const p1 = polar(motor, RAD.M + RAD.L, -75);
+        const p2 = polar(p1, RAD.L + RAD.S, -10);
+        const p3 = polar(p2, RAD.S + RAD.XL, 50);
+        const p4 = polar(p3, RAD.XL + RAD.M, -45);
+        const p5 = polar(p4, RAD.M + RAD.L, -135);
+        const t1 = polar(p5, RAD.L + RAD.S, -170);
+        const t2 = polar(p3, RAD.XL + RAD.S, 110);
+        const decoy = polar(p1, RAD.L + RAD.M, -145);
+        levels.push(centerLevel({
+          id: 12, chapter: 'Hammer', title: '망치 공방의 심장',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: p4.x, y: p4.y },
+            { x: p5.x, y: p5.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'S' } },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'S' } },
+            { x: decoy.x, y: decoy.y },
+          ],
+          tray: ['M', 'XL', 'L', 'S', 'L'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }, { peg: 3, size: 'XL' }, { peg: 4, size: 'M' }, { peg: 5, size: 'L' }],
+        }));
+      }
+
+      // --- CHAPTER 3: SAW (Lv 13 - 18) ---
+      {
+        const motor = { x: 100, y: 290 };
+        const p1 = polar(motor, RAD.M + RAD.S, -70);
+        const p2 = polar(p1, RAD.S + RAD.L, -10);
+        const p3 = polar(p2, RAD.L + RAD.M, 65);
+        const target = polar(p3, RAD.M + RAD.M, 0);
+        levels.push(centerLevel({
+          id: 13, chapter: 'Saw', title: '철공 작업대',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: target.x, y: target.y, fixed: { type: 'target', size: 'M' } },
+          ],
+          tray: ['L', 'M', 'S'],
+          solution: [{ peg: 1, size: 'S' }, { peg: 2, size: 'L' }, { peg: 3, size: 'M' }],
+        }));
+      }
+      {
+        const motor = { x: 120, y: 290 };
+        const fixed1 = polar(motor, RAD.M + RAD.M, -35);
+        const trapPeg = trilaterate(motor, RAD.M + RAD.S, fixed1, RAD.M + RAD.S, -1);
+        const p2 = polar(fixed1, RAD.M + RAD.L, -85);
+        const p3 = polar(p2, RAD.L + RAD.S, 15);
+        const target = polar(p3, RAD.S + RAD.M, 75);
+        const p4 = polar(motor, RAD.M + RAD.S, 55);
+        const t2 = polar(p4, RAD.S + RAD.M, 5);
+        levels.push(centerLevel({
+          id: 14, chapter: 'Saw', title: '삼각 걸림 함정',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: fixed1.x, y: fixed1.y, fixed: { type: 'fixed', size: 'M' } },
+            { x: trapPeg.x, y: trapPeg.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: target.x, y: target.y, fixed: { type: 'target', size: 'M' } },
+            { x: p4.x, y: p4.y },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'M' } },
+          ],
+          tray: ['S', 'L', 'S'],
+          solution: [{ peg: 3, size: 'L' }, { peg: 4, size: 'S' }, { peg: 6, size: 'S' }],
+        }));
+      }
+      {
+        const motor = { x: 130, y: 270 };
+        const p1 = { x: motor.x + 84, y: motor.y };
+        const p3 = { x: motor.x, y: motor.y - 84 };
+        const p2 = { x: motor.x + 84, y: motor.y - 84 };
+        const t1 = polar(p2, RAD.M + RAD.S, -45);
+        const p4 = polar(p3, RAD.L + RAD.S, -145);
+        const t2 = polar(p4, RAD.S + RAD.M, -85);
+        levels.push(centerLevel({
+          id: 15, chapter: 'Saw', title: '사각 순환로',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'S' } },
+            { x: p4.x, y: p4.y },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'M' } },
+          ],
+          tray: ['L', 'S', 'M', 'L'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'M' }, { peg: 3, size: 'L' }, { peg: 5, size: 'S' }],
+        }));
+      }
+      {
+        const motor = { x: 85, y: 340 };
+        const p1 = polar(motor, RAD.S + RAD.M, -75);
+        const p2 = polar(p1, RAD.M + RAD.S, -5);
+        const p3 = polar(p2, RAD.S + RAD.XL, -65);
+        const p4 = polar(p3, RAD.XL + RAD.S, 20);
+        const t1 = polar(p4, RAD.S + RAD.M, 85);
+        const t2 = polar(p3, RAD.XL + RAD.M, -155);
+        levels.push(centerLevel({
+          id: 16, chapter: 'Saw', title: '볼트 회랑',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: p4.x, y: p4.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M' } },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'M' } },
+          ],
+          tray: ['S', 'XL', 'M', 'S'],
+          solution: [{ peg: 1, size: 'M' }, { peg: 2, size: 'S' }, { peg: 3, size: 'XL' }, { peg: 4, size: 'S' }],
+        }));
+      }
+      {
+        const motor = { x: 70, y: 225 };
+        const p1 = polar(motor, RAD.M + RAD.S, -42);
+        const p2 = polar(p1, RAD.S + RAD.L, 38);
+        const p3 = polar(p2, RAD.L + RAD.S, -42);
+        const p4 = polar(p3, RAD.S + RAD.L, 42);
+        const t1 = polar(p2, RAD.L + RAD.M, 115);
+        const t2 = polar(p3, RAD.S + RAD.M, -105);
+        const t3 = polar(p4, RAD.L + RAD.S, -15);
+        levels.push(centerLevel({
+          id: 17, chapter: 'Saw', title: '톱날 능선',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: p4.x, y: p4.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M' } },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'M' } },
+            { x: t3.x, y: t3.y, fixed: { type: 'target', size: 'S' } },
+          ],
+          tray: ['L', 'S', 'L', 'S'],
+          solution: [{ peg: 1, size: 'S' }, { peg: 2, size: 'L' }, { peg: 3, size: 'S' }, { peg: 4, size: 'L' }],
+        }));
+      }
+      {
+        const hub = { x: 190, y: 225 };
+        const p1 = polar(hub, RAD.L + RAD.S, 145);
+        const motor = polar(p1, RAD.S + RAD.M, 100);
+        const p2 = polar(hub, RAD.L + RAD.M, -125);
+        const t1 = polar(p2, RAD.M + RAD.S, -165);
+        const p3 = polar(hub, RAD.L + RAD.S, -30);
+        const p4 = polar(p3, RAD.S + RAD.L, -85);
+        const t2 = polar(p4, RAD.L + RAD.S, -15);
+        const p5 = polar(hub, RAD.L + RAD.M, 55);
+        const t3 = polar(p5, RAD.M + RAD.L, 10);
+        levels.push(centerLevel({
+          id: 18, chapter: 'Saw', title: '톱니 제재소',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: hub.x, y: hub.y, fixed: { type: 'fixed', size: 'L' } },
+            { x: p2.x, y: p2.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'S' } },
+            { x: p3.x, y: p3.y },
+            { x: p4.x, y: p4.y },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'S' } },
+            { x: p5.x, y: p5.y },
+            { x: t3.x, y: t3.y, fixed: { type: 'target', size: 'L' } },
+          ],
+          tray: ['M', 'L', 'S', 'M', 'S'],
+          solution: [{ peg: 1, size: 'S' }, { peg: 3, size: 'M' }, { peg: 5, size: 'S' }, { peg: 6, size: 'L' }, { peg: 8, size: 'M' }],
+        }));
+      }
+
+      // --- CHAPTER 4: SPANNER (Lv 19 - 24) ---
+      {
+        const motor = { x: 95, y: 220 };
+        const target = { x: motor.x + 178, y: motor.y };
+        const pTop = trilaterate(motor, RAD.M + RAD.XL, target, RAD.XL + RAD.M, -1);
+        const pBot1 = polar(motor, RAD.M + RAD.S, 42);
+        const pBot2 = trilaterate(pBot1, RAD.S + RAD.L, target, RAD.L + RAD.M, 1);
+        levels.push(centerLevel({
+          id: 19, chapter: 'Spanner', title: '회전 방향 맞추기',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: pTop.x, y: pTop.y },
+            { x: pBot1.x, y: pBot1.y },
+            { x: pBot2.x, y: pBot2.y },
+            { x: target.x, y: target.y, fixed: { type: 'target', size: 'M', reqDir: -1 } },
+          ],
+          tray: ['XL', 'S', 'L'],
+          solution: [{ peg: 2, size: 'S' }, { peg: 3, size: 'L' }],
+        }));
+      }
+      {
+        const motor = { x: 190, y: 340 };
+        const hub = polar(motor, RAD.M + RAD.L, -90);
+        const pL = polar(hub, RAD.L + RAD.M, -145);
+        const t1 = polar(pL, RAD.M + RAD.M, -95);
+        const pR1 = polar(hub, RAD.L + RAD.S, -35);
+        const pR2 = polar(pR1, RAD.S + RAD.M, -80);
+        const t2 = polar(pR2, RAD.M + RAD.S, -15);
+        const pRShort = trilaterate(hub, RAD.L + RAD.XL, t2, RAD.XL + RAD.S, 1);
+        levels.push(centerLevel({
+          id: 20, chapter: 'Spanner', title: '엇갈린 회전',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: hub.x, y: hub.y },
+            { x: pL.x, y: pL.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M', reqDir: -1 } },
+            { x: pR1.x, y: pR1.y },
+            { x: pR2.x, y: pR2.y },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'S', reqDir: 1 } },
+            { x: pRShort.x, y: pRShort.y },
+          ],
+          tray: ['M', 'S', 'L', 'M'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'M' }, { peg: 4, size: 'S' }, { peg: 5, size: 'M' }],
+        }));
+      }
+      {
+        const motorA = { x: 85, y: 235 };
+        const p1 = polar(motorA, RAD.M + RAD.L, -28);
+        const p2 = polar(p1, RAD.L + RAD.S, 28);
+        const motorB = polar(p2, RAD.S + RAD.M, -20);
+        const t1 = polar(p1, RAD.L + RAD.M, -105);
+        const t2 = polar(p2, RAD.S + RAD.L, 100);
+        const decoy = polar(motorA, RAD.M + RAD.M, 55);
+        levels.push(centerLevel({
+          id: 21, chapter: 'Spanner', title: '쌍동력 동기화',
+          pegs: [
+            { x: motorA.x, y: motorA.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: motorB.x, y: motorB.y, fixed: { type: 'motor', size: 'M', dir: -1 } },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M', reqDir: 1 } },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'L', reqDir: -1 } },
+            { x: decoy.x, y: decoy.y },
+          ],
+          tray: ['S', 'L'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }],
+        }));
+      }
+      {
+        const mA = { x: 85, y: 330 };
+        const a1 = polar(mA, RAD.S + RAD.L, -75);
+        const a2 = polar(a1, RAD.L + RAD.S, -10);
+        const tA = polar(a2, RAD.S + RAD.M, -80);
+        const mB = { x: 285, y: 330 };
+        const b1 = polar(mB, RAD.S + RAD.M, -105);
+        const b2 = polar(b1, RAD.M + RAD.L, -55);
+        const tB = polar(b2, RAD.L + RAD.S, -110);
+        levels.push(centerLevel({
+          id: 22, chapter: 'Spanner', title: '독립 회로',
+          pegs: [
+            { x: mA.x, y: mA.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: a1.x, y: a1.y },
+            { x: a2.x, y: a2.y },
+            { x: tA.x, y: tA.y, fixed: { type: 'target', size: 'M', reqDir: -1 } },
+            { x: mB.x, y: mB.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: b1.x, y: b1.y },
+            { x: b2.x, y: b2.y },
+            { x: tB.x, y: tB.y, fixed: { type: 'target', size: 'S', reqDir: -1 } },
+          ],
+          tray: ['L', 'M', 'S', 'L'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }, { peg: 5, size: 'M' }, { peg: 6, size: 'L' }],
+        }));
+      }
+      {
+        const motor = { x: 190, y: 350 };
+        const p1 = polar(motor, RAD.M + RAD.XL, -90);
+        const p2 = polar(p1, RAD.XL + RAD.S, -155);
+        const t1 = polar(p2, RAD.S + RAD.M, -100);
+        const p3 = polar(p1, RAD.XL + RAD.S, -25);
+        const t2 = polar(p3, RAD.S + RAD.M, -80);
+        const relay = polar(p1, RAD.XL + RAD.M, -90);
+        const p4 = polar(relay, RAD.M + RAD.S, -90);
+        const t3 = polar(p4, RAD.S + RAD.S, -90);
+        levels.push(centerLevel({
+          id: 23, chapter: 'Spanner', title: '시계탑 왕관',
+          pegs: [
+            { x: motor.x, y: motor.y, fixed: { type: 'motor', size: 'M', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M', reqDir: -1 } },
+            { x: p3.x, y: p3.y },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'M', reqDir: -1 } },
+            { x: relay.x, y: relay.y, fixed: { type: 'fixed', size: 'M' } },
+            { x: p4.x, y: p4.y },
+            { x: t3.x, y: t3.y, fixed: { type: 'target', size: 'S', reqDir: 1 } },
+          ],
+          tray: ['S', 'XL', 'S', 'S'],
+          solution: [{ peg: 1, size: 'XL' }, { peg: 2, size: 'S' }, { peg: 4, size: 'S' }, { peg: 7, size: 'S' }],
+        }));
+      }
+      {
+        const m1 = { x: 80, y: 310 };
+        const p1 = polar(m1, RAD.S + RAD.L, -65);
+        const p2 = polar(p1, RAD.L + RAD.M, 5);
+        const p3 = polar(p2, RAD.M + RAD.S, -70);
+        const p4 = polar(p2, RAD.M + RAD.L, 65);
+        const m2 = polar(p4, RAD.L + RAD.S, 10);
+        const t1 = polar(p1, RAD.L + RAD.M, -135);
+        const t2 = polar(p3, RAD.S + RAD.L, -10);
+        const p5 = polar(p3, RAD.S + RAD.M, -140);
+        const t3 = polar(p5, RAD.M + RAD.S, -75);
+        levels.push(centerLevel({
+          id: 24, chapter: 'Spanner', title: '마스터 클락워크',
+          pegs: [
+            { x: m1.x, y: m1.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y },
+            { x: p3.x, y: p3.y },
+            { x: p4.x, y: p4.y },
+            { x: m2.x, y: m2.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M', reqDir: 1 } },
+            { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'L', reqDir: 1 } },
+            { x: p5.x, y: p5.y },
+            { x: t3.x, y: t3.y, fixed: { type: 'target', size: 'S', reqDir: -1 } },
+          ],
+          tray: ['M', 'L', 'S', 'L', 'M'],
+          solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'M' }, { peg: 3, size: 'S' }, { peg: 4, size: 'L' }, { peg: 8, size: 'M' }],
+        }));
+      }
+
+      return levels;
+    }
+
+    const CAMPAIGN_LEVELS = buildCampaignLevels();
+
+    // =========================================================================
+    // 4. INFINITE PROCEDURAL PUZZLE GENERATOR (Self-Verified!)
+    // =========================================================================
+    function generateInfiniteLevel(difficulty = 'normal', seedIdx = 1) {
+      const cfg = difficulty === 'easy'
+        ? { movable: 3, targets: 2, sizes: ['S', 'M', 'L'], reqDir: false }
+        : difficulty === 'hard'
+        ? { movable: 5, targets: 3, sizes: ['S', 'M', 'L', 'XL'], reqDir: true }
+        : { movable: 4, targets: 2, sizes: ['S', 'M', 'L', 'XL'], reqDir: false };
+
+      const randSize = () => cfg.sizes[Math.floor(Math.random() * cfg.sizes.length)];
+
+      for (let attempt = 0; attempt < 250; attempt++) {
+        const nodes = [];
+        const motorSize = ['S', 'M'][Math.floor(Math.random() * 2)];
+        nodes.push({ x: 190, y: 260, size: motorSize, role: 'motor', dir: 1 });
+
+        let ok = true;
+        const totalMovable = cfg.movable;
+        // Grow tree of movable gears
+        for (let i = 0; i < totalMovable; i++) {
+          let placed = false;
+          for (let tries = 0; tries < 45; tries++) {
+            const parentIdx = i === 0 ? 0 : Math.floor(Math.random() * nodes.length);
+            const parent = nodes[parentIdx];
+            const sz = randSize();
+            const deg = Math.floor(Math.random() * 360);
+            const pos = polar(parent, RAD[parent.size] + RAD[sz], deg);
+            if (pos.x < 48 || pos.x > LOGICAL_W - 48 || pos.y < 48 || pos.y > BOARD_H - 48) continue;
+            // Ensure no overlap AND no unintended extra mesh (keep clean tree)
+            let clash = false;
+            for (let k = 0; k < nodes.length; k++) {
+              if (k === parentIdx) continue;
+              const d = dist(pos, nodes[k]);
+              if (d < RAD[sz] + RAD[nodes[k].size] + 8) { clash = true; break; }
+            }
+            if (!clash) {
+              nodes.push({ x: pos.x, y: pos.y, size: sz, role: 'movable', dir: -parent.dir });
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) { ok = false; break; }
+        }
+        if (!ok) continue;
+
+        // Attach target gears to movable leaves/nodes
+        const movableIndices = [];
+        for (let i = 1; i < nodes.length; i++) movableIndices.push(i);
+        // Prefer attaching targets to later movable nodes so all gears are needed
+        const targetParents = movableIndices.slice().reverse();
+        let targetsAdded = 0;
+        for (let t = 0; t < cfg.targets; t++) {
+          let placed = false;
+          const pIdx = targetParents[t % targetParents.length];
+          const parent = nodes[pIdx];
+          for (let tries = 0; tries < 50; tries++) {
+            const sz = ['S', 'M'][Math.floor(Math.random() * 2)];
+            const deg = Math.floor(Math.random() * 360);
+            const pos = polar(parent, RAD[parent.size] + RAD[sz], deg);
+            if (pos.x < 38 || pos.x > LOGICAL_W - 38 || pos.y < 38 || pos.y > BOARD_H - 38) continue;
+            let clash = false;
+            for (let k = 0; k < nodes.length; k++) {
+              if (k === pIdx) continue;
+              const d = dist(pos, nodes[k]);
+              if (d < RAD[sz] + RAD[nodes[k].size] + 8) { clash = true; break; }
+            }
+            if (!clash) {
+              nodes.push({
+                x: pos.x, y: pos.y, size: sz, role: 'target',
+                dir: -parent.dir,
+                reqDir: cfg.reqDir ? -parent.dir : 0,
+              });
+              targetsAdded++;
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) { ok = false; break; }
+        }
+        if (!ok || targetsAdded < cfg.targets) continue;
+
+        // Convert to level structure
+        const pegs = [];
+        const solution = [];
+        const tray = [];
+        nodes.forEach((n, idx) => {
+          if (n.role === 'motor') {
+            pegs.push({ x: n.x, y: n.y, fixed: { type: 'motor', size: n.size, dir: n.dir } });
+          } else if (n.role === 'target') {
+            pegs.push({ x: n.x, y: n.y, fixed: { type: 'target', size: n.size, reqDir: n.reqDir || 0 } });
+          } else {
+            pegs.push({ x: n.x, y: n.y });
+            solution.push({ peg: idx, size: n.size });
+            tray.push(n.size);
+          }
+        });
+        // Shuffle tray
+        for (let i = tray.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [tray[i], tray[j]] = [tray[j], tray[i]];
+        }
+        const lv = centerLevel({
+          id: 100 + seedIdx,
+          chapter: 'Infinite',
+          number: seedIdx,
+          infiniteDiff: difficulty,
+          pegs,
+          tray,
+          solution,
+        });
+
+        // Verify with physics engine
+        const solMap = {};
+        lv.solution.forEach(s => { solMap[s.peg] = s.size; });
+        const simInit = evaluatePhysics(lv, {});
+        const simSol = evaluatePhysics(lv, solMap);
+        if (!simInit.solved && simSol.solved && !simSol.anyJam && simSol.oob === 0) {
+          return lv;
+        }
+      }
+      // Reuse a verified layout if random attempts fail.
+      return {
+        ...CAMPAIGN_LEVELS[9], id: 100 + seedIdx, chapter: 'Infinite',
+        number: seedIdx, infiniteDiff: difficulty,
+      };
+    }
+
+    // =========================================================================
+    // 5. CORE GEAR PHYSICS, MESHING & EXACT PHASE ALIGNMENT
+    // =========================================================================
+    function evaluatePhysics(level, placedMap) {
+      // Build active gears list
+      const gears = [];
+      const pegToGearIdx = new Map();
+      level.pegs.forEach((p, pegIdx) => {
+        if (p.fixed) {
+          pegToGearIdx.set(pegIdx, gears.length);
+          gears.push({
+            pegIdx,
+            x: p.x, y: p.y,
+            size: p.fixed.size,
+            r: RAD[p.fixed.size],
+            teeth: TEETH[p.fixed.size],
+            type: p.fixed.type,
+            motorDir: p.fixed.dir || 0,
+            reqDir: p.fixed.reqDir || 0,
+            dir: 0,
+            omega: 0,
+            phase0: 0,
+            jammed: false,
+            lit: false,
+            wrongDir: false,
+          });
+        } else if (placedMap[pegIdx]) {
+          const sz = placedMap[pegIdx];
+          pegToGearIdx.set(pegIdx, gears.length);
+          gears.push({
+            pegIdx,
+            x: p.x, y: p.y,
+            size: sz,
+            r: RAD[sz],
+            teeth: TEETH[sz],
+            type: 'player',
+            motorDir: 0,
+            reqDir: 0,
+            dir: 0,
+            omega: 0,
+            phase0: 0,
+            jammed: false,
+            lit: false,
+            wrongDir: false,
+          });
+        }
+      });
+
+      let oob = 0;
+      for (const g of gears) {
+        if (g.x - g.r < 4 || g.x + g.r > LOGICAL_W - 4 || g.y - g.r < 4 || g.y + g.r > BOARD_H - 4) oob++;
+      }
+
+      // Build mesh adjacency
+      const adj = gears.map(() => []);
+      for (let i = 0; i < gears.length; i++) {
+        for (let j = i + 1; j < gears.length; j++) {
+          const d = dist(gears[i], gears[j]);
+          const sum = gears[i].r + gears[j].r;
+          if (Math.abs(d - sum) <= TOL) {
+            adj[i].push(j);
+            adj[j].push(i);
+          }
+        }
+      }
+
+      // Align teeth in every component, starting at a motor when present.
+      const motors = [...gears.keys()].filter(idx => gears[idx].type === 'motor');
+      const visited = new Array(gears.length).fill(false);
+      let anyJam = false;
+
+      for (const root of [...motors, ...gears.keys()]) {
+        if (visited[root]) continue;
+        const queue = [root];
+        visited[root] = true;
+        const powered = gears[root].type === 'motor';
+        gears[root].dir = gears[root].motorDir || 1;
+
+        let jammed = false;
+        let loopPhase = null;
+        for (let head = 0; head < queue.length; head++) {
+          const u = queue[head];
+          const from = gears[u];
+          const expectedDir = -from.dir;
+
+          for (const v of adj[u]) {
+            const to = gears[v];
+            // A tooth on one side faces a gap on the other, even at zero speed.
+            const contact = Math.atan2(to.y - from.y, to.x - from.x);
+            const fromTooth = from.teeth * (contact - from.phase0);
+            const alignedPhase = contact + Math.PI + (fromTooth - Math.PI) / to.teeth;
+
+            if (to.motorDir && to.motorDir !== expectedDir) jammed = true;
+            if (visited[v]) {
+              if (to.dir !== expectedDir) {
+                jammed ||= powered;
+                if (loopPhase === null) {
+                  // An odd loop can align at rest, with its root angle set by the closing pair.
+                  const mismatch = to.teeth * (alignedPhase - to.phase0);
+                  loopPhase = Math.atan2(Math.sin(mismatch), Math.cos(mismatch)) / (2 * to.dir);
+                }
+              }
+              continue;
+            }
+
+            visited[v] = true;
+            queue.push(v);
+            to.dir = expectedDir;
+            to.phase0 = alignedPhase;
+          }
+        }
+
+        anyJam ||= jammed;
+        for (const idx of queue) {
+          const g = gears[idx];
+          g.phase0 += (loopPhase ?? 0) * g.dir / g.teeth;
+          g.jammed = jammed;
+          if (!powered || jammed) g.dir = 0;
+          g.omega = g.dir * BASE_LINEAR_SPEED / g.r;
+        }
+      }
+
+      // Evaluate targets
+      const targets = [];
+      let litCount = 0;
+      let wrongDirCount = 0;
+      for (const g of gears) {
+        if (g.type === 'target') {
+          if (g.dir !== 0 && !g.jammed) {
+            if (g.reqDir === 0 || g.reqDir === g.dir) {
+              g.lit = true;
+              litCount++;
+            } else {
+              g.wrongDir = true;
+              wrongDirCount++;
+            }
+          }
+          targets.push(g);
+        }
+      }
+
+      const solved = !anyJam && targets.length > 0 && litCount === targets.length;
+      return { gears, pegToGearIdx, anyJam, targets, litCount, wrongDirCount, solved, oob };
+    }
+
+    // Check if placing a gear of `size` at `pegIdx` collides with other gears
+    function checkPlacementValid(level, placedMap, pegIdx, size, ignorePegIdx = -1) {
+      const peg = level.pegs[pegIdx];
+      if (!peg || peg.fixed) return { ok: false, reason: 'fixed', conflicts: [] };
+      const r = RAD[size];
+      const conflicts = [];
+
+      // Board edges
+      if (peg.x - r < 4 || peg.x + r > LOGICAL_W - 4 || peg.y - r < 4 || peg.y + r > BOARD_H - 4) {
+        return { ok: false, reason: 'bounds', conflicts };
+      }
+
+      // Other gears (fixed + placed except the target peg itself & dragged origin peg)
+      level.pegs.forEach((other, idx) => {
+        if (idx === pegIdx || idx === ignorePegIdx) return;
+        let otherSize = null;
+        if (other.fixed) otherSize = other.fixed.size;
+        else if (placedMap[idx]) otherSize = placedMap[idx];
+        if (!otherSize) return;
+        const d = dist(peg, other);
+        const minAllowed = r + RAD[otherSize] - CENTER_ROUNDING_TOLERANCE;
+        if (d < minAllowed) {
+          conflicts.push({ type: 'gear', pegIdx: idx, x: other.x, y: other.y, r: RAD[otherSize] });
+        }
+      });
+
+      return { ok: conflicts.length === 0, reason: conflicts.length ? 'overlap' : 'ok', conflicts };
+    }
+
+    // =========================================================================
+    // 6. GAME STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'fixit_gear_puzzle_save_v1';
+    let saveData = { cleared: {}, lastLevelId: 1 };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) saveData = Object.assign(saveData, JSON.parse(raw));
+    } catch (_) {}
+
+    function persistSave() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (_) {}
+    }
+
+    const OPTIONS_KEY = 'gearix_options_v1';
+    const locales = window.GearixLocales;
+    const settings = { language: 'ko', music: true, musicVolume: 38, effects: true, effectsVolume: 80 };
+    try {
+      const saved = JSON.parse(localStorage.getItem(OPTIONS_KEY)) || {};
+      if (Object.hasOwn(locales, saved.language)) settings.language = saved.language;
+      for (const key of ['music', 'effects']) {
+        if (typeof saved[key] === 'boolean') settings[key] = saved[key];
+      }
+      for (const key of ['musicVolume', 'effectsVolume']) {
+        if (Number.isFinite(saved[key])) settings[key] = Math.min(100, Math.max(0, Math.round(saved[key])));
+      }
+    } catch (_) {}
+
+    function saveOptions() {
+      try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(settings)); } catch (_) {}
+    }
+
+    function tr(key, values = {}) {
+      return locales[settings.language].text[key].replace(/\{(\w+)\}/g, (_, name) => String(values[name]));
+    }
+
+    function isCampaign(level) {
+      return level.chapter !== 'Infinite' && level.chapter !== 'Custom';
+    }
+
+    function levelTitle(level) {
+      if (level.chapter === 'Custom') return level.title;
+      if (level.chapter === 'Infinite') return tr(level.infiniteDiff);
+      return locales[settings.language].levels[level.id - 1];
+    }
+
+    let currentLevel = null;
+    let infiniteCounter = 0;
+    let infiniteDiff = 'normal';
+    let trayItems = [];       // [{ id, size, usedOnPeg: number|null, trayOrder }]
+    let trayStacks = [];      // One fixed tray position per size.
+    let trayTopOrder = 0;
+    let placedMap = {};       // { [pegIdx]: size }
+    let pegToItemId = {};     // { [pegIdx]: itemId }
+    let undoStack = [];
+    let physics = null;
+    let simTime = 0;
+    let movesCount = 0;
+    let hintsUsed = 0;
+    let levelStartTime = 0;
+    let levelCleared = false;
+    let clearTimer = 0;
+    let solvedSeconds = 0;
+    let hintTarget = null;    // { pegIdx, size }
+    let selectedItemId = null; // For tap-to-place convenience
+    let hasInteractedLv1 = false;
+
+    // Drag & Juice state
+    let drag = null;          // { itemId, size, fromPeg, x, y, pointerId, hoverPeg, valid, conflicts }
+    let scrollTouch = null;
+    let rejectFlash = null;   // { x, y, r, conflicts, ttl }
+    let particles = [];
+    let toastTimeout = null;
+    let prevLitCount = 0;
+    let prevJam = false;
+
+    let logicalHeight = BOARD_H;
+
+    // =========================================================================
+    // 7. DOM ELEMENTS
+    // =========================================================================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const hudChapter = document.getElementById('hudChapter');
+    const hudTitle = document.getElementById('hudTitle');
+    const bulbRack = document.getElementById('bulbRack');
+    const statusText = document.getElementById('statusText');
+    const statusBadge = document.getElementById('statusBadge');
+    const boardToast = document.getElementById('boardToast');
+    const clearOverlay = document.getElementById('clearOverlay');
+    const clearTitle = document.getElementById('clearTitle');
+    const clearStars = document.getElementById('clearStars');
+    const clearMoves = document.getElementById('clearMoves');
+    const clearTime = document.getElementById('clearTime');
+    const stageModal = document.getElementById('stageModal');
+    const modalBody = document.getElementById('modalBody');
+    const modalProgress = document.getElementById('modalProgress');
+    const stageProgressBar = document.getElementById('stageProgressBar');
+
+    // =========================================================================
+    // 8. TRAY LAYOUT & LEVEL STATE
+    // =========================================================================
+    function stackContents(stack, omittedId = -1) {
+      let count = 0;
+      let top = null;
+      for (const item of stack.items) {
+        if (item.usedOnPeg !== null || item.id === omittedId) continue;
+        count++;
+        if (!top || item.trayOrder > top.trayOrder) top = item;
+      }
+      return {count, top};
+    }
+
+    function putOnTray(item) {
+      item.usedOnPeg = null;
+      item.trayOrder = ++trayTopOrder;
+    }
+
+    function findHintItem(size) {
+      const stack = trayStacks.find(slot => slot.size === size);
+      return (stack && stackContents(stack).top)
+        || trayItems.find(it => it.size === size && !currentLevel.solution.some(s => s.peg === it.usedOnPeg && s.size === it.size));
+    }
+
+    function computeTraySlots() {
+      const padding = 10;
+      const gap = 10;
+      let top = BOARD_H + padding;
+      let row = [];
+      let rowWidth = 0;
+      let rowRadius = 0;
+
+      function finishRow() {
+        let left = (LOGICAL_W - rowWidth) / 2;
+        for (const stack of row) {
+          const radius = gearOuterRadius(stack.size) + 6;
+          stack.slotX = left + radius;
+          stack.slotY = top + rowRadius;
+          left += radius * 2 + gap;
+        }
+        top += Math.ceil(rowRadius * 2) + gap;
+      }
+
+      for (const stack of trayStacks) {
+        const radius = gearOuterRadius(stack.size) + 6;
+        if (row.length && rowWidth + gap + radius * 2 > LOGICAL_W - padding * 2) {
+          finishRow();
+          row = [];
+          rowWidth = 0;
+          rowRadius = 0;
+        }
+        rowWidth += (row.length ? gap : 0) + radius * 2;
+        rowRadius = Math.max(rowRadius, radius);
+        row.push(stack);
+      }
+      if (row.length) finishRow();
+      logicalHeight = top;
+      canvas.style.aspectRatio = `${LOGICAL_W} / ${logicalHeight}`;
+    }
+
+    function randomPinLayouts(level) {
+      const spacing = 48;
+      const margin = 34;
+      const offsets = [0, 12, 24, 36];
+      const sizes = Object.fromEntries(level.solution.map(step => [step.peg, step.size]));
+      const occupied = level.pegs.map((peg, index) => {
+        const size = peg.fixed?.size ?? sizes[index];
+        const clearance = Math.max(spacing, size ? gearOuterRadius(size) + 15 : 0);
+        return {x: peg.x, y: peg.y, clearance};
+      });
+      const layouts = [];
+      for (const offsetX of offsets) {
+        for (const offsetY of offsets) {
+          const sites = [];
+          for (let x = margin + offsetX; x <= LOGICAL_W - margin; x += spacing) {
+            for (let y = margin + offsetY; y <= BOARD_H - margin; y += spacing) {
+              if (occupied.every(peg => Math.hypot(peg.x - x, peg.y - y) >= peg.clearance)) {
+                sites.push({x, y, generated: true});
+              }
+            }
+          }
+          if (sites.length >= level.randomPins) layouts.push(sites);
+        }
+      }
+      return layouts;
+    }
+
+    function populateRandomPins(level) {
+      if (!level.randomPins) return level;
+      const pegs = level.pegs.filter(peg => !peg.generated);
+      const layouts = randomPinLayouts({...level, pegs});
+      if (!layouts.length) return {...level, pegs};
+      const sites = layouts[Math.floor(Math.random() * layouts.length)];
+      for (let i = 0; i < level.randomPins; i++) {
+        const j = i + Math.floor(Math.random() * (sites.length - i));
+        [sites[i], sites[j]] = [sites[j], sites[i]];
+      }
+      return {...level, pegs: [...pegs, ...sites.slice(0, level.randomPins)]};
+    }
+
+    function loadLevel(levelObj) {
+      showScene(cabinet);
+      canvas.classList.remove('dragging');
+      if (levelObj.chapter !== 'Custom') document.getElementById('startGame').textContent = tr('resume');
+      currentLevel = populateRandomPins(levelObj);
+      placedMap = {};
+      pegToItemId = {};
+      undoStack = [];
+      movesCount = 0;
+      hintsUsed = 0;
+      levelStartTime = performance.now();
+      levelCleared = false;
+      clearTimer = 0;
+      hintTarget = null;
+      selectedItemId = null;
+      drag = null;
+      scrollTouch = null;
+      rejectFlash = null;
+      particles = [];
+      clearOverlay.classList.add('hidden');
+      hideToast();
+
+      const extraGears = Array.from({length: currentLevel.randomGears ?? 0},
+        () => SIZE_ORDER[Math.floor(Math.random() * SIZE_ORDER.length)]);
+      trayItems = [...currentLevel.tray, ...extraGears].map((size, idx) => ({
+        id: idx,
+        size,
+        usedOnPeg: null,
+        trayOrder: idx,
+      }));
+      trayTopOrder = trayItems.length - 1;
+      trayStacks = SIZE_ORDER.map(size => ({size, items: trayItems.filter(item => item.size === size)}))
+        .filter(stack => stack.items.length);
+      computeTraySlots();
+
+      if (isCampaign(currentLevel)) {
+        saveData.lastLevelId = currentLevel.id;
+        persistSave();
+      }
+
+      recomputePhysics(true);
+      updateHud();
+    }
+
+    function loadLevelById(id) {
+      const lv = CAMPAIGN_LEVELS.find(l => l.id === id) || CAMPAIGN_LEVELS[0];
+      loadLevel(lv);
+    }
+
+    function recomputePhysics(silent = false) {
+      physics = evaluatePhysics(currentLevel, placedMap);
+      updateBulbRack();
+
+      if (!silent) {
+        if (physics.anyJam && !prevJam) {
+          sfx.jam();
+          showToast('jamHelp', 'error');
+        } else if (!physics.anyJam && prevJam) {
+          hideToast();
+        } else if (physics.wrongDirCount > 0) {
+          showToast('directionHelp', 'warn');
+        }
+
+        if (physics.litCount > prevLitCount) {
+          sfx.bulbOn(physics.litCount - 1);
+          // Burst warm sparks on newly lit targets
+          for (const t of physics.targets) {
+            if (t.lit) spawnSparks(t.x, t.y, '#ffe46b', 14);
+          }
+        }
+      }
+
+      prevLitCount = physics.litCount;
+      prevJam = physics.anyJam;
+
+      if (physics.solved && !levelCleared) {
+        levelCleared = true;
+        clearTimer = 0.55;
+        solvedSeconds = Math.max(1, Math.round((performance.now() - levelStartTime) / 1000));
+        hintTarget = null;
+        selectedItemId = null;
+        sfx.win();
+        for (const t of physics.targets) {
+          spawnSparks(t.x, t.y, '#ffd84d', 26);
+        }
+        if (isCampaign(currentLevel)) {
+          const stars = calcStars();
+          const prev = saveData.cleared[currentLevel.id] || 0;
+          saveData.cleared[currentLevel.id] = Math.max(prev, stars);
+          persistSave();
+        }
+      }
+    }
+
+    function calcStars() {
+      const ideal = currentLevel.solution.length;
+      if (hintsUsed === 0 && movesCount <= ideal + 2) return 3;
+      if (hintsUsed <= 1 && movesCount <= ideal + 6) return 2;
+      return 1;
+    }
+
+    function updateHud() {
+      if (currentLevel.chapter === 'Custom') {
+        hudChapter.textContent = tr('workshop');
+      } else if (currentLevel.chapter === 'Infinite') {
+        hudChapter.textContent = `${tr('Infinite')} · #${currentLevel.number}`;
+      } else {
+        hudChapter.textContent = `${tr(currentLevel.chapter)} · ${String(currentLevel.id).padStart(2, '0')}`;
+      }
+      hudTitle.textContent = levelTitle(currentLevel);
+      document.getElementById('btnPrev').disabled = !isCampaign(currentLevel) || currentLevel.id <= 1;
+      document.getElementById('btnNext').disabled = currentLevel.chapter === 'Custom' || (isCampaign(currentLevel) && currentLevel.id >= CAMPAIGN_LEVELS.length);
+      document.getElementById('btnUndo').disabled = undoStack.length === 0 || levelCleared;
+    }
+
+    function updateBulbRack() {
+      if (!physics) return;
+      bulbRack.innerHTML = '';
+      physics.targets.forEach((t, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'bulb-socket';
+        const glass = document.createElement('div');
+        glass.className = 'bulb-glass' + (t.lit ? ' lit' : (t.wrongDir ? ' wrong-dir' : ''));
+        const base = document.createElement('div');
+        base.className = 'bulb-base';
+        wrap.appendChild(glass);
+        wrap.appendChild(base);
+        bulbRack.appendChild(wrap);
+      });
+
+      if (physics.anyJam) {
+        statusText.textContent = tr('jammed');
+        statusBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-950/90 border border-red-500/70 text-red-200 text-xs font-bold';
+      } else if (physics.solved) {
+        statusText.textContent = tr('complete');
+        statusBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/70 text-emerald-200 text-xs font-bold';
+      } else {
+        statusText.textContent = `${physics.litCount} / ${physics.targets.length}`;
+        statusBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-700/50 text-amber-200 text-xs';
+      }
+      document.getElementById('btnUndo').disabled = undoStack.length === 0 || levelCleared;
+    }
+
+    function showToast(key, kind = 'info') {
+      boardToast.dataset.message = key;
+      boardToast.textContent = tr(key);
+      boardToast.className = 'pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-bold shadow-lg transition-opacity duration-200 whitespace-nowrap z-20 ' +
+        (kind === 'error' ? 'bg-red-900/95 text-red-100 border border-red-400/60' :
+         kind === 'warn' ? 'bg-amber-800/95 text-amber-50 border border-amber-300/70' :
+         'bg-[#382110]/95 text-amber-100 border border-amber-500/50');
+      boardToast.style.opacity = '1';
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => { boardToast.style.opacity = '0'; }, 2400);
+    }
+
+    function hideToast() {
+      boardToast.style.opacity = '0';
+      if (toastTimeout) clearTimeout(toastTimeout);
+    }
+
+    function pushUndoSnapshot() {
+      const snap = {
+        placedMap: { ...placedMap },
+        pegToItemId: { ...pegToItemId },
+        usedMap: trayItems.map(it => it.usedOnPeg),
+        trayOrders: trayItems.map(it => it.trayOrder),
+      };
+      undoStack.push(snap);
+      if (undoStack.length > 40) undoStack.shift();
+      updateHud();
+    }
+
+    function doUndo() {
+      if (!undoStack.length || levelCleared) return;
+      const snap = undoStack.pop();
+      placedMap = snap.placedMap;
+      pegToItemId = snap.pegToItemId;
+      trayItems.forEach((it, i) => {
+        it.usedOnPeg = snap.usedMap[i];
+        it.trayOrder = snap.trayOrders[i];
+      });
+      hintTarget = null;
+      selectedItemId = null;
+      sfx.returnTray();
+      recomputePhysics();
+      updateHud();
+    }
+
+    function placeItemOnPeg(itemId, pegIdx) {
+      const item = trayItems[itemId];
+      if (!item) return false;
+      const oldPeg = item.usedOnPeg;
+      if (oldPeg === pegIdx) return true;
+
+      // If another player gear occupies pegIdx, swap or return it cleanly
+      const existingItemId = pegToItemId[pegIdx];
+      const tempPlaced = { ...placedMap };
+      if (oldPeg !== null) delete tempPlaced[oldPeg];
+      delete tempPlaced[pegIdx];
+
+      const check = checkPlacementValid(currentLevel, tempPlaced, pegIdx, item.size, -1);
+      if (!check.ok) {
+        sfx.reject();
+        const peg = currentLevel.pegs[pegIdx];
+        rejectFlash = { x: peg.x, y: peg.y, r: gearOuterRadius(item.size), conflicts: check.conflicts, ttl: 0.45 };
+        showToast('noSpace', 'error');
+        return false;
+      }
+
+      pushUndoSnapshot();
+      movesCount++;
+      hasInteractedLv1 = true;
+
+      if (oldPeg !== null) {
+        delete placedMap[oldPeg];
+        delete pegToItemId[oldPeg];
+      }
+      if (existingItemId !== undefined) {
+        // Return displaced gear to tray (or swap to oldPeg if it fits!)
+        const displaced = trayItems[existingItemId];
+        let swapped = false;
+        if (oldPeg !== null) {
+          const testMap = { ...placedMap, [pegIdx]: item.size };
+          if (checkPlacementValid(currentLevel, testMap, oldPeg, displaced.size, -1).ok) {
+            placedMap[oldPeg] = displaced.size;
+            pegToItemId[oldPeg] = displaced.id;
+            displaced.usedOnPeg = oldPeg;
+            swapped = true;
+          }
+        }
+        if (!swapped) {
+          putOnTray(displaced);
+        }
+      }
+
+      placedMap[pegIdx] = item.size;
+      pegToItemId[pegIdx] = item.id;
+      item.usedOnPeg = pegIdx;
+      selectedItemId = null;
+      if (hintTarget && hintTarget.pegIdx === pegIdx && hintTarget.size === item.size) {
+        hintTarget = null;
+      }
+
+      sfx.snap();
+      const peg = currentLevel.pegs[pegIdx];
+      spawnSparks(peg.x, peg.y, '#f7d98c', 8);
+      recomputePhysics();
+      return true;
+    }
+
+    function returnItemToTray(itemId) {
+      const item = trayItems[itemId];
+      if (!item || item.usedOnPeg === null) return;
+      pushUndoSnapshot();
+      delete placedMap[item.usedOnPeg];
+      delete pegToItemId[item.usedOnPeg];
+      putOnTray(item);
+      selectedItemId = null;
+      sfx.returnTray();
+      recomputePhysics();
+    }
+
+    function triggerHint() {
+      if (levelCleared) return;
+      // Find first solution step not yet satisfied
+      let targetStep = null;
+      for (const s of currentLevel.solution) {
+        if (placedMap[s.peg] !== s.size) {
+          targetStep = s;
+          break;
+        }
+      }
+      if (!targetStep) {
+        // Maybe an extra decoy gear is blocking/jamming (e.g. Lv.14 or Lv.19)
+        for (const pegStr of Object.keys(placedMap)) {
+          const pIdx = Number(pegStr);
+          const inSol = currentLevel.solution.some(s => s.peg === pIdx && s.size === placedMap[pIdx]);
+          if (!inSol) {
+            returnItemToTray(pegToItemId[pIdx]);
+            hintsUsed++;
+            showToast('returned', 'info');
+            return;
+          }
+        }
+        return;
+      }
+
+      // If same hint already active, auto-place it for the player!
+      if (hintTarget && hintTarget.pegIdx === targetStep.peg && hintTarget.size === targetStep.size) {
+        const candidate = findHintItem(targetStep.size);
+        if (candidate) {
+          // Clear any blocking gear on wrong peg first if needed
+          if (!placeItemOnPeg(candidate.id, targetStep.peg)) {
+            // Remove mis-placed gears that conflict
+            for (const pStr of Object.keys(placedMap)) {
+              const pIdx = Number(pStr);
+              if (!currentLevel.solution.some(s => s.peg === pIdx && s.size === placedMap[pIdx])) {
+                returnItemToTray(pegToItemId[pIdx]);
+              }
+            }
+            placeItemOnPeg(candidate.id, targetStep.peg);
+          }
+        }
+        return;
+      }
+
+      hintsUsed++;
+      hintTarget = {
+        pegIdx: targetStep.peg,
+        size: targetStep.size,
+      };
+      sfx.hint();
+      showToast('hintHelp', 'info');
+    }
+
+    // =========================================================================
+    // 10. PARTICLES & VISUAL POLISH
+    // =========================================================================
+    function spawnSparks(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 35 + Math.random() * 95;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 12,
+          size: 2 + Math.random() * 3.2,
+          color,
+          life: 0.4 + Math.random() * 0.4,
+          maxLife: 0.8,
+        });
+      }
+    }
+
+    // =========================================================================
+    // 11. GEAR SPRITES & STATUS OVERLAYS
+    // =========================================================================
+    function drawGearSprite(c, atlas, x, y, size, angle, type) {
+      const column = SIZE_ORDER.indexOf(size);
+      const row = SPRITE_MATERIAL_ROW[type];
+      const radius = gearOuterRadius(size);
+      c.save();
+      c.translate(x, y);
+      c.rotate(angle);
+      c.drawImage(atlas, column * SPRITE_TILE, row * SPRITE_TILE, SPRITE_TILE, SPRITE_TILE,
+        -radius, -radius, radius * 2, radius * 2);
+      c.restore();
+    }
+
+    function drawGearDepth(c, x, y, size, angle, type = 'player') {
+      if (!gearSideAtlas.width) return;
+      const depth = 2.2 + RAD[size] * 0.05;
+      const pixelRatio = c.canvas.width / LOGICAL_W;
+      c.save();
+      c.shadowColor = 'rgba(31, 17, 9, 0.68)';
+      c.shadowBlur = 4 * pixelRatio;
+      c.shadowOffsetX = 1.5 * pixelRatio;
+      c.shadowOffsetY = 2 * pixelRatio;
+      drawGearSprite(c, gearSideAtlas, x + depth * 0.45, y + depth, size, angle, type);
+      c.restore();
+
+      // Stack the shaded sprite toward the face along the same light direction.
+      for (const layer of [0.75, 0.5, 0.25]) {
+        drawGearSprite(c, gearSideAtlas, x + depth * layer * 0.45, y + depth * layer, size, angle, type);
+      }
+    }
+
+    function drawGear(c, x, y, size, angle, options = {}) {
+      const {
+        type = 'player',
+        alpha = 1,
+        lit = false,
+        wrongDir = false,
+        jammed = false,
+        reqDir = 0,
+        motorDir = 0,
+        outlineHighlight = null,
+      } = options;
+
+      const r = RAD[size];
+      const outerR = gearOuterRadius(size);
+      const glow = (type === 'motor' && !jammed) || lit || wrongDir;
+      c.save();
+      c.globalAlpha = alpha;
+      c.translate(x, y);
+
+      // Warm glow behind powered targets or motors
+      if (glow) {
+        const glowGrad = c.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.42);
+        glowGrad.addColorStop(0, wrongDir ? 'rgba(251, 146, 60, 0.55)' : 'rgba(255, 224, 96, 0.65)');
+        glowGrad.addColorStop(1, 'rgba(255, 210, 60, 0)');
+        c.fillStyle = glowGrad;
+        c.beginPath();
+        c.arc(0, 0, r * 1.42, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      if (jammed) {
+        c.fillStyle = 'rgba(239, 68, 68, 0.25)';
+        c.beginPath();
+        c.arc(0, 0, r + 9, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      if (gearAtlas.naturalWidth) {
+        drawGearSprite(c, gearAtlas, 0, 0, size, angle, type);
+      }
+
+      // Status icons stay upright as the gear turns.
+      const hubR = Math.max(8, r * 0.28);
+      if (type === 'motor') {
+        // Center electric motor badge
+        c.beginPath();
+        c.arc(0, 0, Math.max(9, hubR * 0.85), 0, Math.PI * 2);
+        c.fillStyle = '#2b130a';
+        c.fill();
+        c.strokeStyle = '#ffd95e';
+        c.lineWidth = 1.6;
+        c.stroke();
+
+        // Lightning icon
+        c.fillStyle = '#ffe566';
+        c.beginPath();
+        c.moveTo(1.5, -6.5);
+        c.lineTo(-4.5, 0.8);
+        c.lineTo(-0.3, 0.8);
+        c.lineTo(-2, 6.5);
+        c.lineTo(4.5, -1);
+        c.lineTo(0.4, -1);
+        c.closePath();
+        c.fill();
+
+        // Subtle rotation arrow arc around motor hub
+        drawDirectionArc(c, r * 0.52, motorDir, 'rgba(255, 240, 175, 0.88)', 1.8);
+      } else if (type === 'target') {
+        // Center target emblem (bulb or required direction arrow!)
+        const badgeR = Math.max(10, hubR * 0.92);
+        c.beginPath();
+        c.arc(0, 0, badgeR, 0, Math.PI * 2);
+        c.fillStyle = lit ? '#fff8d6' : (wrongDir ? '#4a1b08' : '#242930');
+        c.fill();
+        c.strokeStyle = lit ? '#f59e0b' : (wrongDir ? '#fb923c' : '#9aa4b0');
+        c.lineWidth = 1.6;
+        c.stroke();
+
+        if (reqDir !== 0) {
+          drawDirectionArc(c, badgeR * 0.62, reqDir, lit ? '#15803d' : (wrongDir ? '#fdba74' : '#e2e8f0'), 2.1);
+        } else {
+          // Small lightbulb icon inside target hub
+          c.fillStyle = lit ? '#f59e0b' : '#9ca3af';
+          c.beginPath();
+          c.arc(0, -1.5, 4.3, 0, Math.PI * 2);
+          c.fill();
+          c.fillRect(-2.4, 2.6, 4.8, 2.6);
+        }
+      } else if (type === 'fixed') {
+        // Fixed hexagonal bolt head (clearly immovable)
+        c.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const ha = (k * Math.PI) / 3 - Math.PI / 6;
+          const hx = Math.cos(ha) * (hubR * 0.65);
+          const hy = Math.sin(ha) * (hubR * 0.65);
+          if (k === 0) c.moveTo(hx, hy);
+          else c.lineTo(hx, hy);
+        }
+        c.closePath();
+        c.fillStyle = '#4a4035';
+        c.fill();
+        c.strokeStyle = '#d6cab8';
+        c.lineWidth = 1.3;
+        c.stroke();
+      }
+
+      if (outlineHighlight) {
+        c.beginPath();
+        c.arc(0, 0, outerR + 3, 0, Math.PI * 2);
+        c.strokeStyle = outlineHighlight;
+        c.lineWidth = 2.6;
+        c.stroke();
+      }
+
+      c.restore();
+    }
+
+    function drawDirectionArc(c, radius, dir, color, lw = 2) {
+      c.save();
+      c.strokeStyle = color;
+      c.fillStyle = color;
+      c.lineWidth = lw;
+      c.lineCap = 'round';
+      const start = dir > 0 ? -Math.PI * 0.72 : Math.PI * 0.72;
+      const end = dir > 0 ? Math.PI * 0.48 : -Math.PI * 0.48;
+      c.beginPath();
+      c.arc(0, 0, radius, start, end, dir < 0);
+      c.stroke();
+      // Arrowhead at end
+      const ex = Math.cos(end) * radius;
+      const ey = Math.sin(end) * radius;
+      const tang = end + (dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+      const head = 4.2;
+      c.beginPath();
+      c.moveTo(ex, ey);
+      c.lineTo(ex - Math.cos(tang - 0.55) * head, ey - Math.sin(tang - 0.55) * head);
+      c.lineTo(ex - Math.cos(tang + 0.55) * head, ey - Math.sin(tang + 0.55) * head);
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+
+    function drawEmptyPeg(c, x, y, isHovered, hoverValid) {
+      c.save();
+      // Recessed wood socket
+      c.beginPath();
+      c.arc(x, y, 12.5, 0, Math.PI * 2);
+      c.fillStyle = 'rgba(54, 28, 8, 0.45)';
+      c.fill();
+      c.strokeStyle = isHovered
+        ? (hoverValid ? '#4ade80' : '#f87171')
+        : 'rgba(255, 224, 175, 0.35)';
+      c.lineWidth = isHovered ? 2.4 : 1.5;
+      c.stroke();
+
+      drawPegHardware(c, x, y);
+      c.restore();
+    }
+
+    function drawPegHardware(c, x, y, washerRadius = 8.8) {
+      c.save();
+      // Brass washer ring
+      c.beginPath();
+      c.arc(x, y, washerRadius, 0, Math.PI * 2);
+      const wg = c.createRadialGradient(x - 2, y - 2, 1, x, y, washerRadius);
+      wg.addColorStop(0, '#f3d285');
+      wg.addColorStop(1, '#85561a');
+      c.fillStyle = wg;
+      c.fill();
+
+      // Steel center peg pin
+      c.beginPath();
+      c.arc(x, y, 4.6, 0, Math.PI * 2);
+      const pg = c.createRadialGradient(x - 1.5, y - 1.5, 0.5, x, y, 5);
+      pg.addColorStop(0, '#ffffff');
+      pg.addColorStop(0.5, '#cbd5e1');
+      pg.addColorStop(1, '#475569');
+      c.fillStyle = pg;
+      c.fill();
+      c.restore();
+    }
+
+    function drawMountedGearPin(c, x, y, size) {
+      drawPegHardware(c, x, y, Math.max(8.8, RAD[size] * 0.25));
+    }
+
+    // =========================================================================
+    // 12. MAIN RENDER LOOP (60fps Retina Canvas)
+    // =========================================================================
+    function syncCanvasResolution() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const width = Math.round(LOGICAL_W * dpr);
+      const height = Math.round(logicalHeight * dpr);
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      ctx.setTransform(width / LOGICAL_W, 0, 0, height / logicalHeight, 0, 0);
+    }
+
+    function render(now) {
+      if (cabinet.hidden || optionsDialog.open) {
+        lastFrameTime = now;
+        requestAnimationFrame(render);
+        return;
+      }
+      syncCanvasResolution();
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+      simTime += dt;
+
+      if (drag?.moved && drag.isTouch && document.documentElement.scrollHeight > window.innerHeight) {
+        const edge = 48;
+        const top = Math.min(0, drag.clientY - edge);
+        const bottom = Math.max(0, drag.clientY - (window.innerHeight - edge));
+        if (top || bottom) {
+          window.scrollBy(0, (top + bottom) * dt * 11);
+          updateDragPosition(drag.clientX, drag.clientY);
+        }
+      }
+
+      // Update clear overlay delay
+      if (levelCleared && clearTimer > 0) {
+        clearTimer -= dt;
+        if (clearTimer <= 0) {
+          showClearModal();
+        }
+      }
+
+      // Update reject flash
+      if (rejectFlash) {
+        rejectFlash.ttl -= dt;
+        if (rejectFlash.ttl <= 0) rejectFlash = null;
+      }
+
+      // Update particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 120 * dt;
+        p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      // 1) Bench texture and recessed storage
+      ctx.fillStyle = '#b89164';
+      ctx.fillRect(0, 0, LOGICAL_W, BOARD_H);
+      if (boardArt.naturalWidth) ctx.drawImage(boardArt, 0, 0, LOGICAL_W, BOARD_H);
+      const trayHeight = logicalHeight - BOARD_H;
+      if (boardArt.naturalWidth) {
+        const textureHeight = boardArt.naturalHeight * trayHeight / BOARD_H;
+        ctx.drawImage(boardArt, 0, 0, boardArt.naturalWidth, textureHeight, 0, BOARD_H, LOGICAL_W, trayHeight);
+      }
+      ctx.fillStyle = '#1c1511e6';
+      ctx.fillRect(0, BOARD_H, LOGICAL_W, trayHeight);
+      ctx.fillStyle = '#715337';
+      ctx.fillRect(0, BOARD_H, LOGICAL_W, 2);
+
+      // 2) Draw empty pegs
+      currentLevel.pegs.forEach((p, idx) => {
+        if (!p.fixed && (!placedMap[idx] || drag?.fromPeg === idx)) {
+          const isHov = drag && drag.hoverPeg === idx;
+          drawEmptyPeg(ctx, p.x, p.y, isHov, drag ? drag.valid : true);
+        }
+      });
+
+      // 4) Draw hint ghost if active
+      if (hintTarget) {
+        const hp = currentLevel.pegs[hintTarget.pegIdx];
+        const pulse = 0.48 + 0.15 * Math.sin(simTime * 5.5);
+        drawGear(ctx, hp.x, hp.y, hintTarget.size, 0, {alpha: pulse, outlineHighlight: '#fff0a9'});
+      }
+
+      // 5) Draw placed & fixed gears
+      if (physics) {
+        const visibleGears = drag ? physics.gears.filter(g => g.pegIdx !== drag.fromPeg) : physics.gears;
+        // Keep all sidewalls and shadows beneath the interlocking faces.
+        for (const g of visibleGears) {
+          drawGearDepth(ctx, g.x, g.y, g.size, g.phase0 + g.omega * simTime, g.type);
+        }
+
+        for (const g of visibleGears) {
+          const angle = g.phase0 + g.omega * simTime;
+
+          if (g.type === 'player') {
+            // Seat the washer behind the sprite's axle opening; the steel pin is shared by all sizes.
+            drawMountedGearPin(ctx, g.x, g.y, g.size);
+          }
+
+          const isConflicting = (drag && drag.conflicts && drag.conflicts.some(c => c.pegIdx === g.pegIdx))
+            || (rejectFlash && rejectFlash.conflicts && rejectFlash.conflicts.some(c => c.pegIdx === g.pegIdx));
+
+          drawGear(ctx, g.x, g.y, g.size, angle, {
+            type: g.type,
+            lit: g.lit,
+            wrongDir: g.wrongDir,
+            jammed: g.jammed,
+            reqDir: g.reqDir,
+            motorDir: g.motorDir,
+            outlineHighlight: isConflicting ? '#ef4444' : null,
+          });
+        }
+      }
+
+      // 6) Draw Lv.1 gentle onboarding drag-hint arc (disappears once user touches any gear)
+      if (currentLevel.id === 1 && !hasInteractedLv1 && !levelCleared && trayStacks.length > 0 && !drag) {
+        const it = trayStacks[0];
+        const targetPeg = currentLevel.pegs[1];
+        const prog = (simTime * 0.72) % 1;
+        const ease = prog < 0.75 ? (prog / 0.75) : 1;
+        const sm = ease * ease * (3 - 2 * ease);
+        const hx = it.slotX + (targetPeg.x - it.slotX) * sm;
+        const hy = it.slotY + (targetPeg.y - it.slotY) * sm;
+        const fade = prog < 0.15 ? prog / 0.15 : (prog > 0.8 ? (1 - prog) / 0.2 : 1);
+
+        ctx.save();
+        ctx.globalAlpha = 0.55 * fade;
+        ctx.strokeStyle = '#fff5c0';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(it.slotX, it.slotY - 12);
+        ctx.lineTo(targetPeg.x, targetPeg.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(hx, hy, 11, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 244, 180, 0.85)';
+        ctx.fill();
+        ctx.strokeStyle = '#6b3e12';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 7) Draw Reject Flash animation
+      if (rejectFlash) {
+        const a = Math.min(1, rejectFlash.ttl / 0.45);
+        ctx.save();
+        ctx.globalAlpha = a * 0.85;
+        ctx.beginPath();
+        ctx.arc(rejectFlash.x, rejectFlash.y, rejectFlash.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 8) Draw Bottom Tray Gears
+      trayStacks.forEach(stack => {
+        const omittedId = drag?.fromPeg === null ? drag.itemId : -1;
+        const {count, top} = stackContents(stack, omittedId);
+        const {slotX, slotY, size} = stack;
+        const radius = gearOuterRadius(size);
+        const isSelected = Boolean(top && selectedItemId === top.id);
+        const isHintItem = Boolean(top && hintTarget?.size === size);
+
+        // Recessed slot shadow
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(slotX, slotY, radius + 3, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(20, 10, 3, 0.42)';
+        ctx.fill();
+        ctx.strokeStyle = isSelected
+          ? '#ffd866'
+          : (isHintItem ? `rgba(254, 240, 138, ${0.5 + 0.5 * Math.sin(simTime * 6)})` : 'rgba(255, 220, 168, 0.14)');
+        ctx.lineWidth = (isSelected || isHintItem) ? 2.4 : 1.2;
+        ctx.stroke();
+        ctx.restore();
+
+        if (top) {
+          const layers = Math.min(count, 3);
+          drawGearDepth(ctx, slotX + (layers - 1), slotY + 4 * (layers - 1), size, 0);
+          for (let layer = layers - 1; layer >= 0; layer--) {
+            drawGear(ctx, slotX + layer, slotY + 4 * layer, size, 0);
+          }
+          if (count > 1) {
+            const x = slotX + radius * 0.72;
+            const y = slotY - radius * 0.72;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(x, y, 10, 0, Math.PI * 2);
+            ctx.fillStyle = '#332419';
+            ctx.fill();
+            ctx.strokeStyle = '#e2bb81';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.font = 'bold 12px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fff0d3';
+            ctx.fillText(String(count), x, y);
+            ctx.restore();
+          }
+        }
+      });
+
+      // 9) Preview and moving gear use the same sprite dimensions as storage and board.
+      if (drag) {
+        if (drag.hoverPeg !== -1) {
+          const hp = currentLevel.pegs[drag.hoverPeg];
+          drawGear(ctx, hp.x, hp.y, drag.size, drag.angle, {
+            alpha: drag.valid ? 0.58 : 0.45,
+            outlineHighlight: drag.valid ? '#69e491' : '#f87171',
+          });
+        }
+        drawGearDepth(ctx, drag.x, drag.y, drag.size, drag.angle);
+        drawGear(ctx, drag.x, drag.y, drag.size, drag.angle);
+      }
+
+      // 10) Draw Particles
+      for (const p of particles) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    // =========================================================================
+    // 13. POINTER INTERACTION (Unified Mouse + Touch Drag & Tap-to-Place)
+    // =========================================================================
+    function getLogicalCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * LOGICAL_W,
+        y: ((e.clientY - rect.top) / rect.height) * logicalHeight,
+      };
+    }
+
+    function findNearestDropPeg(x, y, size, fromPeg) {
+      if (y > BOARD_H + 14) return { pegIdx: -1, valid: false, conflicts: [] };
+      let bestIdx = -1;
+      let bestDist = 42;
+      currentLevel.pegs.forEach((p, idx) => {
+        if (p.fixed) return;
+        const d = Math.hypot(p.x - x, p.y - y);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      if (bestIdx === -1) return { pegIdx: -1, valid: false, conflicts: [] };
+
+      const tempPlaced = { ...placedMap };
+      if (fromPeg !== null) delete tempPlaced[fromPeg];
+      delete tempPlaced[bestIdx];
+      const check = checkPlacementValid(currentLevel, tempPlaced, bestIdx, size, -1);
+      return { pegIdx: bestIdx, valid: check.ok, conflicts: check.conflicts };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (levelCleared || cabinet.hidden || drag || scrollTouch || e.button !== 0) return;
+      e.preventDefault();
+      sfx.init();
+      const pt = getLogicalCoords(e);
+      const liftY = e.pointerType === 'touch' ? -24 : 0;
+
+      // 1) Check placed player gears on board (top-most first)
+      if (pt.y <= BOARD_H + 8) {
+        let hitPeg = -1;
+        let minD = Infinity;
+        currentLevel.pegs.forEach((p, idx) => {
+          if (p.fixed || !placedMap[idx]) return;
+          const r = gearOuterRadius(placedMap[idx]);
+          const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+          if (d <= r + 6 && d < minD) {
+            minD = d;
+            hitPeg = idx;
+          }
+        });
+        if (hitPeg !== -1) {
+          const itemId = pegToItemId[hitPeg];
+          const item = trayItems[itemId];
+          canvas.setPointerCapture(e.pointerId);
+          canvas.classList.add('dragging');
+          sfx.pick();
+          hasInteractedLv1 = true;
+          const gear = physics.gears.find(g => g.pegIdx === hitPeg);
+          drag = {
+            itemId,
+            size: item.size,
+            angle: gear.phase0 + gear.omega * simTime,
+            fromPeg: hitPeg,
+            startX: pt.x,
+            startY: pt.y,
+            x: gear.x,
+            y: gear.y,
+            offsetX: gear.x - pt.x,
+            offsetY: gear.y - pt.y + liftY,
+            isTouch: e.pointerType === 'touch',
+            pointerId: e.pointerId,
+            hoverPeg: -1,
+            valid: false,
+            conflicts: [],
+            moved: false,
+          };
+          return;
+        }
+
+        // 2) If a tray gear is selected (tap-to-place), tapping an empty peg places it!
+        if (selectedItemId !== null) {
+          let emptyPeg = -1;
+          let minD = 34;
+          currentLevel.pegs.forEach((p, idx) => {
+            if (p.fixed || placedMap[idx]) return;
+            const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+            if (d < minD) { minD = d; emptyPeg = idx; }
+          });
+          if (emptyPeg !== -1) {
+            placeItemOnPeg(selectedItemId, emptyPeg);
+            return;
+          }
+        }
+      }
+
+      // 3) Check bottom tray gears
+      if (pt.y >= BOARD_H) {
+        let hitStack = null;
+        let hitItem = null;
+        let minD = Infinity;
+        for (const stack of trayStacks) {
+          const {top, count} = stackContents(stack);
+          if (!top) continue;
+          const hitR = gearOuterRadius(stack.size) + (count > 1 ? 8 : 4);
+          const d = Math.hypot(stack.slotX - pt.x, stack.slotY - pt.y);
+          if (d <= hitR && d < minD) {
+            minD = d;
+            hitItem = top;
+            hitStack = stack;
+          }
+        }
+        if (hitItem) {
+          canvas.setPointerCapture(e.pointerId);
+          canvas.classList.add('dragging');
+          sfx.pick();
+          hasInteractedLv1 = true;
+          drag = {
+            itemId: hitItem.id,
+            size: hitItem.size,
+            angle: 0,
+            fromPeg: null,
+            startX: pt.x,
+            startY: pt.y,
+            x: hitStack.slotX,
+            y: hitStack.slotY,
+            offsetX: hitStack.slotX - pt.x,
+            offsetY: hitStack.slotY - pt.y + liftY,
+            isTouch: e.pointerType === 'touch',
+            pointerId: e.pointerId,
+            hoverPeg: -1,
+            valid: false,
+            conflicts: [],
+            moved: false,
+          };
+          return;
+        }
+      }
+
+      selectedItemId = null;
+      if (e.pointerType === 'touch' && document.documentElement.scrollHeight > window.innerHeight) {
+        canvas.setPointerCapture(e.pointerId);
+        scrollTouch = { pointerId: e.pointerId, y: e.clientY };
+      }
+    });
+
+    function updateDragPosition(clientX, clientY) {
+      drag.clientX = clientX;
+      drag.clientY = clientY;
+      const pt = getLogicalCoords({clientX, clientY});
+      drag.x = pt.x + drag.offsetX;
+      drag.y = pt.y + drag.offsetY;
+      const drop = findNearestDropPeg(drag.x, drag.y, drag.size, drag.fromPeg);
+      drag.hoverPeg = drop.pegIdx;
+      drag.valid = drop.valid;
+      drag.conflicts = drop.conflicts;
+    }
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (scrollTouch?.pointerId === e.pointerId) {
+        window.scrollBy(0, scrollTouch.y - e.clientY);
+        scrollTouch.y = e.clientY;
+        return;
+      }
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      e.preventDefault();
+      const pt = getLogicalCoords(e);
+      drag.moved ||= Math.hypot(pt.x - drag.startX, pt.y - drag.startY) > 6;
+      if (drag.moved) updateDragPosition(e.clientX, e.clientY);
+    });
+
+    function finishDrag(e) {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      const d = drag;
+      drag = null;
+      canvas.classList.remove('dragging');
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      // Quick tap without dragging
+      if (!d.moved) {
+        if (d.fromPeg === null) {
+          // Toggle selection for tap-to-place
+          selectedItemId = selectedItemId === d.itemId ? null : d.itemId;
+        } else {
+          // Tapping a placed gear returns it to tray cleanly!
+          returnItemToTray(d.itemId);
+        }
+        return;
+      }
+
+      // Dropped onto a peg
+      if (d.hoverPeg !== -1) {
+        if (d.hoverPeg === d.fromPeg) return;
+        placeItemOnPeg(d.itemId, d.hoverPeg);
+        return;
+      }
+
+      // Dropped outside pegs -> if dragged from board, return to tray
+      if (d.fromPeg !== null) {
+        returnItemToTray(d.itemId);
+      }
+    }
+
+    canvas.addEventListener('pointerup', finishDrag);
+    canvas.addEventListener('lostpointercapture', (e) => {
+      if (scrollTouch?.pointerId === e.pointerId) scrollTouch = null;
+      if (drag?.pointerId !== e.pointerId) return;
+      drag = null;
+      canvas.classList.remove('dragging');
+    });
+
+    // Right-click on a board gear quickly returns it to tray
+    canvas.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      if (levelCleared) return;
+      const pt = getLogicalCoords(e);
+      currentLevel.pegs.forEach((p, idx) => {
+        if (p.fixed || !placedMap[idx]) return;
+        if (Math.hypot(p.x - pt.x, p.y - pt.y) <= gearOuterRadius(placedMap[idx])) {
+          returnItemToTray(pegToItemId[idx]);
+        }
+      });
+    });
+
+    // =========================================================================
+    // 14. MODALS & UI CONTROLS
+    // =========================================================================
+    function showClearModal() {
+      const mm = Math.floor(solvedSeconds / 60);
+      const ss = String(solvedSeconds % 60).padStart(2, '0');
+      const stars = calcStars();
+
+      clearTitle.textContent = currentLevel.chapter === 'Custom' ? levelTitle(currentLevel)
+        : currentLevel.chapter === 'Infinite' ? `${tr('Infinite')} #${currentLevel.number}`
+        : `${String(currentLevel.id).padStart(2, '0')} · ${levelTitle(currentLevel)}`;
+      clearMoves.textContent = String(movesCount);
+      clearTime.textContent = `${mm}:${ss}`;
+      clearStars.innerHTML = [1, 2, 3].map(n =>
+        `<span class="${n <= stars ? 'text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-amber-900/70'}">★</span>`
+      ).join('');
+
+      const nextBtn = document.getElementById('btnClearNext');
+      const heart = document.getElementById('levelHeart');
+      heart.hidden = currentLevel.chapter !== 'Custom' || currentLevel.test;
+      if (!heart.hidden) editor.updateHeart(currentLevel.id);
+      if (currentLevel.chapter === 'Custom') {
+        nextBtn.textContent = tr(currentLevel.test ? 'edit' : 'workshop');
+      } else if (currentLevel.chapter === 'Infinite') {
+        nextBtn.textContent = tr('newPuzzle');
+      } else if (currentLevel.id >= CAMPAIGN_LEVELS.length) {
+        nextBtn.textContent = tr('Infinite') + ' ∞';
+      } else {
+        nextBtn.textContent = `${tr('next')} · ${String(currentLevel.id + 1).padStart(2, '0')}`;
+      }
+      clearOverlay.classList.remove('hidden');
+    }
+
+    let activeModalChapter = 'Plane';
+
+    function renderStageModal() {
+      const clearedCount = Object.keys(saveData.cleared).length;
+      modalProgress.textContent = `${clearedCount} / ${CAMPAIGN_LEVELS.length}`;
+      stageProgressBar.value = clearedCount;
+
+      document.querySelectorAll('#chapterTabs button').forEach(btn => {
+        const active = btn.dataset.ch === activeModalChapter;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      if (activeModalChapter === 'Infinite') {
+        const difficulties = {easy: [3, 2, 'S–L'], normal: [4, 2, 'XL'], hard: [5, 3, '↻']};
+        modalBody.innerHTML = `<div class="space-y-2.5 py-1">
+          ${Object.entries(difficulties).map(([difficulty, [gears, bulbs, rule]]) => `
+            <button data-inf="${difficulty}" class="lv-card w-full p-3.5 rounded-xl flex items-center justify-between gap-2">
+              <span class="font-extrabold text-sm">${tr(difficulty)}</span>
+              <span class="text-xs text-amber-100/75" dir="ltr">⚙ ${gears} · 💡 ${bulbs} · ${rule}</span>
+            </button>`).join('')}
+        </div>`;
+        modalBody.querySelectorAll('button[data-inf]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            infiniteDiff = btn.dataset.inf;
+            infiniteCounter++;
+            loadLevel(generateInfiniteLevel(infiniteDiff, infiniteCounter));
+          });
+        });
+        return;
+      }
+
+      const list = CAMPAIGN_LEVELS.filter(l => l.chapter === activeModalChapter);
+      modalBody.innerHTML = `<div class="grid grid-cols-2 gap-2 py-1"></div>`;
+      const grid = modalBody.firstElementChild;
+      list.forEach(lv => {
+        const stars = saveData.cleared[lv.id] || 0;
+        const isCurr = currentLevel && currentLevel.id === lv.id;
+        const btn = document.createElement('button');
+        btn.className = `lv-card p-3 rounded-xl text-left flex flex-col justify-between min-h-[76px] ${stars > 0 ? 'cleared' : ''} ${isCurr ? 'current' : ''}`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-extrabold text-amber-300">Lv.${String(lv.id).padStart(2, '0')}</span>
+            <span class="text-xs tracking-tighter" aria-label="${tr('stars', {n: stars})}">${[1,2,3].map(n => n <= stars ? '<span class="text-amber-300">★</span>' : '<span class="empty-star">☆</span>').join('')}</span>
+          </div>
+          <div class="text-xs font-bold text-[#fff7e8] leading-snug mt-1">${levelTitle(lv)}</div>
+        `;
+        btn.addEventListener('click', () => loadLevelById(lv.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    const homeScene = document.getElementById('homeScene');
+    const cabinet = document.getElementById('cabinet');
+    const workshopScene = document.getElementById('workshopScene');
+    const editorScene = document.getElementById('editorScene');
+    const editor = createGearixEditor({
+      width: LOGICAL_W, height: BOARD_H, radii: RAD, randomPinLayouts,
+      simulate: evaluatePhysics, checkPlacementValid,
+      tr, showScene, play: loadLevel, home: () => showScene(homeScene),
+      art: boardArt, atlas: gearAtlas, drawGear, drawGearDepth, drawEmptyPeg, drawMountedGearPin,
+    });
+    const optionsDialog = document.getElementById('optionsDialog');
+    const languageSelect = document.getElementById('languageSelect');
+    const music = new Audio('assets/workshop-music.mp3');
+    music.loop = true;
+    music.preload = 'none';
+    let audioAllowed = false;
+    let optionsOpenedAt = 0;
+
+    for (const [language, locale] of Object.entries(locales)) {
+      const option = new Option(locale.name, language);
+      option.lang = language;
+      option.dir = 'ltr';
+      languageSelect.add(option);
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = settings.language;
+      document.documentElement.dir = locales[settings.language].dir;
+      languageSelect.value = settings.language;
+      for (const el of document.querySelectorAll('[data-i18n]')) {
+        el.textContent = tr(el.dataset.i18n);
+      }
+      for (const el of document.querySelectorAll('[data-label]')) {
+        const label = tr(el.dataset.label);
+        el.setAttribute('aria-label', label);
+        if (el.matches('button')) el.title = label;
+      }
+      for (const tab of document.querySelectorAll('#chapterTabs button')) {
+        tab.textContent = tr(tab.dataset.ch);
+      }
+      const campaignStarted = (currentLevel && currentLevel.chapter !== 'Custom')
+        || saveData.lastLevelId > 1 || Object.keys(saveData.cleared).length;
+      document.getElementById('startGame').textContent = tr(campaignStarted ? 'resume' : 'start');
+      document.getElementById('musicVolume').setAttribute('aria-label', tr('music') + ' · ' + tr('volume'));
+      document.getElementById('effectsVolume').setAttribute('aria-label', tr('effects') + ' · ' + tr('volume'));
+      if (boardToast.dataset.message) boardToast.textContent = tr(boardToast.dataset.message);
+      if (!stageModal.hidden) renderStageModal();
+      editor.languageChanged();
+      if (currentLevel) {
+        updateHud();
+        updateBulbRack();
+        if (!clearOverlay.classList.contains('hidden')) showClearModal();
+      }
+    }
+
+    function syncMusic() {
+      music.volume = settings.musicVolume / 100;
+      if (!settings.music || !settings.musicVolume || document.hidden) {
+        music.pause();
+      } else if (audioAllowed && music.paused) {
+        music.play().catch(() => {});
+      }
+    }
+
+    function updateAudioControls() {
+      for (const channel of ['music', 'effects']) {
+        const volume = settings[channel + 'Volume'];
+        document.getElementById(channel + 'Enabled').checked = settings[channel];
+        const range = document.getElementById(channel + 'Volume');
+        range.disabled = !settings[channel];
+        range.value = volume;
+        document.getElementById(channel + 'VolumeValue').value = volume + '%';
+      }
+      sfx.setVolume(settings.effects && !document.hidden ? settings.effectsVolume / 100 : 0);
+      syncMusic();
+    }
+
+    function allowAudio(event) {
+      if (!event.isTrusted) return;
+      audioAllowed = true;
+      syncMusic();
+    }
+    document.addEventListener('click', allowAudio);
+    document.addEventListener('keydown', allowAudio);
+    document.addEventListener('visibilitychange', () => {
+      sfx.setVolume(!document.hidden && settings.effects ? settings.effectsVolume / 100 : 0);
+      syncMusic();
+    });
+    window.addEventListener('pagehide', () => { music.pause(); sfx.setVolume(0); });
+    window.addEventListener('pageshow', updateAudioControls);
+
+    for (const channel of ['music', 'effects']) {
+      document.getElementById(channel + 'Enabled').addEventListener('change', event => {
+        settings[channel] = event.target.checked;
+        if (event.isTrusted) audioAllowed = true;
+        saveOptions();
+        updateAudioControls();
+        if (channel === 'effects' && settings.effects) sfx.pick();
+      });
+      document.getElementById(channel + 'Volume').addEventListener('input', event => {
+        settings[channel + 'Volume'] = event.target.valueAsNumber;
+        saveOptions();
+        updateAudioControls();
+      });
+      if (channel === 'effects') {
+        document.getElementById('effectsVolume').addEventListener('change', () => sfx.pick());
+      }
+    }
+
+    languageSelect.addEventListener('change', () => {
+      settings.language = languageSelect.value;
+      saveOptions();
+      applyLanguage();
+    });
+
+    function cancelDrag() {
+      if (!drag) return;
+      if (canvas.hasPointerCapture(drag.pointerId)) canvas.releasePointerCapture(drag.pointerId);
+      drag = null;
+      canvas.classList.remove('dragging');
+    }
+
+    function openOptions() {
+      if (optionsDialog.open) return;
+      cancelDrag();
+      optionsOpenedAt = performance.now();
+      optionsDialog.showModal();
+    }
+    for (const id of ['homeOptions', 'btnOptions']) document.getElementById(id).onclick = openOptions;
+    optionsDialog.addEventListener('close', () => {
+      if (!cabinet.hidden && !levelCleared) levelStartTime += performance.now() - optionsOpenedAt;
+    });
+
+    let returnScene = homeScene;
+    function showScene(scene) {
+      for (const page of [homeScene, stageModal, cabinet, workshopScene, editorScene]) page.hidden = page !== scene;
+      if (scene !== cabinet) cancelDrag();
+      const focusId = scene === homeScene ? 'startGame' : scene === cabinet ? 'btnMenu'
+        : scene === workshopScene ? 'newLevel' : scene === editorScene ? 'draftTitle' : 'btnCloseModal';
+      document.getElementById(focusId).focus({preventScroll:true});
+    }
+    function openLevels() {
+      if (!cabinet.hidden && currentLevel.chapter === 'Custom') {
+        editor.exitPlay(currentLevel.test);
+        return;
+      }
+      returnScene = cabinet.hidden ? homeScene : cabinet;
+      const chapter = currentLevel?.chapter;
+      activeModalChapter = chapter && chapter !== 'Custom' ? chapter
+        : CAMPAIGN_LEVELS.find(l => l.id === saveData.lastLevelId)?.chapter || 'Plane';
+      renderStageModal();
+      showScene(stageModal);
+    }
+    document.getElementById('startGame').onclick = () => {
+      if (currentLevel && currentLevel.chapter !== 'Custom') showScene(cabinet);
+      else loadLevelById(saveData.lastLevelId || 1);
+    };
+    document.getElementById('selectLevel').onclick = openLevels;
+    document.getElementById('goHome').onclick = () => showScene(homeScene);
+    // Button listeners
+    document.getElementById('btnMenu').onclick = openLevels;
+    document.getElementById('btnCloseModal').onclick = () => showScene(returnScene);
+    document.getElementById('chapterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-ch]');
+      if (!btn) return;
+      activeModalChapter = btn.dataset.ch;
+      renderStageModal();
+    });
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (isCampaign(currentLevel) && currentLevel.id > 1) {
+        loadLevelById(currentLevel.id - 1);
+      }
+    });
+    document.getElementById('btnNext').addEventListener('click', () => {
+      if (currentLevel.chapter === 'Infinite') {
+        infiniteCounter++;
+        loadLevel(generateInfiniteLevel(infiniteDiff, infiniteCounter));
+      } else if (isCampaign(currentLevel) && currentLevel.id < CAMPAIGN_LEVELS.length) {
+        loadLevelById(currentLevel.id + 1);
+      }
+    });
+    document.getElementById('btnHint').addEventListener('click', triggerHint);
+    document.getElementById('btnUndo').addEventListener('click', doUndo);
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (Object.keys(placedMap).length > 0) sfx.returnTray();
+      loadLevel(currentLevel);
+    });
+    document.getElementById('btnClearReplay').addEventListener('click', () => {
+      loadLevel(currentLevel);
+    });
+    document.getElementById('levelHeart').addEventListener('click', () => {
+      if (levelCleared && currentLevel.chapter === 'Custom' && !currentLevel.test) editor.toggleHeart(currentLevel.id);
+    });
+    document.getElementById('btnClearNext').addEventListener('click', () => {
+      if (currentLevel.chapter === 'Custom') {
+        editor.exitPlay(currentLevel.test);
+      } else if (currentLevel.chapter === 'Infinite') {
+        infiniteCounter++;
+        loadLevel(generateInfiniteLevel(infiniteDiff, infiniteCounter));
+      } else if (isCampaign(currentLevel) && currentLevel.id < CAMPAIGN_LEVELS.length) {
+        loadLevelById(currentLevel.id + 1);
+      } else {
+        infiniteCounter++;
+        loadLevel(generateInfiniteLevel('normal', infiniteCounter));
+      }
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (optionsDialog.open || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const key = e.key.toLowerCase();
+      const k = /^[a-z]$/.test(key) || !e.code?.startsWith('Key') ? key : e.code.slice(3).toLowerCase();
+      const previousArrow = document.documentElement.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+      const nextArrow = previousArrow === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+      if (!stageModal.hidden && (k === 'm' || k === 'escape')) return showScene(returnScene);
+      if (cabinet.hidden) return;
+      if (k === 'm') return openLevels();
+      if (k === 'r') loadLevel(currentLevel);
+      else if (k === 'h') triggerHint();
+      else if (k === 'z') doUndo();
+      else if (e.key === previousArrow && isCampaign(currentLevel) && currentLevel.id > 1) {
+        loadLevelById(currentLevel.id - 1);
+      } else if (e.key === nextArrow) {
+        if (currentLevel.chapter === 'Infinite') {
+          infiniteCounter++;
+          loadLevel(generateInfiniteLevel(infiniteDiff, infiniteCounter));
+        } else if (isCampaign(currentLevel) && currentLevel.id < CAMPAIGN_LEVELS.length) {
+          loadLevelById(currentLevel.id + 1);
+        }
+      }
+    });
+
+    let lastFrameTime = performance.now();
+    applyLanguage();
+    updateAudioControls();
+    editor.openSharedLink();
+    requestAnimationFrame(render);
+  })();
+  </script>
+</body>
+</html>
