@@ -182,10 +182,6 @@
     #clearOverlay:not(.hidden) .clear-stagger > :nth-child(5) { animation-delay: .32s; }
     #clearOverlay:not(.hidden) .clear-stagger > :nth-child(n+6) { animation-delay: .4s; }
     #clearGems.gem-pill { position: relative; min-height: 38px; font-size: 17px; padding: 0 14px; }
-    .diff-icon {
-      width: 38px; height: 38px; border-radius: 10px; flex: none; object-fit: cover;
-      border: 1px solid #f3c97d88; box-shadow: 0 2px 0 #00000055;
-    }
     .inf-diff-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .empty-state {
       display: grid; justify-items: center; gap: 12px; padding: 18px 8px 8px; text-align: center;
@@ -578,6 +574,9 @@
       font-weight: 800;
       color: #fff6e5;
     }
+    .inf-diff-title.diff-easy { color: #4ade80; }
+    .inf-diff-title.diff-normal { color: #fb923c; }
+    .inf-diff-title.diff-hard { color: #f87171; }
     .inf-diff-rule {
       font-size: 12px;
       color: rgba(254, 243, 199, 0.72);
@@ -2058,7 +2057,25 @@
         }));
       }
 
-      // --- CHAPTER 2: HAMMER (Lv 7 - 12) ---
+      // --- CHAPTER 2: HAMMER (Lv 7 - 13) ---
+      {
+        // Variable fixed gear intro: it starts too small; tapping it twice reaches L and meshes.
+        const p0 = { x: 90, y: 215 };
+        const p1 = polar(p0, RAD.S + RAD.M, -30);
+        const p2 = polar(p1, RAD.M + RAD.L, 30);
+        const p3 = polar(p2, RAD.L + RAD.S, -30);
+        levels.push(centerLevel({
+          id: 7, chapter: 'Hammer', title: '변신 톱니',
+          pegs: [
+            { x: p0.x, y: p0.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+            { x: p1.x, y: p1.y },
+            { x: p2.x, y: p2.y, fixed: { type: 'fixed', size: 'L', sizes: ['S', 'M', 'L'], answer: 'L', start: 'S' } },
+            { x: p3.x, y: p3.y, fixed: { type: 'target', size: 'S' } },
+          ],
+          tray: ['S', 'M'],
+          solution: [{ peg: 1, size: 'M' }],
+        }));
+      }
       {
         const p0 = { x: 190, y: 340 };
         const p1 = polar(p0, RAD.S + RAD.XL, -90);
@@ -2214,7 +2231,7 @@
         }));
       }
 
-      // --- CHAPTER 3: SAW (Lv 13 - 18) ---
+      // --- CHAPTER 3: SAW (Lv 14 - 19) ---
       {
         const motor = { x: 100, y: 290 };
         const p1 = polar(motor, RAD.M + RAD.S, -70);
@@ -2360,7 +2377,7 @@
         }));
       }
 
-      // --- CHAPTER 4: SPANNER (Lv 19 - 24) ---
+      // --- CHAPTER 4: SPANNER (Lv 20 - 25) ---
       {
         const motor = { x: 95, y: 220 };
         const target = { x: motor.x + 178, y: motor.y };
@@ -2522,6 +2539,7 @@
         }));
       }
 
+      levels.forEach((level, i) => { level.id = i + 1; }); // ids follow list order
       return levels;
     }
 
@@ -2932,7 +2950,10 @@
     const INF_PACK_UNLOCK_COST = 5;
     // Gem faucet (first clears only, so replays cannot be farmed).
     // Gems on first clear only: last level of each tutorial chapter, every 10th infinite level.
-    const tutorialGemReward = id => (id % 6 === 0 ? 2 : 0);
+    const tutorialGemReward = id => {
+      const level = CAMPAIGN_LEVELS[id - 1];
+      return level && CAMPAIGN_LEVELS[id]?.chapter !== level.chapter ? 2 : 0;
+    };
     const infiniteGemReward = num => (num % 10 === 0 ? 1 : 0);
     const INF_DIFFICULTIES = [
       { id: 'easy',   gears: 3, bulbs: 2, rule: 'S–L',        packKeys: ['infEasy1', 'infEasy2', 'infEasy3', 'infEasy4'] },
@@ -2944,6 +2965,7 @@
       infiniteCleared: {},
       unlockedInfPacks: {},
       lastLevelId: 1,
+      campaignVersion: 2,
       gems: 10,
       hints: { fakePin: 2, gearReveal: 2 },
       levelHints: {},
@@ -2954,6 +2976,17 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         saveData = Object.assign(saveData, parsed);
+        if (parsed.campaignVersion !== 2) {
+          // v2 inserted a new Lv.7 (variable gear intro): old ids 7+ move up by one.
+          const shift = id => (Number(id) >= 7 ? Number(id) + 1 : Number(id));
+          saveData.cleared = Object.fromEntries(Object.entries(saveData.cleared || {}).map(([id, v]) => [shift(id), v]));
+          if (saveData.levelHints && typeof saveData.levelHints === 'object') {
+            saveData.levelHints = Object.fromEntries(Object.entries(saveData.levelHints).map(([key, v]) =>
+              [key.replace(/^campaign:(\d+)$/, (_, id) => `campaign:${shift(id)}`), v]));
+          }
+          if (Number.isFinite(saveData.lastLevelId)) saveData.lastLevelId = shift(saveData.lastLevelId);
+          saveData.campaignVersion = 2;
+        }
         if (!Number.isFinite(saveData.gems) || saveData.gems < 0) saveData.gems = 0;
         else saveData.gems = Math.floor(saveData.gems);
         saveData.hints = {
@@ -3538,7 +3571,7 @@
       lastInputAt = performance.now();
       currentLevel = populateRandomPins(levelObj);
       currentLevel = {...currentLevel, pegs: currentLevel.pegs.map(p => p.fixed?.sizes
-        ? {...p, fixed: {...p.fixed, size: p.fixed.sizes[Math.floor(Math.random() * p.fixed.sizes.length)]}} : p)};
+        ? {...p, fixed: {...p.fixed, size: p.fixed.start ?? p.fixed.sizes[Math.floor(Math.random() * p.fixed.sizes.length)]}} : p)};
       placedMap = {};
       pegToItemId = {};
       undoStack = [];
@@ -4392,6 +4425,9 @@
         const peg = currentLevel.pegs[currentLevel.solution[0].peg];
         return stack && {from: {x: stack.slotX, y: stack.slotY}, to: peg, size: stack.size};
       }
+      // Variable gear intro: tap the red button until the gear reaches its answer size.
+      const varPeg = currentLevel.pegs.find(p => p.fixed?.answer && p.fixed.size !== p.fixed.answer);
+      if (varPeg) return {from: varPeg, to: varPeg, size: null};
       const preset = currentLevel.id === 2 && currentLevel.preset?.[0];
       if (preset && placedMap[preset.peg] === preset.size) {
         const stack = trayStacks.find(st => st.size === preset.size);
@@ -4626,7 +4662,7 @@
         const pressed = prog > 0.12 && prog < 0.78;
         ctx.save();
         ctx.globalAlpha = 0.5 * fade;
-        if (pressed) drawGear(ctx, x, y, demo.size, 0, {alpha: 0.55});
+        if (pressed && demo.size) drawGear(ctx, x, y, demo.size, 0, {alpha: 0.55});
         ctx.globalAlpha = fade;
         drawFinger(ctx, x, y, pressed ? 0.92 : 1);
         ctx.restore();
@@ -5149,7 +5185,6 @@
           <div class="inf-diff-item ${isTutOpen ? 'open' : ''}">
             <button type="button" class="inf-diff-btn" data-toggle-diff="tutorial" aria-expanded="${isTutOpen}">
               <span class="inf-diff-head">
-                <img class="diff-icon" src="assets/shop-toolbox-pack.jpg" alt="" onerror="this.remove()">
                 <span class="inf-diff-left">
                   <span class="inf-diff-title">${tr('tutorial')}</span>
                 </span>
@@ -5244,9 +5279,8 @@
               <div class="inf-diff-item ${isDiffOpen ? 'open' : ''}">
                 <button type="button" class="inf-diff-btn" data-toggle-diff="${diff.id}" aria-expanded="${isDiffOpen}">
                   <span class="inf-diff-head">
-                    <img class="diff-icon" src="assets/diff-${diff.id}.jpg" alt="" onerror="this.remove()">
                     <span class="inf-diff-left">
-                      <span class="inf-diff-title">${tr(diff.id)}</span>
+                      <span class="inf-diff-title diff-${diff.id}">${tr(diff.id)}</span>
                       <span class="inf-diff-rule" dir="ltr">⚙ ${diff.gears} · 💡 ${diff.bulbs} · ${diff.rule}</span>
                     </span>
                   </span>

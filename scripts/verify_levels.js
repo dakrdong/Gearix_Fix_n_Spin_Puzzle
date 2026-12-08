@@ -210,8 +210,27 @@ function buildLevels() {
   }
 
   // =====================================================
-  // CHAPTER 2: HAMMER (Levels 7 - 12) - XL gears, Fixed Relays, 3 Targets
+  // CHAPTER 2: HAMMER (Levels 7 - 13) - variable gear, XL gears, Fixed Relays, 3 Targets
   // =====================================================
+
+  // Lv 7: Shifting Gear (variable fixed gear intro; verified at its answer size L, the game starts it at S)
+  {
+    const p0 = { x: 90, y: 215 };
+    const p1 = polar(p0, RAD.S + RAD.M, -30);
+    const p2 = polar(p1, RAD.M + RAD.L, 30);
+    const p3 = polar(p2, RAD.L + RAD.S, -30);
+    levels.push(centerLevel({
+      id: 7, chapter: 'Hammer', title: '변신 톱니',
+      pegs: [
+        { x: p0.x, y: p0.y, fixed: { type: 'motor', size: 'S', dir: 1 } },
+        { x: p1.x, y: p1.y },
+        { x: p2.x, y: p2.y, fixed: { type: 'fixed', size: 'L' } },
+        { x: p3.x, y: p3.y, fixed: { type: 'target', size: 'S' } },
+      ],
+      tray: ['S', 'M'],
+      solution: [{ peg: 1, size: 'M' }],
+    }));
+  }
 
   // Lv 7: Giant Wheel (Intro to XL gear)
   {
@@ -795,6 +814,7 @@ function buildLevels() {
     }));
   }
 
+  levels.forEach((level, i) => { level.id = i + 1; }); // ids follow list order
   return levels;
 }
 

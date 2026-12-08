@@ -355,6 +355,52 @@
   {
     "id": 7,
     "chapter": "Hammer",
+    "title": "변신 톱니",
+    "pegs": [
+      {
+        "x": 96.4,
+        "y": 220,
+        "fixed": {
+          "type": "motor",
+          "size": "S",
+          "dir": 1
+        }
+      },
+      {
+        "x": 148.4,
+        "y": 190
+      },
+      {
+        "x": 221.1,
+        "y": 232,
+        "fixed": {
+          "type": "fixed",
+          "size": "L"
+        }
+      },
+      {
+        "x": 283.5,
+        "y": 196,
+        "fixed": {
+          "type": "target",
+          "size": "S"
+        }
+      }
+    ],
+    "tray": [
+      "S",
+      "M"
+    ],
+    "solution": [
+      {
+        "peg": 1,
+        "size": "M"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "chapter": "Hammer",
     "title": "거대한 톱니",
     "pegs": [
       {
@@ -416,7 +462,7 @@
     ]
   },
   {
-    "id": 8,
+    "id": 9,
     "chapter": "Hammer",
     "title": "중계축 연결",
     "pegs": [
@@ -491,7 +537,7 @@
     ]
   },
   {
-    "id": 9,
+    "id": 10,
     "chapter": "Hammer",
     "title": "삼중 전구탑",
     "pegs": [
@@ -571,7 +617,7 @@
     ]
   },
   {
-    "id": 10,
+    "id": 11,
     "chapter": "Hammer",
     "title": "숨은 경로",
     "pegs": [
@@ -651,7 +697,7 @@
     ]
   },
   {
-    "id": 11,
+    "id": 12,
     "chapter": "Hammer",
     "title": "나비 태엽",
     "pegs": [
@@ -747,7 +793,7 @@
     ]
   },
   {
-    "id": 12,
+    "id": 13,
     "chapter": "Hammer",
     "title": "망치 공방의 심장",
     "pegs": [
@@ -832,7 +878,7 @@
     ]
   },
   {
-    "id": 13,
+    "id": 14,
     "chapter": "Saw",
     "title": "철공 작업대",
     "pegs": [
@@ -887,7 +933,7 @@
     ]
   },
   {
-    "id": 14,
+    "id": 15,
     "chapter": "Saw",
     "title": "삼각 걸림 함정",
     "pegs": [
@@ -962,7 +1008,7 @@
     ]
   },
   {
-    "id": 15,
+    "id": 16,
     "chapter": "Saw",
     "title": "사각 순환로",
     "pegs": [
@@ -1034,7 +1080,7 @@
     ]
   },
   {
-    "id": 16,
+    "id": 17,
     "chapter": "Saw",
     "title": "볼트 회랑",
     "pegs": [
@@ -1106,7 +1152,7 @@
     ]
   },
   {
-    "id": 17,
+    "id": 18,
     "chapter": "Saw",
     "title": "톱날 능선",
     "pegs": [
@@ -1186,7 +1232,7 @@
     ]
   },
   {
-    "id": 18,
+    "id": 19,
     "chapter": "Saw",
     "title": "톱니 제재소",
     "pegs": [
@@ -1283,7 +1329,7 @@
     ]
   },
   {
-    "id": 19,
+    "id": 20,
     "chapter": "Spanner",
     "title": "회전 방향 맞추기",
     "pegs": [
@@ -1335,7 +1381,7 @@
     ]
   },
   {
-    "id": 20,
+    "id": 21,
     "chapter": "Spanner",
     "title": "엇갈린 회전",
     "pegs": [
@@ -1414,7 +1460,7 @@
     ]
   },
   {
-    "id": 21,
+    "id": 22,
     "chapter": "Spanner",
     "title": "쌍동력 동기화",
     "pegs": [
@@ -1489,7 +1535,7 @@
     ]
   },
   {
-    "id": 22,
+    "id": 23,
     "chapter": "Spanner",
     "title": "독립 회로",
     "pegs": [
@@ -1577,7 +1623,7 @@
     ]
   },
   {
-    "id": 23,
+    "id": 24,
     "chapter": "Spanner",
     "title": "시계탑 왕관",
     "pegs": [
@@ -1677,7 +1723,7 @@
     ]
   },
   {
-    "id": 24,
+    "id": 25,
     "chapter": "Spanner",
     "title": "마스터 클락워크",
     "pegs": [
