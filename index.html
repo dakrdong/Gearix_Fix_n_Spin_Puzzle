@@ -1547,7 +1547,7 @@
         <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-4 clear-stagger">
           <div class="clear-emblem" aria-hidden="true">
             <div class="emblem-core">
-              <img src="assets/clear-emblem.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<svg width=52 height=52 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round><polyline points=&quot;20 6 9 17 4 12&quot;/></svg>'}))">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
           </div>
           <div class="space-y-1">
@@ -5650,9 +5650,10 @@
       const t = startTarget();
       const chip = document.getElementById('startChip');
       chip.innerHTML = t.chapter === 'Infinite'
-        ? `<img src="assets/diff-${t.infiniteDiff}.jpg" alt=""><span>${String(t.number).padStart(2, '0')}</span>`
+        ? `<span>${String(t.number).padStart(2, '0')}</span>`
         : `<img src="assets/tool-${t.chapter.toLowerCase()}.jpg?v=2" alt=""><span>${String(t.id).padStart(2, '0')}</span>`;
-      chip.querySelector('img').onerror = e => e.target.remove();
+      const chipImg = chip.querySelector('img');
+      if (chipImg) chipImg.onerror = () => chipImg.remove();
     }
     document.getElementById('startGame').onclick = () => {
       if (currentLevel && currentLevel.chapter !== 'Custom') return showScene(cabinet);
