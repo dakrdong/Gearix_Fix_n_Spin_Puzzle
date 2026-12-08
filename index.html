@@ -797,8 +797,8 @@
       gap: 14px;
       padding-right: 2px;
     }
-    html:is([data-store="itchio"], [data-store="onestore"]) .shop-section:has(.shop-pack-card, .shop-bundle-card) { display: none; }
-    html:not([data-store="nekoland"]) :is(.gem-charge, .neko-only) { display: none; }
+    html:is([data-store="itchio"], [data-store="onestore"]:not([data-iap])) .shop-section:has(.shop-pack-card, .shop-bundle-card) { display: none; }
+    html:not([data-store="nekoland"], [data-iap]) .gem-charge, html:not([data-store="nekoland"]) .neko-only { display: none; }
     .gem-charge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .gem-charge-grid .shop-buy-btn { flex-direction: column; gap: 4px; min-height: 72px; padding: 8px 4px; }
     .gem-charge-amount { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 800; }
@@ -1321,7 +1321,7 @@
     <p id="shopStatus" class="shop-status" role="status"></p>
 
     <div class="shop-catalog">
-      <!-- Gem packs for Nekoland cubes (nekoland build only) -->
+      <!-- Gem packs: Nekoland cubes, ONE store in-app purchase (data-iap) -->
       <div class="shop-section gem-charge">
         <h3 class="shop-section-title" data-i18n="shopGems">보석 충전</h3>
         <div class="gem-charge-grid">
@@ -3058,7 +3058,7 @@
     // Store builds (scripts/build_targets.js) set window.GearixStore; itch.io has no in-game sales, so 1 gem every 5 levels.
     const STORE = window.GearixStore || 'web';
     document.documentElement.dataset.store = STORE;
-    const NO_SALES = STORE === 'itchio' || STORE === 'onestore'; // no in-game purchases: more gems from play, shop keeps singles
+    let NO_SALES = STORE === 'itchio' || STORE === 'onestore'; // no in-game purchases: more gems from play, shop keeps singles (ONE store: until IAP is up)
     // Nekoland build: platform SDK (/__neko/sdk.js) for cube payments, pause/resume and screen insets.
     const neko = STORE === 'nekoland' ? window.Nekoland?.sdk : null;
     const GEM_PRODUCTS = {gems_10: 10, gems_35: 35, gems_80: 80}; // productId -> gems, prices live in nekogame.json
@@ -5691,6 +5691,15 @@
       const code = detectLanguage([tag]);
       if (code !== settings.language) { settings.language = code; applyLanguage(); }
     };
+    // Bought gems: once per purchase id, saved before the store is told it was delivered.
+    const creditGems = async (purchaseId, gems) => {
+      const granted = Array.isArray(saveData.grantedIds) ? saveData.grantedIds : [];
+      if (!gems || granted.includes(purchaseId)) return;
+      saveData.gems += gems;
+      saveData.grantedIds = [...granted, purchaseId].slice(-200);
+      await persistSave();
+      updateInventoryUI();
+    };
 
     // ONE store build: H5 Game SDK (module in <head>, see scripts/build_targets.js) hands its instance over by event.
     if (STORE === 'onestore') {
@@ -5718,6 +5727,43 @@
         pickPlatformLanguage(info.userLanguage || info.locale);
         one.setLoadingProgress(100);
         await one.startGameAsync();
+        if (LEVELS_API && one.iap.isSupported()) startOneStoreIap(one, info.userCountry ? 'MKT_GLB' : 'MKT_ONE');
+      };
+      // Gem packs: the Worker verifies each purchase with ONE store, consumes it and returns this device's purchases.
+      // Results not yet handed in stay in localStorage, so a lost response is retried on the next start.
+      const PENDING_KEY = 'gearix_onestore_pending_v1';
+      const readPending = () => { try { return JSON.parse(localStorage.getItem(PENDING_KEY)) || []; } catch (_) { return []; } };
+      const writePending = list => { try { localStorage.setItem(PENDING_KEY, JSON.stringify(list)); } catch (_) {} };
+      const claim = async () => {
+        const purchases = readPending();
+        const res = await fetch(LEVELS_API + '/onestore/claim', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({device: telemetry.device, purchases})});
+        if (!res.ok) throw new Error('claim ' + res.status);
+        for (const p of (await res.json()).purchases) await creditGems(p.purchaseId, p.gems);
+        writePending(readPending().filter(p => !purchases.some(q => q.purchaseId === p.purchaseId)));
+      };
+      const startOneStoreIap = async (one, market) => {
+        NO_SALES = false;
+        document.documentElement.dataset.iap = '';
+        for (const btn of document.querySelectorAll('[data-gem-product]')) {
+          btn.querySelector('.cube-price').replaceChildren();
+          btn.onclick = async () => {
+            btn.disabled = true;
+            try {
+              const r = await one.iap.purchase({productId: btn.dataset.gemProduct, developerPayload: telemetry.device});
+              writePending([...readPending(), {purchaseId: r.purchaseId, productId: r.productId, purchaseToken: r.purchaseToken, market}]);
+              await claim();
+              sfx.bulbOn(2);
+            } catch (err) {
+              if (err?.reason !== 'user_cancelled') setShopStatus('purchaseFailed', 'error');
+            } finally { btn.disabled = false; }
+          };
+        }
+        claim().catch(err => console.warn('ONE store claim', err)); // restore anything paid but not yet delivered
+        if (!one.iap.isSupported('getProductDetails')) return;
+        for (const d of await one.iap.getProductDetailsAsync(Object.keys(GEM_PRODUCTS)).catch(() => [])) {
+          const price = document.querySelector(`[data-gem-product="${d.productId}"] .cube-price`);
+          if (price) price.textContent = d.price;
+        }
       };
       const run = one => start(one).catch(err => console.warn('ONE store SDK', err?.reason || err));
       if (window.GearixOneStoreSdk) run(window.GearixOneStoreSdk);
@@ -5728,13 +5774,7 @@
       const grantGems = async purchase => {
         const gems = GEM_PRODUCTS[purchase.productId];
         if (!gems || purchase.state !== 'completed') return;
-        const granted = saveData.grantedIds = Array.isArray(saveData.grantedIds) ? saveData.grantedIds : [];
-        if (!granted.includes(purchase.purchaseId)) {
-          saveData.gems += gems;
-          saveData.grantedIds = [...granted, purchase.purchaseId].slice(-50);
-          await persistSave(); // save the grant (cloud too) before consume, so neither a crash nor a retry double-grants
-          updateInventoryUI();
-        }
+        await creditGems(purchase.purchaseId, gems); // saved (cloud too) before consume: no crash or retry double-grants
         await neko.payments.consume(purchase.purchaseId);
       };
       neko.init({gameId: 'gearix'}).then(async () => {

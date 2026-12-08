@@ -64,3 +64,27 @@ assert.deepEqual(runs, [
 ]);
 assert.equal(sqlite.prepare('SELECT sessions FROM devices WHERE device = ?').get(a).sessions, 2);
 console.log('events ok');
+
+// ONE store purchases against a fake ONE store server API
+const store = new Map([['SANDBOX1', {purchaseState: 0, consumptionState: 0, developerPayload: a, purchaseId: 'SANDBOX1'}]]);
+const hits = [];
+globalThis.fetch = async (url, init = {}) => {
+  hits.push(url);
+  if (url.endsWith('/oauth/token')) return Response.json({access_token: 't', expires_in: 3600});
+  const [, product, token, consume] = url.match(/products\/([^/]+)\/([^/]+)(\/consume)?$/);
+  const p = store.get(token);
+  if (!p) return new Response('{}', {status: 404});
+  if (consume) { p.consumptionState = 1; return Response.json({result: {code: 'Success'}}); }
+  return Response.json(p);
+};
+Object.assign(env, {ONESTORE_CLIENT_ID: 'gearix', ONESTORE_CLIENT_SECRET: 's'});
+const claim = (device, purchases) => call('POST', '/onestore/claim', {device, purchases});
+assert.deepEqual((await claim(a, [{purchaseId: 'SANDBOX1', productId: 'gems_35', purchaseToken: 'SANDBOX1'}])).body.purchases, [{purchaseId: 'SANDBOX1', gems: 35}]);
+assert.equal(store.get('SANDBOX1').consumptionState, 1, 'consumed');
+assert.ok(hits.every(u => u.startsWith('https://sbpp.onestore.net')), 'sandbox purchases go to the sandbox host');
+assert.deepEqual((await claim(b, [{purchaseId: 'SANDBOX1', productId: 'gems_35', purchaseToken: 'SANDBOX1'}])).body.purchases, [], 'another device cannot claim it');
+assert.deepEqual((await claim(a, [{purchaseId: 'FAKE1', productId: 'gems_80', purchaseToken: 'FAKE1'}])).body.purchases.length, 1, 'forged token ignored');
+store.set('SANDBOX2', {purchaseState: 0, consumptionState: 0, developerPayload: a, purchaseId: 'SANDBOX2'});
+await call('POST', '/onestore/pns', {purchaseState: 'COMPLETED', purchaseId: 'SANDBOX2', productId: 'gems_10', purchaseToken: 'SANDBOX2', marketCode: 'MKT_ONE'});
+assert.deepEqual((await claim(a)).body.purchases.map(p => p.gems).sort(), [10, 35], 'PNS purchase restored without the game seeing it');
+console.log('onestore ok');

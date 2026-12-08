@@ -74,3 +74,15 @@ CREATE TABLE IF NOT EXISTS runs (
 );
 CREATE INDEX IF NOT EXISTS runs_ref ON runs(ref);
 CREATE INDEX IF NOT EXISTS runs_device ON runs(device, at);
+
+-- ONE store gem purchases, verified with the ONE store server API. device = developerPayload (anonymous game id).
+CREATE TABLE IF NOT EXISTS onestore_purchases (
+  purchase_id TEXT PRIMARY KEY,
+  device TEXT NOT NULL,
+  product TEXT NOT NULL,
+  token TEXT NOT NULL,
+  market TEXT NOT NULL,          -- MKT_ONE / MKT_GLB
+  consumed INTEGER NOT NULL DEFAULT 0,
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS onestore_purchases_device ON onestore_purchases(device);

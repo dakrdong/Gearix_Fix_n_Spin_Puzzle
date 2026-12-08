@@ -4,6 +4,8 @@
 //   POST /plays  {key, device}   -> {ok}    one counted play per device per level per day
 //   POST /hearts {key, device, on} -> {ok}
 //   POST /events {device, session, events:[open|ping|level]} -> {ok}   analytics (see schema.sql)
+//   POST /onestore/claim {device, purchases?} -> {purchases:[{purchaseId, gems}]}   ONE store gem packs
+//   POST /onestore/pns   (ONE store payment notification)
 // Devices are anonymous random ids from the game; nothing personal is stored.
 const DAY = 864e5;
 const LIST = 100;
@@ -107,6 +109,64 @@ async function events(db, body, country, now) {
   return json({ok: true});
 }
 
+// ONE store gem packs. Secrets ONESTORE_CLIENT_ID / ONESTORE_CLIENT_SECRET come from ONEconsole (라이선스 관리).
+// A purchase is trusted only after the ONE store server API confirms it; developerPayload carries the device id.
+const ONESTORE_GEMS = {gems_10: 10, gems_35: 35, gems_80: 80};
+const oneTokens = new Map();
+const oneHost = purchaseId => (String(purchaseId).startsWith('SANDBOX') ? 'https://sbpp.onestore.net' : 'https://iap-apis.onestore.net');
+
+async function oneToken(env, host, market) {
+  const cached = oneTokens.get(host + market);
+  if (cached?.until > Date.now()) return cached.token;
+  const res = await fetch(host + '/v7/oauth/token', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded', 'x-market-code': market},
+    body: new URLSearchParams({grant_type: 'client_credentials', client_id: env.ONESTORE_CLIENT_ID, client_secret: env.ONESTORE_CLIENT_SECRET}),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!data.access_token) throw new Error('onestore_auth ' + res.status);
+  oneTokens.set(host + market, {token: data.access_token, until: Date.now() + (data.expires_in - 600) * 1000});
+  return data.access_token;
+}
+
+// Verify one purchase with ONE store, consume it (so it can be bought again) and record it. Returns false if not a real purchase.
+async function oneRecord(env, p, now) {
+  if (!ONESTORE_GEMS[p.productId] || !/^[\w-]{1,40}$/.test(p.purchaseToken) || !/^\w{1,40}$/.test(p.purchaseId)) return false;
+  const market = p.market === 'MKT_GLB' ? 'MKT_GLB' : 'MKT_ONE';
+  const known = await env.DB.prepare('SELECT consumed FROM onestore_purchases WHERE purchase_id = ?').bind(p.purchaseId).first();
+  if (known?.consumed) return true;
+  const host = oneHost(p.purchaseId);
+  const url = `${host}/v7/apps/${encodeURIComponent(env.ONESTORE_CLIENT_ID)}/purchases/inapp/products/${encodeURIComponent(p.productId)}/${encodeURIComponent(p.purchaseToken)}`;
+  const headers = {Authorization: 'Bearer ' + await oneToken(env, host, market), 'Content-Type': 'application/json', 'x-market-code': market};
+  const res = await fetch(url, {headers});
+  if (res.status >= 500) throw new Error('onestore_api ' + res.status);
+  const detail = await res.json().catch(() => ({}));
+  const device = detail.developerPayload;
+  if (!res.ok || detail.purchaseState !== 0 || detail.purchaseId !== p.purchaseId || !/^[\w-]{8,40}$/.test(device ?? '')) return false;
+  const consumed = detail.consumptionState === 1 || (await fetch(url + '/consume', {method: 'POST', headers, body: JSON.stringify({developerPayload: device})})).ok;
+  await env.DB.prepare(`INSERT INTO onestore_purchases (purchase_id, device, product, token, market, consumed, created) VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(purchase_id) DO UPDATE SET consumed = excluded.consumed`)
+    .bind(p.purchaseId, device, p.productId, p.purchaseToken, market, consumed ? 1 : 0, now).run();
+  return true;
+}
+
+// Payment notification (PNS URL in ONEconsole): record even when the game never got the purchase result.
+async function onePns(env, body, now) {
+  if (body?.purchaseState === 'COMPLETED') await oneRecord(env, {...body, market: body.marketCode}, now);
+  return json({ok: true});
+}
+
+// Game: hand in fresh purchases (optional), get every verified purchase of this device. The game dedups by purchaseId,
+// so a lost response or a wiped save just restores the gems.
+async function oneClaim(env, body, now) {
+  for (const p of Array.isArray(body.purchases) ? body.purchases.slice(0, 10) : []) {
+    if (p && typeof p === 'object') await oneRecord(env, p, now);
+  }
+  const rows = (await env.DB.prepare('SELECT purchase_id, product, token, market, consumed FROM onestore_purchases WHERE device = ?').bind(body.device).all()).results;
+  for (const r of rows.filter(r => !r.consumed)) await oneRecord(env, {purchaseId: r.purchase_id, productId: r.product, purchaseToken: r.token, market: r.market}, now);
+  return json({purchases: rows.map(r => ({purchaseId: r.purchase_id, gems: ONESTORE_GEMS[r.product] || 0}))});
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, {headers: cors});
@@ -116,9 +176,11 @@ export default {
       if (request.method === 'GET' && pathname === '/levels') return json({levels: await list(env.DB, now)}, 200, {'Cache-Control': 'public, max-age=60'});
       if (request.method !== 'POST') return json({error: 'not_found'}, 404);
       const body = await request.json().catch(() => null);
+      if (pathname === '/onestore/pns') return onePns(env, body, now);
       if (!body || typeof body.device !== 'string' || !/^[\w-]{8,40}$/.test(body.device)) return json({error: 'bad_device'}, 400);
       if (pathname === '/levels') return upload(env.DB, body, now);
       if (pathname === '/events') return events(env.DB, body, text(request.cf?.country, 2), now);
+      if (pathname === '/onestore/claim') return oneClaim(env, body, now);
       if (typeof body.key !== 'string' || !/^[0-9a-f]{16}$/.test(body.key)) return json({error: 'bad_key'}, 400);
       if (pathname === '/plays') return play(env.DB, body, now);
       if (pathname === '/hearts') return heart(env.DB, body);

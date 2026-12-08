@@ -4,9 +4,9 @@
 
 | 파일 | 역할 |
 |---|---|
-| `worker.js` | API: `GET /levels`, `POST /levels`(올리기), `POST /plays`, `POST /hearts`, `POST /events`(분석) |
+| `worker.js` | API: `GET /levels`, `POST /levels`(올리기), `POST /plays`, `POST /hearts`, `POST /events`(분석), `POST /onestore/claim`·`/onestore/pns`(원스토어 보석 결제) |
 | `../assets/telemetry.js` | 게임 쪽 분석 기록 수집·전송 |
-| `schema.sql` | D1 테이블: 공유(`levels`, `plays`, `hearts`), 분석(`devices`, `sessions`, `runs`) |
+| `schema.sql` | D1 테이블: 공유(`levels`, `plays`, `hearts`), 분석(`devices`, `sessions`, `runs`), 원스토어 구매(`onestore_purchases`) |
 | `wrangler.toml` | Worker 이름과 D1 연결 |
 | `worker.test.mjs` | 로컬 자체 검사: `node server/worker.test.mjs` |
 | `dev.mjs` | 로컬 테스트 서버: `node server/dev.mjs [포트] [DB 파일]` (기본 8787, 메모리 DB) |
@@ -17,6 +17,14 @@
 - D1: `gearix-levels` (APAC), ID는 `wrangler.toml`에 있습니다.
 - 코드를 고친 뒤 다시 올리기: `cd server && npx wrangler deploy`
 - 테이블을 바꿨다면: `npx wrangler d1 execute gearix-levels --remote --file=schema.sql`
+
+## 원스토어 보석 결제
+
+게임은 구매 결과(`purchaseToken`)를 `/onestore/claim`으로 보내고, 서버가 원스토어 서버 API로 확인한 뒤 소비(consume)하고 이 기기의 구매 목록을 돌려줍니다. 게임은 구매 ID로 한 번만 지급합니다. `developerPayload`에는 게임의 익명 기기 ID가 들어갑니다. 테스트 결제(구매 ID가 `SANDBOX`로 시작)는 `sbpp.onestore.net`, 실결제는 `iap-apis.onestore.net`로 확인합니다.
+
+- ONEconsole `라이선스 관리`의 값을 비밀 값으로 넣습니다(파일·커밋에 쓰지 않음): `npx wrangler secret put ONESTORE_CLIENT_ID`, `npx wrangler secret put ONESTORE_CLIENT_SECRET`
+- 결제 알림(PNS) URL: `https://gearix-levels.gearix.workers.dev/onestore/pns` (게임이 결과를 못 받아도 다음 실행 때 지급)
+- 인앱 상품 ID: `gems_10`, `gems_35`, `gems_80`(관리형). 보석 수는 `worker.js`의 `ONESTORE_GEMS`
 
 ## 처음 배포 (새 계정에서 다시 만들 때)
 
