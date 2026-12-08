@@ -11,6 +11,12 @@ const TARGETS = {
   // itch.io sells on the game page, not in-game: gems come from play only, shop keeps singles.
   itchio: {zip: true, head: "<script>window.GearixStore = 'itchio';</script>"},
   // Nekoland: platform SDK (cube payments), deployed with `neko deploy` from nekogame.json (build: dist/nekoland).
+  // ONE store web: hosted by us (Cloudflare Pages), framed by the ONE store app. H5 SDK must load as a module in <head>.
+  onestore: {
+    head: `<script>window.GearixStore = 'onestore';</script><script type="module">import {createSDK} from 'https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js'; window.GearixOneStoreSdk = createSDK(); window.dispatchEvent(new Event('gearix-onestore-sdk'));</script>`,
+    // Response header (meta tags are ignored): let the ONE store app and its review tool frame the game.
+    files: {'_headers': '/*\n  Content-Security-Policy: frame-ancestors https://*.onestore.co.kr https://*.onestore.net\n'},
+  },
   nekoland: {head: "<script src=\"/__neko/sdk.js\"></script><script>window.GearixStore = 'nekoland';</script>"},
 };
 
@@ -31,6 +37,7 @@ const support = target === 'itchio' && process.env.ITCH_URL ? `<script>window.Ge
 const beacon = target === 'itchio' && process.env.CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({token: process.env.CF_BEACON})}'></script>` : '';
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 fs.writeFileSync(path.join(out, 'index.html'), html.replace('</head>', `${TARGETS[target].head || ''}${api}${support}${beacon}\n</head>`));
+for (const [name, body] of Object.entries(TARGETS[target].files || {})) fs.writeFileSync(path.join(out, name), body);
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), {
   recursive: true,
   filter: src => !src.endsWith('.DS_Store') && !src.includes(`${path.sep}fx${path.sep}src`),

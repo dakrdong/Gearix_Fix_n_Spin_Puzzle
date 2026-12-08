@@ -1,0 +1,9 @@
+// ONE store web hosting: static build only (node scripts/build_targets.js onestore -> dist/onestore).
+// Deploy: npx wrangler@4 deploy -c wrangler.onestore.jsonc
+{
+  "name": "gearix",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist/onestore" },
+  "workers_dev": true,
+  "preview_urls": false
+}

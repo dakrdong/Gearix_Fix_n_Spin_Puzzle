@@ -797,7 +797,7 @@
       gap: 14px;
       padding-right: 2px;
     }
-    html[data-store="itchio"] .shop-section:has(.shop-pack-card, .shop-bundle-card) { display: none; }
+    html:is([data-store="itchio"], [data-store="onestore"]) .shop-section:has(.shop-pack-card, .shop-bundle-card) { display: none; }
     html:not([data-store="nekoland"]) :is(.gem-charge, .neko-only) { display: none; }
     .gem-charge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .gem-charge-grid .shop-buy-btn { flex-direction: column; gap: 4px; min-height: 72px; padding: 8px 4px; }
@@ -3058,10 +3058,12 @@
     // Store builds (scripts/build_targets.js) set window.GearixStore; itch.io has no in-game sales, so 1 gem every 5 levels.
     const STORE = window.GearixStore || 'web';
     document.documentElement.dataset.store = STORE;
+    const NO_SALES = STORE === 'itchio' || STORE === 'onestore'; // no in-game purchases: more gems from play, shop keeps singles
     // Nekoland build: platform SDK (/__neko/sdk.js) for cube payments, pause/resume and screen insets.
     const neko = STORE === 'nekoland' ? window.Nekoland?.sdk : null;
     const GEM_PRODUCTS = {gems_10: 10, gems_35: 35, gems_80: 80}; // productId -> gems, prices live in nekogame.json
     let platformPaused = false;
+    let ringerSilent = false; // ONE store: phone on silent/vibrate mutes the game
     // Shared levels + analytics server (server/), set at build time by LEVELS_API; empty = offline.
     const LEVELS_API = window.GearixLevelsApi || '';
     const SUPPORT_URL = window.GearixSupportUrl || '';
@@ -3071,11 +3073,11 @@
     }
     const telemetry = createGearixTelemetry({api: LEVELS_API, store: STORE});
     const tutorialGemReward = id => {
-      if (STORE === 'itchio') return id % 5 === 0 ? 1 : 0;
+      if (NO_SALES) return id % 5 === 0 ? 1 : 0;
       const level = CAMPAIGN_LEVELS[id - 1];
       return level && CAMPAIGN_LEVELS[id]?.chapter !== level.chapter ? 2 : 0;
     };
-    const infiniteGemReward = num => (num % (STORE === 'itchio' ? 5 : 10) === 0 ? 1 : 0);
+    const infiniteGemReward = num => (num % (NO_SALES ? 5 : 10) === 0 ? 1 : 0);
     const INF_DIFFICULTIES = [
       { id: 'easy',   gears: 3, bulbs: 2, rule: 'S–L',        packKeys: ['infEasy1', 'infEasy2', 'infEasy3', 'infEasy4'] },
       { id: 'normal', gears: 4, bulbs: 2, rule: 'XL · +2~3',  packKeys: ['infNormal1', 'infNormal2', 'infNormal3', 'infNormal4'] },
@@ -5643,7 +5645,7 @@
 
     function syncMusic() {
       music.volume = settings.musicVolume / 100;
-      if (!settings.music || !settings.musicVolume || document.hidden || platformPaused) {
+      if (!settings.music || !settings.musicVolume || document.hidden || platformPaused || ringerSilent) {
         music.pause();
       } else if (audioAllowed && music.paused) {
         music.play().catch(() => {});
@@ -5659,7 +5661,7 @@
         range.value = volume;
         document.getElementById(channel + 'VolumeValue').value = volume + '%';
       }
-      sfx.setVolume(settings.effects && !document.hidden && !platformPaused ? settings.effectsVolume / 100 : 0);
+      sfx.setVolume(settings.effects && !document.hidden && !platformPaused && !ringerSilent ? settings.effectsVolume / 100 : 0);
       syncMusic();
     }
 
@@ -5675,6 +5677,53 @@
     });
     window.addEventListener('pagehide', () => { music.pause(); sfx.setVolume(0); });
 
+    const applyInsets = ({menu, safeArea: a = {top: 0, right: 0, bottom: 0, left: 0}} = {}) => {
+      const root = document.documentElement.style;
+      // Platform menu button sits top-left: push content below it only when it overlaps the window.
+      const shellLeft = (innerWidth - Math.min(innerWidth, 432)) / 2;
+      const top = Math.max(a.top, menu && menu.x < shellLeft + 60 ? menu.y + menu.height + 4 : 0);
+      root.setProperty('--inset-t', top + 'px'); root.setProperty('--inset-b', a.bottom + 'px');
+      root.setProperty('--inset-l', a.left + 'px'); root.setProperty('--inset-r', a.right + 'px');
+      root.setProperty('--inset-y', top + a.bottom + 'px'); root.setProperty('--inset-x', a.left + a.right + 'px');
+    };
+    const pickPlatformLanguage = tag => {
+      if (languagePicked || !tag) return;
+      const code = detectLanguage([tag]);
+      if (code !== settings.language) { settings.language = code; applyLanguage(); }
+    };
+
+    // ONE store build: H5 Game SDK (module in <head>, see scripts/build_targets.js) hands its instance over by event.
+    if (STORE === 'onestore') {
+      const start = async one => {
+        one.on('pause', () => { platformPaused = true; updateAudioControls(); });
+        one.on('resume', ev => {
+          if (typeof ev?.ringerSilent === 'boolean') ringerSilent = ev.ringerSilent;
+          platformPaused = false; updateAudioControls();
+        });
+        one.on('exit', () => persistSave()); // sync localStorage write, well inside the 0.5 s budget
+        // Android back key: must answer synchronously. Home with nothing open -> false (app's exit confirm).
+        one.onBackPressed(() => {
+          if (optionsDialog.open) { optionsDialog.close(); return true; }
+          if (!workshopScene.hidden) { document.getElementById('exitWorkshop').click(); return true; }
+          if (!editorScene.hidden) { document.getElementById('exitEditor').click(); return true; }
+          if (!homeScene.hidden) return false;
+          window.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'})); // same path as the Esc key
+          return true;
+        });
+        const info = await one.initializeAsync();
+        if (info?.err) return; // plain browser: nothing to hand back
+        ringerSilent = Boolean(info.ringerSilent);
+        updateAudioControls();
+        applyInsets({safeArea: info.safeArea});
+        pickPlatformLanguage(info.userLanguage || info.locale);
+        one.setLoadingProgress(100);
+        await one.startGameAsync();
+      };
+      const run = one => start(one).catch(err => console.warn('ONE store SDK', err?.reason || err));
+      if (window.GearixOneStoreSdk) run(window.GearixOneStoreSdk);
+      else window.addEventListener('gearix-onestore-sdk', () => run(window.GearixOneStoreSdk), {once: true});
+    }
+
     if (neko) {
       const grantGems = async purchase => {
         const gems = GEM_PRODUCTS[purchase.productId];
@@ -5688,21 +5737,9 @@
         }
         await neko.payments.consume(purchase.purchaseId);
       };
-      const applyInsets = ({menu, safeArea: a = {top: 0, right: 0, bottom: 0, left: 0}} = {}) => {
-        const root = document.documentElement.style;
-        // Platform menu button sits top-left: push content below it only when it overlaps the window.
-        const shellLeft = (innerWidth - Math.min(innerWidth, 432)) / 2;
-        const top = Math.max(a.top, menu && menu.x < shellLeft + 60 ? menu.y + menu.height + 4 : 0);
-        root.setProperty('--inset-t', top + 'px'); root.setProperty('--inset-b', a.bottom + 'px');
-        root.setProperty('--inset-l', a.left + 'px'); root.setProperty('--inset-r', a.right + 'px');
-        root.setProperty('--inset-y', top + a.bottom + 'px'); root.setProperty('--inset-x', a.left + a.right + 'px');
-      };
       neko.init({gameId: 'gearix'}).then(async () => {
         applyInsets(neko.insets);
-        if (!languagePicked && neko.player?.locale) {
-          const code = detectLanguage([neko.player.locale]);
-          if (code !== settings.language) { settings.language = code; applyLanguage(); }
-        }
+        pickPlatformLanguage(neko.player?.locale);
         document.getElementById('nekoMenu').onclick = () => { optionsDialog.close(); neko.openMenu().catch(() => {}); };
         neko.on('insets.changed', applyInsets);
         neko.on('pause', () => { platformPaused = true; updateAudioControls(); });
