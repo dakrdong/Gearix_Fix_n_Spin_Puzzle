@@ -3,7 +3,7 @@ function createGearixEditor(game) {
 
   const {
     width, height, radii, randomPinLayouts, tr, simulate, checkPlacementValid,
-    showScene, play, home, art, atlas, drawGear, drawGearDepth, drawEmptyPeg, drawMountedGearPin,
+    showScene, play, home, stage, art, atlas, drawGear, drawGearDepth, drawEmptyPeg, drawMountedGearPin,
   } = game;
   const $ = id => document.getElementById(id);
   const libraryScene = $('workshopScene');
@@ -31,7 +31,10 @@ function createGearixEditor(game) {
   const WORKSHOP_KEY = 'gearix_workshop_v1';
   const SOLID_GEARS = new Set(['motor', 'gear', 'target', 'fixed']);
   const PIECES = [...SOLID_GEARS, 'peg'];
-  const TOOLS = [...SOLID_GEARS, 'erase'];
+  const TOOLS = ['motor', 'gear', 'target', 'fixed', 'varGear', 'erase'];
+  // The variable tool places a fixed gear with sizes.
+  const toolKind = t => (t === 'varGear' ? 'fixed' : t);
+  const SIZES = ['S', 'M', 'L', 'XL'];
   let records = new Map();
   let draft = null;
   let editingId = null;
@@ -43,6 +46,7 @@ function createGearixEditor(game) {
   let guideDrag = null;
   let placementSize = 'M';
   let placementDirection = 1;
+  let placementVar = ['M', 'L'];
   let tool = 'gear';
   let undo = [];
   let redo = [];
@@ -60,15 +64,19 @@ function createGearixEditor(game) {
     return radii[part.size] || 0;
   }
 
+  // A variable gear claims the circle of its largest size against other fixed parts, so it can always grow.
+  function reach(part) {
+    return part.sizes ? Math.max(...part.sizes.map(size => radii[size])) : radius(part);
+  }
+
   function fits(part, others) {
-    const r = radius(part);
-    const margin = r + (SOLID_GEARS.has(part.kind) ? 4.2 : 4);
+    const margin = reach(part) + (SOLID_GEARS.has(part.kind) ? 4.2 : 4);
     if (part.x < margin || part.x > width - margin || part.y < margin || part.y > height - margin) return false;
     return others.every(other => {
-      const otherRadius = radius(other);
       const gap = Math.hypot(other.x - part.x, other.y - part.y);
       if (part.kind === 'peg' || other.kind === 'peg') return gap >= 12;
-      return gap >= r + otherRadius - 0.15;
+      const fixedPair = part.kind !== 'gear' && other.kind !== 'gear';
+      return gap >= (fixedPair ? reach(part) + reach(other) : radius(part) + radius(other)) - 0.15;
     });
   }
 
@@ -90,6 +98,11 @@ function createGearixEditor(game) {
       if (part.kind === 'motor' || part.kind === 'target') {
         if (!(part.kind === 'motor' ? [-1, 1] : [-1, 0, 1]).includes(item.dir)) return null;
         part.dir = item.dir;
+      }
+      if (item.sizes !== undefined) {
+        const sizes = SIZES.filter(size => item.sizes?.includes?.(size));
+        if (part.kind !== 'fixed' || sizes.length < 2 || sizes.length !== item.sizes.length || !sizes.includes(part.size)) return null;
+        part.sizes = sizes;
       }
       if (!fits(part, parts)) return null;
       parts.push(part);
@@ -115,6 +128,7 @@ function createGearixEditor(game) {
         peg.fixed = {type: part.kind, size: part.size};
         if (part.kind === 'motor') peg.fixed.dir = part.dir;
         if (part.kind === 'target') peg.fixed.reqDir = part.dir;
+        if (part.sizes) Object.assign(peg.fixed, {sizes: part.sizes, answer: part.size});
       }
       level.pegs.push(peg);
     }
@@ -140,6 +154,7 @@ function createGearixEditor(game) {
     if (!level.tray.length) return {level, placed, issue: 'needsGear'};
     if (level.tray.length > 8 || level.pegs.filter(p => p.fixed?.type === 'target').length > 4) return {level, placed, issue: 'pieceLimit'};
     if (level.randomPins && !randomPinLayouts(level).length) return {level, placed, issue: 'randomPinsSpace'};
+    // Variable gears may start at any of their sizes, the answer included: it must not solve on its own.
     if (simulate(level, {}).solved) return {level, placed, issue: 'alreadySolved'};
     const result = simulate(level, placed);
     if (result.anyJam) return {level, placed, issue: 'jamHelp'};
@@ -173,7 +188,17 @@ function createGearixEditor(game) {
     const stored = JSON.parse(localStorage.getItem(WORKSHOP_KEY)) || {};
     for (const saved of stored.levels || []) {
       const data = normalize(saved.data);
-      if (data && !inspect(data).issue) records.set(recordId(data), {data, liked: saved.liked === true});
+      if (data && !inspect(data).issue) records.set(recordId(data), {
+        data, liked: saved.liked === true,
+        reaction: {
+          diff: ['easy', 'ok', 'hard'].includes(saved.reaction?.diff) ? saved.reaction.diff : null,
+          fun: ['boring', 'fine', 'fun'].includes(saved.reaction?.fun) ? saved.reaction.fun : null,
+          rec: saved.reaction?.rec === true,
+        },
+        result: ['cleared', 'gaveUp'].includes(saved.result) ? saved.result : null,
+        created: Number(saved.created) || 0,
+        plays: Array.isArray(saved.plays) ? saved.plays.filter(Number.isFinite).slice(-200) : [],
+      });
     }
     if (Object.hasOwn(stored, 'drafts')) {
       delete stored.drafts;
@@ -197,7 +222,9 @@ function createGearixEditor(game) {
     el.textContent = key ? tr(key) : '';
   }
 
+  let fromStage = false;
   function showLibrary() {
+    fromStage = false;
     $('sharePanel').hidden = true;
     setLibraryStatus();
     renderLibrary();
@@ -213,9 +240,23 @@ function createGearixEditor(game) {
     return el;
   }
 
+  function emptyArt(action) {
+    const box = document.createElement('div');
+    box.className = 'empty-state';
+    const img = new Image();
+    img.src = 'assets/empty-workshop.jpg';
+    img.alt = '';
+    img.width = img.height = 150;
+    img.onerror = () => { img.style.visibility = 'hidden'; }; // keep the slot so the CTA never jumps
+    box.append(img);
+    if (action) box.append(button('createLevel', action, true));
+    return box;
+  }
+
   function renderLibrary() {
     const list = $('customLevels');
     list.replaceChildren();
+    if (!records.size) list.append(emptyArt());
     for (const [id, record] of [...records].reverse()) {
       const card = document.createElement('article');
       card.className = 'creator-card';
@@ -253,7 +294,7 @@ function createGearixEditor(game) {
       return false;
     }
     const id = recordId(data);
-    if (!records.has(id)) records.set(id, {data, liked: false});
+    if (!records.has(id)) records.set(id, {data, liked: false, created: Date.now(), plays: []});
     const saved = persist();
     if (autoPlay) play(makeLevel(records.get(id).data, id));
     else {
@@ -295,6 +336,20 @@ function createGearixEditor(game) {
     updateTools(true);
   }
 
+  // The circle a variable gear may grow into: no other fixed part may sit inside it.
+  function drawReach(c, x, y, part) {
+    c.save();
+    c.beginPath();
+    c.arc(x, y, reach(part) + 4.2, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(251, 191, 36, 0.08)';
+    c.fill();
+    c.setLineDash([5, 4]);
+    c.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+    c.lineWidth = 1.5;
+    c.stroke();
+    c.restore();
+  }
+
   function appendToolPreview(element, kind) {
     if (kind === 'erase') {
       element.append($('deleteEditorPart').querySelector('svg').cloneNode(true));
@@ -304,8 +359,9 @@ function createGearixEditor(game) {
     icon.width = icon.height = 64;
     icon.setAttribute('aria-hidden', 'true');
     const drawing = icon.getContext('2d');
-    if (kind === 'gear') drawMountedGearPin(drawing, 32, 32, 'S');
-    drawGear(drawing, 32, 32, 'S', 0, {type: kind === 'gear' ? 'player' : kind, motorDir: 1});
+    const base = toolKind(kind);
+    if (base === 'gear') drawMountedGearPin(drawing, 32, 32, 'S');
+    drawGear(drawing, 32, 32, 'S', 0, {type: base === 'gear' ? 'player' : base, motorDir: 1, variable: kind === 'varGear'});
     element.append(icon);
   }
 
@@ -324,7 +380,22 @@ function createGearixEditor(game) {
       option.setAttribute('role', 'option');
       option.setAttribute('aria-selected', String(kind === tool));
       appendToolPreview(option, kind);
-      option.append(tr(kind));
+      const help = document.createElement('span');
+      help.className = 'tool-help';
+      help.textContent = '?';
+      help.setAttribute('aria-label', tr(kind + 'Help'));
+      // The "?" opens a short note under the row instead of picking the tool.
+      help.onclick = event => {
+        event.stopPropagation();
+        const open = option.nextElementSibling?.classList.contains('tool-help-text');
+        toolList.querySelectorAll('.tool-help-text').forEach(el => el.remove());
+        if (open) return;
+        const note = document.createElement('p');
+        note.className = 'tool-help-text';
+        note.textContent = tr(kind + 'Help');
+        option.after(note);
+      };
+      option.append(tr(kind), help);
       option.onclick = () => {
         tool = kind;
         closeToolList(true);
@@ -353,10 +424,19 @@ function createGearixEditor(game) {
       renderToolList();
     }
     const selected = draft?.parts[selectedIndex];
-    const kind = selected?.kind ?? tool;
+    const kind = selected?.kind ?? toolKind(tool);
     $('editorSizeField').hidden = !SOLID_GEARS.has(kind);
     $('editorDirectionField').hidden = kind !== 'motor' && kind !== 'target';
-    $('editorRandomCounts').hidden = tool !== 'gear';
+    $('editorRandomCounts').hidden = toolKind(tool) !== 'gear';
+    if (!selected && tool === 'varGear') placementVar = SIZES.filter(size => size === placementSize || placementVar.includes(size));
+    const varSizes = selected ? selected.sizes : tool === 'varGear' ? placementVar : null;
+    $('editorVarField').hidden = !varSizes;
+    $('editorSizeField').querySelector('span').textContent = tr(varSizes ? 'answerSize' : 'size');
+    const answer = selected?.size ?? placementSize;
+    for (const box of $('editorVarField').querySelectorAll('input')) {
+      box.checked = Boolean(varSizes?.includes(box.value));
+      box.parentElement.classList.toggle('is-answer', box.value === answer); // locked: the answer is always a choice
+    }
     randomPinsInput.value = String(draft?.randomPins ?? 0);
     randomGearsInput.value = String(draft?.randomGears ?? 0);
     $('deleteEditorPart').hidden = !selected;
@@ -501,8 +581,18 @@ function createGearixEditor(game) {
     changeParts(parts, index);
   }
 
+  // Why a placement failed: if it fits once variable gears stop claiming their growth circle, that circle is the cause.
+  function spaceIssue(part, at, ignoredIndex, locked) {
+    const strip = ({sizes, ...rest}) => rest;
+    const saved = draft.parts;
+    draft.parts = saved.map(strip);
+    const plain = addOrMove(strip(part), at, ignoredIndex, locked);
+    draft.parts = saved;
+    return plain ? 'varSpace' : 'noSpace';
+  }
+
   function useTool(at, index = findPart(at)) {
-    const kind = tool;
+    const kind = toolKind(tool);
     if (index >= 0) {
       selectPart(index);
       if (kind === 'erase') eraseSelected();
@@ -514,8 +604,10 @@ function createGearixEditor(game) {
     const part = {kind};
     if (SOLID_GEARS.has(kind)) part.size = placementSize;
     if (kind === 'motor' || kind === 'target') part.dir = Number(directionInput.value);
-    const next = addOrMove(part, at, -1, SOLID_GEARS.has(kind) ? snapGuides(at) : {});
-    if (!next) return notifyEditor('noSpace');
+    if (tool === 'varGear') part.sizes = SIZES.filter(size => size === part.size || placementVar.includes(size));
+    const locked = SOLID_GEARS.has(kind) ? snapGuides(at) : {};
+    const next = addOrMove(part, at, -1, locked);
+    if (!next) return notifyEditor(spaceIssue(part, at, -1, locked));
     changeParts([...draft.parts, next], draft.parts.length);
   }
 
@@ -671,10 +763,11 @@ function createGearixEditor(game) {
       if (part.kind === 'peg') drawEmptyPeg(ctx, x, y, false, true);
       else {
         const type = part.kind === 'gear' ? 'player' : part.kind;
+        if (part.sizes) drawReach(ctx, x, y, part);
         drawGearDepth(ctx, x, y, part.size, angle, type);
         if (type === 'player') drawMountedGearPin(ctx, x, y, part.size);
         drawGear(ctx, x, y, part.size, angle, {
-          type, motorDir: part.kind === 'motor' ? part.dir : 0,
+          type, variable: Boolean(part.sizes), motorDir: part.kind === 'motor' ? part.dir : 0,
           reqDir: part.kind === 'target' ? part.dir : 0,
         });
       }
@@ -722,7 +815,7 @@ function createGearixEditor(game) {
     const at = carriedPosition(event, finished);
     const locked = SOLID_GEARS.has(previous.kind) ? snapGuides(at, finished.snapped) : {};
     const destination = addOrMove(previous, at, finished.index, locked);
-    if (!destination) return notifyEditor('noSpace');
+    if (!destination) return notifyEditor(spaceIssue(previous, at, finished.index, locked));
     if (previous.x === destination.x && previous.y === destination.y) return refreshEditor();
     updatePart(finished.index, destination);
   }
@@ -762,12 +855,13 @@ function createGearixEditor(game) {
     level.pegs.forEach((p, i) => {
       if (!p.fixed && !placed[i]) drawEmptyPeg(ctx, p.x, p.y, false, true);
     });
+    for (const part of draft.parts) if (part.sizes) drawReach(ctx, part.x, part.y, part);
     for (const g of gears) drawGearDepth(ctx, g.x, g.y, g.size, g.phase0, g.type);
     for (const g of gears) {
       if (g.type === 'player') drawMountedGearPin(ctx, g.x, g.y, g.size);
       drawGear(ctx, g.x, g.y, g.size, g.phase0, {
         type: g.type, lit: g.lit, wrongDir: g.wrongDir, jammed: anyJam && g.jammed,
-        reqDir: g.reqDir, motorDir: g.motorDir,
+        reqDir: g.reqDir, motorDir: g.motorDir, variable: g.variable,
       });
     }
     const focused = showCursor ? cursor : selected;
@@ -794,7 +888,7 @@ function createGearixEditor(game) {
     if (!saved || inspect(saved).issue) return;
     const id = recordId(saved);
     const nextRecords = new Map(records);
-    if (!nextRecords.has(id)) nextRecords.set(id, {data: saved, liked: false});
+    if (!nextRecords.has(id)) nextRecords.set(id, {data: saved, liked: false, created: Date.now(), plays: []});
     if (editingId !== null && editingId !== id) nextRecords.delete(editingId);
     if (!persist(nextRecords)) return notifyEditor('storageUnavailable');
     records = nextRecords;
@@ -805,11 +899,14 @@ function createGearixEditor(game) {
 
   $('homeWorkshop').onclick = showLibrary;
   $('exitWorkshop').onclick = home;
+  const leaveEditor = () => { draft = null; home(); };
   $('exitEditor').onclick = () => {
-    if (JSON.stringify(draft) !== editorBaseline && !window.confirm(tr('discardEdits'))) return;
-    draft = null;
-    showLibrary();
+    if (JSON.stringify(draft) === editorBaseline) return leaveEditor();
+    const dialog = $('discardDialog');
+    dialog.returnValue = '';
+    dialog.showModal();
   };
+  $('discardDialog').onclose = event => { if (event.target.returnValue === 'exit') leaveEditor(); };
   $('newLevel').onclick = () => openEditor();
   $('closeShare').onclick = () => { $('sharePanel').hidden = true; };
   $('copyLevel').onclick = async () => {
@@ -847,8 +944,9 @@ function createGearixEditor(game) {
     }
   });
   toolList.addEventListener('keydown', event => {
-    const options = [...toolList.children];
+    const options = [...toolList.querySelectorAll('button')];
     const index = options.indexOf(document.activeElement);
+    if (event.key === '?') return void document.activeElement.querySelector?.('.tool-help')?.click();
     const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
     if (step || event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
@@ -883,8 +981,27 @@ function createGearixEditor(game) {
   }
   sizeInput.onchange = () => {
     const part = draft.parts[selectedIndex];
-    if (part) updatePart(selectedIndex, {...part, size: sizeInput.value});
-    else placementSize = sizeInput.value;
+    const size = sizeInput.value;
+    const withAnswer = sizes => SIZES.filter(s => s === size || sizes.includes(s));
+    if (part) updatePart(selectedIndex, {...part, size, ...(part.sizes ? {sizes: withAnswer(part.sizes)} : {})});
+    else {
+      placementSize = size;
+      if (tool === 'varGear') placementVar = withAnswer(placementVar);
+      updateTools();
+    }
+  };
+  $('editorVarField').onchange = event => {
+    const box = event.target;
+    const part = draft.parts[selectedIndex];
+    const answer = part ? part.size : placementSize;
+    const current = part ? part.sizes : placementVar;
+    const next = SIZES.filter(size => size === box.value ? box.checked : current.includes(size));
+    const refuse = box.value === answer && !box.checked ? 'varAnswer' : next.length < 2 ? 'varMin' : null;
+    if (refuse) { box.checked = true; return notifyEditor(refuse); }
+    if (!part) { placementVar = next; return; }
+    const changed = {...part, sizes: next};
+    if (!fits(changed, draft.parts.filter((_, index) => index !== selectedIndex))) { box.checked = false; return notifyEditor('varSpace'); }
+    updatePart(selectedIndex, changed);
   };
   directionInput.onchange = () => {
     const part = draft.parts[selectedIndex];
@@ -940,25 +1057,135 @@ function createGearixEditor(game) {
   for (const image of [art, atlas]) image.addEventListener('load', refreshEditor);
   window.addEventListener('resize', refreshEditor);
 
-  function updateHeart(id) {
-    const liked = records.get(id)?.liked === true;
-    const heart = $('levelHeart');
-    heart.setAttribute('aria-pressed', String(liked));
-    heart.setAttribute('aria-label', tr(liked ? 'hearted' : 'heart'));
-    heart.textContent = liked ? '♥' : '♡';
+  // Player reaction after clearing or giving up a user level. Each group keeps at most one pick;
+  // tapping the picked chip clears it. ponytail: stored per level on this device only; post the
+  // record's `reaction` to a server when one exists so counts can be aggregated.
+  const REACTIONS = [
+    ['diff', [['easy', 'reactEasy'], ['ok', 'reactOk'], ['hard', 'reactHard']]],
+    ['fun', [['boring', 'reactBoring'], ['fine', 'reactFine'], ['fun', 'reactFun']]],
+  ];
+  function renderReactions(host, id) {
+    const record = records.get(id);
+    host.hidden = !record;
+    host.replaceChildren();
+    if (!record) return;
+    record.reaction ||= {diff: null, fun: null, rec: false};
+    const chip = (label, on, onclick) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'react-chip';
+      button.innerHTML = label;
+      button.setAttribute('aria-pressed', String(on));
+      button.onclick = () => { onclick(); persist(); renderReactions(host, id); };
+      return button;
+    };
+    for (const [group, options] of REACTIONS) {
+      const row = document.createElement('div');
+      row.className = 'react-row';
+      row.setAttribute('role', 'group');
+      for (const [value, key] of options) {
+        const on = record.reaction[group] === value;
+        row.append(chip(tr(key), on, () => { record.reaction[group] = on ? null : value; }));
+      }
+      host.append(row);
+    }
+    const row = document.createElement('div');
+    row.className = 'react-row';
+    const rec = chip(`<span aria-hidden="true">👍</span> ${tr('reactRecommend')}`, record.reaction.rec, () => { record.reaction.rec = !record.reaction.rec; });
+    const heart = chip(record.liked ? '♥' : '♡', record.liked, () => { record.liked = !record.liked; });
+    heart.classList.add('react-heart');
+    heart.setAttribute('aria-label', tr(record.liked ? 'hearted' : 'heart'));
+    row.append(rec, heart);
+    host.append(row);
   }
 
   return {
-    updateHeart,
-    toggleHeart(id) {
+    renderReactions,
+    // A clear is never downgraded by a later give-up.
+    markResult(id, result) {
       const record = records.get(id);
-      if (!record) return;
-      record.liked = !record.liked;
+      if (!record || record.result === 'cleared') return;
+      record.result = result;
       persist();
-      updateHeart(id);
+    },
+    // Level select "user levels" tab. ponytail: no server yet, so every list is built from the
+    // levels stored on this device and this device's own play/like counts. Swap `rows` for a
+    // fetch per category when a backend exists.
+    stageList(category, enter) {
+      const list = document.createElement('div');
+      list.className = 'user-level-list';
+      const start = id => {
+        const record = records.get(id);
+        enter(record.data.title || tr('untitled'), () => {
+          record.plays = [...(record.plays || []), Date.now()].slice(-200);
+          persist();
+          fromStage = true;
+          play(makeLevel(record.data, id));
+        });
+      };
+      if (category === 'code') {
+        const form = document.createElement('form');
+        form.className = 'creator-panel';
+        const input = document.createElement('textarea');
+        input.rows = 3; input.maxLength = 6000; input.spellcheck = false; input.dir = 'ltr';
+        input.setAttribute('aria-label', tr('shareCode'));
+        const status = document.createElement('p');
+        status.className = 'creator-status';
+        status.setAttribute('role', 'status');
+        const go = button('start', null, true);
+        go.type = 'submit';
+        form.append(input, go, status);
+        form.onsubmit = event => {
+          event.preventDefault();
+          const data = readCode(input.value.trim());
+          if (!data || inspect(data).issue) { status.textContent = tr('badCode'); return; }
+          status.textContent = '';
+          const id = recordId(data);
+          if (!records.has(id)) records.set(id, {data, liked: false, created: Date.now(), plays: []});
+          persist();
+          start(id);
+        };
+        list.append(form);
+        return list;
+      }
+      const DAY = 864e5, now = Date.now();
+      const recent = r => (r.plays || []).filter(t => now - t < DAY).length;
+      const total = r => (r.plays || []).length;
+      const rows = [...records];
+      const picked = {
+        new: () => rows.filter(([, r]) => now - (r.created || 0) < DAY).sort((a, b) => b[1].created - a[1].created),
+        hot: () => rows.filter(([, r]) => recent(r)).sort((a, b) => recent(b[1]) - recent(a[1])),
+        popular: () => rows.filter(([, r]) => total(r)).sort((a, b) => total(b[1]) - total(a[1])),
+        hearts: () => rows.filter(([, r]) => r.liked),
+        played: () => rows.filter(([, r]) => r.plays?.length).sort((a, b) => b[1].plays.at(-1) - a[1].plays.at(-1)),
+        random: () => rows.sort(() => Math.random() - 0.5),
+      }[category]().slice(0, 100);
+      for (const [id, record] of picked) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'lv-card user-lv-card';
+        const title = document.createElement('span');
+        title.dir = 'auto';
+        title.textContent = record.data.title || tr('untitled');
+        const heart = document.createElement('span');
+        heart.textContent = record.liked ? '♥' : '♡';
+        card.append(title);
+        if (record.result) {
+          const badge = document.createElement('span');
+          badge.className = `result-badge ${record.result}`;
+          badge.textContent = tr(record.result);
+          card.append(badge);
+        }
+        card.append(heart);
+        card.onclick = () => start(id);
+        list.append(card);
+      }
+      if (!picked.length) list.append(emptyArt(() => { showLibrary(); $('newLevel').click(); }));
+      return list;
     },
     exitPlay(isTest) {
       if (isTest) { showScene(editorScene); refreshEditor(); }
+      else if (fromStage) { fromStage = false; stage(); }
       else showLibrary();
     },
     languageChanged() {

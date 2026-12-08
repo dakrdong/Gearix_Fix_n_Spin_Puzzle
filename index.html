@@ -33,8 +33,15 @@
     }
 
     body { background: radial-gradient(ellipse at 50% 15%, #443126, #161313 69%) !important; }
+    /* One window size for every scene: the play screen (HUD bars + 380:614 canvas) defines it. */
+    :root {
+      --chrome-h: 166px; /* header 56 + bulb bar 50 + hint bar 58 + shell border 2 */
+      --shell-w: min(100vw - 16px, clamp(310px, calc((100svh - 182px) * 380 / 614), 430px));
+      --shell-h: calc((var(--shell-w) - 2px) * 614 / 380 + var(--chrome-h));
+    }
     .workshop-shell {
-      width: min(100%, clamp(310px, calc((100svh - 176px) * 380 / 614), 430px));
+      width: var(--shell-w);
+      height: var(--shell-h);
       flex: none;
       background: #211913;
       border: 1px solid #705745;
@@ -112,6 +119,79 @@
       100% { transform: scale(1); opacity: 1; }
     }
     .pop-in { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes riseIn {
+      0% { transform: translateY(10px) scale(0.92); opacity: 0; }
+      100% { transform: none; opacity: 1; }
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes ctaGlow {
+      0%, 100% { box-shadow: inset 0 1px #fff3d1cc, 0 4px 0 #4c351e, 0 0 0 0 #fbbf2400; }
+      50% { box-shadow: inset 0 1px #fff3d1cc, 0 4px 0 #4c351e, 0 0 22px 2px #fbbf2466; }
+    }
+    .start-cta {
+      min-height: 62px !important;
+      border-radius: 14px !important;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 22px; letter-spacing: .01em;
+      background: linear-gradient(180deg, #ffe3a8, #e9b464 55%, #d4974a);
+      border-color: #ffe0a0;
+      animation: ctaGlow 2.4s ease-in-out infinite;
+    }
+    .start-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 32px; padding: 0 10px 0 4px;
+      border-radius: 999px;
+      background: #3a2717; color: #ffe6b0;
+      font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 1px #00000055;
+    }
+    .start-chip img { width: 26px; height: 26px; border-radius: 999px; object-fit: cover; }
+    .start-chip:empty { display: none; }
+    .clear-emblem {
+      position: relative; width: 112px; height: 112px; margin: -4px auto 0;
+      display: grid; place-items: center;
+    }
+    .clear-emblem > .emblem-core {
+      position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 38%, #fde68a, #f59e0b 62%, #92400e);
+      border: 3px solid #ffe8b0;
+      box-shadow: 0 0 0 4px #5b3a1a, 0 0 34px #fbbf24aa;
+      color: #2b1505;
+    }
+    .clear-emblem img { width: 100%; height: 100%; object-fit: cover; }
+    .pixel-fx { position: absolute; pointer-events: none; image-rendering: pixelated; z-index: 40; }
+    .clear-emblem > .pixel-fx { z-index: 0; }
+    .clear-headline {
+      font-size: 26px; line-height: 1.1; font-weight: 900; color: #ffe9b8;
+      text-shadow: 0 2px 0 #5b3512, 0 0 18px #fbbf2455;
+    }
+    .clear-sub { font-size: 13px; font-weight: 700; color: #f5d9a8cc; }
+    .clear-stats { display: flex; justify-content: center; gap: 8px; }
+    .clear-stat {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-width: 92px; height: 40px; padding: 0 12px; justify-content: center;
+      border-radius: 12px; background: #00000040; border: 1px solid #b4783f59;
+      font-size: 18px; font-weight: 800; color: #fef3c7; font-variant-numeric: tabular-nums;
+    }
+    .clear-stat svg { width: 18px; height: 18px; color: #fbbf24; flex: none; }
+    #clearOverlay:not(.hidden) .clear-stagger > * { opacity: 0; animation: riseIn .36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    #clearOverlay:not(.hidden) .clear-stagger > :nth-child(2) { animation-delay: .08s; }
+    #clearOverlay:not(.hidden) .clear-stagger > :nth-child(3) { animation-delay: .16s; }
+    #clearOverlay:not(.hidden) .clear-stagger > :nth-child(4) { animation-delay: .24s; }
+    #clearOverlay:not(.hidden) .clear-stagger > :nth-child(5) { animation-delay: .32s; }
+    #clearOverlay:not(.hidden) .clear-stagger > :nth-child(n+6) { animation-delay: .4s; }
+    #clearGems.gem-pill { position: relative; min-height: 38px; font-size: 17px; padding: 0 14px; }
+    .diff-icon {
+      width: 38px; height: 38px; border-radius: 10px; flex: none; object-fit: cover;
+      border: 1px solid #f3c97d88; box-shadow: 0 2px 0 #00000055;
+    }
+    .inf-diff-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .empty-state {
+      display: grid; justify-items: center; gap: 12px; padding: 18px 8px 8px; text-align: center;
+    }
+    .empty-state img { width: 150px; height: 150px; border-radius: 24px; object-fit: cover; box-shadow: 0 8px 24px #0008; }
+    .empty-state button { min-height: 46px; padding: 0 22px; border-radius: 12px; font-size: 16px; font-weight: 800; }
 
     #gameCanvas {
       display: block;
@@ -165,8 +245,10 @@
   
     [hidden] { display: none !important; }
     .entry-scene {
-      width: min(100%, 430px);
-      min-height: clamp(470px, 86svh, 650px);
+      width: var(--shell-w);
+      height: var(--shell-h);
+      flex: none;
+      overflow: hidden;
       padding: clamp(16px, 5vw, 28px);
       display: flex;
       flex-direction: column;
@@ -194,7 +276,7 @@
     .shop-sign img { width: 100%; height: auto; }
     .home-actions { display: grid; gap: 12px; margin-top: 120px; }
     .home-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) 48px; gap: 8px; }
-    .home-secondary > button { padding-inline: 4px; overflow-wrap: anywhere; }
+    .home-secondary > button { padding-inline: 4px; overflow-wrap: anywhere; font-size: 17px; }
     .settings-icon { display: grid; place-items: center; }
     #optionsDialog {
       position: fixed;
@@ -304,7 +386,7 @@
       min-height: 38px;
       padding: 0 11px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -350,6 +432,9 @@
       background: rgba(24, 15, 9, 0.68);
       border: 1px solid rgba(164, 114, 68, 0.42);
     }
+    /* Level select strip: item icon + count only (names never fit beside the gem pill). */
+    .resource-strip .hint-btn-label span { display: none; }
+    .resource-strip .hint-stock-chip { justify-content: center; gap: 8px; }
     .hint-stock-chip {
       display: flex;
       align-items: center;
@@ -400,10 +485,18 @@
     .stage-progress progress::-webkit-progress-bar { background: #504033; border-radius: 4px; }
     .stage-progress progress::-webkit-progress-value { background: #d7b272; border-radius: 4px; }
     .stage-progress progress::-moz-progress-bar { background: #d7b272; border-radius: 4px; }
-    #stageScene .chapter-tab { min-height: 40px; font-size: 12px; line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
+    #stageScene .chapter-tab { min-height: 42px; font-size: 14px; line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
     .lv-card { background: #3d3026; border-color: #775c46; cursor: pointer; }
     .lv-card.cleared { background: #344127; border-color: #7ca355; }
     .lv-card.current { box-shadow: inset 0 0 0 1px #f3c97d; border-color: #f3c97d; }
+    .lv-card.locked { opacity: 0.5; cursor: default; }
+    .lv-card.locked:hover { transform: none; border-color: #775c46; }
+    .tut-level-grid { padding: 8px; }
+    .tut-ch-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tut-ch-icon { width: 40px; height: 40px; flex: none; border-radius: 9px; object-fit: cover; border: 1px solid rgba(243, 201, 125, 0.45); }
+    .inf-pack-item.locked .tut-ch-icon { filter: grayscale(1) brightness(0.6); border-color: rgba(150, 172, 196, 0.25); }
+    .unlock-price { display: inline-flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
+    #btnUnlockConfirm { padding-inline: 10px; gap: 8px; white-space: nowrap; }
     .clear-check-badge {
       display: inline-flex;
       align-items: center;
@@ -422,6 +515,31 @@
       color: transparent;
       box-shadow: none;
     }
+    /* Lists scroll by drag; the bar itself stays hidden. */
+    #stageBody, .shop-catalog { scrollbar-width: none; user-select: none; -webkit-user-select: none; }
+    #stageBody::-webkit-scrollbar, .shop-catalog::-webkit-scrollbar { display: none; }
+    .user-level-list { display: grid; gap: 8px; padding-block: 4px; }
+    .user-cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-bottom: 6px; }
+    .user-cats .chapter-tab:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+    .user-cats .chapter-tab { min-height: 38px; font-size: 13px; line-height: 1.12; overflow-wrap: anywhere; }
+    .heart-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .heart-pips { color: #ff6b6b; font-size: 20px; line-height: 1; letter-spacing: 3px; }
+    #heartTimer { font-size: 12px; font-weight: 800; color: #fde68a; }
+    #heartOverlay .unlock-price { font-size: 15px; }
+    #btnHeartConfirm { padding-inline: 10px; gap: 8px; white-space: nowrap; }
+    #btnHeartConfirm .heart-cost { color: #b3261e; }
+    .user-lv-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 52px; padding: 10px 13px; border-radius: 12px; border-width: 1.5px; border-style: solid;
+      font-weight: 800; color: #fff6e5; text-align: start; overflow-wrap: anywhere;
+    }
+    .user-lv-card span:last-child { color: #ffab97; flex: none; }
+    .user-lv-card > span:first-child { flex: 1; }
+    .result-badge { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .result-badge.cleared { background: #14532d; color: #bbf7d0; }
+    .result-badge.gaveUp { background: #00000059; color: #fca5a5; }
+    .user-level-list .wood-btn { min-height: 44px; font-size: 14px; font-weight: 800; }
+    .user-level-list textarea { width: 100%; border-radius: 10px; padding: 8px 10px; background: #1b130d; color: #fff6e5; border: 1px solid #7a5c44; font-size: 13px; }
     .inf-acc-list {
       display: grid;
       gap: 9px;
@@ -439,7 +557,7 @@
     .inf-diff-btn {
       width: 100%;
       padding: 12px 13px;
-      background: linear-gradient(180deg, #473425, #34251a);
+      background: linear-gradient(180deg, #7b5631, #5b3f24);
       color: #fff6e5;
       display: flex;
       align-items: center;
@@ -456,12 +574,12 @@
       min-width: 0;
     }
     .inf-diff-title {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
       color: #fff6e5;
     }
     .inf-diff-rule {
-      font-size: 11px;
+      font-size: 12px;
       color: rgba(254, 243, 199, 0.72);
     }
     .inf-diff-right {
@@ -493,25 +611,16 @@
     }
     .inf-pack-list {
       display: grid;
-      gap: 7px;
-      padding: 9px;
-      border-top: 1px solid rgba(154, 110, 72, 0.35);
-      background: rgba(22, 15, 10, 0.55);
+      background: #1a1f25;
     }
-    .inf-pack-item {
-      border-radius: 10px;
-      background: rgba(45, 33, 23, 0.85);
-      border: 1px solid rgba(150, 108, 72, 0.52);
-      overflow: hidden;
-    }
-    .inf-pack-item.open {
-      border-color: rgba(243, 201, 125, 0.78);
-    }
+    /* Sub items are flat steel rows inside the brass group, not boxes in boxes. */
+    .inf-pack-item { border-top: 1px solid rgba(150, 172, 196, 0.22); }
+    .inf-pack-item.open > .inf-pack-btn { background: #3a4857; }
     .inf-pack-btn {
       width: 100%;
-      padding: 9px 11px;
-      background: rgba(66, 47, 32, 0.72);
-      color: #fff3dd;
+      padding: 9px 13px;
+      background: #2a333d;
+      color: #e9f0f8;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -523,13 +632,13 @@
     .inf-pack-name {
       font-size: 13px;
       font-weight: 800;
-      color: #fff4df;
+      color: #e9f0f8;
       display: block;
     }
     .inf-pack-range {
       font-size: 11px;
       font-weight: 700;
-      color: #d8b891;
+      color: #a3b4c6;
       font-variant-numeric: tabular-nums;
     }
     .inf-level-grid {
@@ -537,8 +646,7 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
       padding: 9px;
-      border-top: 1px solid rgba(145, 104, 68, 0.3);
-      background: rgba(19, 13, 8, 0.6);
+      background: #14181d;
     }
     .inf-lv-tile {
       position: relative;
@@ -557,6 +665,18 @@
       cursor: pointer;
       transition: transform 0.08s ease, filter 0.12s ease;
     }
+    .lv-card { position: relative; }
+    .reward-pill {
+      position: absolute; right: 6px; bottom: 6px;
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 1px 5px 1px 3px; border-radius: 999px;
+      background: rgba(12, 40, 60, 0.9); border: 1px solid rgba(125, 211, 252, 0.55);
+      color: #e0f2fe; font-size: 11px; font-weight: 800; line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .inf-lv-tile .reward-pill { right: -5px; bottom: auto; top: -7px; z-index: 1; padding: 0 4px 0 2px; font-size: 10px; }
+    .inf-lv-tile .reward-pill .gem-icon { width: 10px !important; height: 10px !important; }
+    .lv-card.locked .reward-pill { opacity: 0.85; }
     .inf-lv-tile:hover { filter: brightness(1.12); }
     .inf-lv-tile:active { transform: translateY(1px); }
     .inf-lv-tile.cleared {
@@ -588,17 +708,8 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .inf-pack-item.locked {
-      background: rgba(29, 22, 17, 0.88);
-      border-color: rgba(118, 89, 64, 0.48);
-    }
-    .inf-pack-item.locked .inf-pack-btn {
-      background: rgba(46, 34, 24, 0.72);
-      color: #dfd0bc;
-    }
-    .inf-pack-item.locked .inf-pack-name {
-      color: #e6d6bf;
-    }
+    .inf-pack-item.locked .inf-pack-btn { background: #1f252c; color: #9aa7b5; }
+    .inf-pack-item.locked .inf-pack-name { color: #9aa7b5; }
     .inf-pack-title-row {
       display: flex;
       align-items: center;
@@ -632,10 +743,6 @@
     }
     #stageScene {
       position: relative;
-    }
-    #shopScene {
-      max-height: min(90svh, 760px);
-      overflow: hidden;
     }
     .shop-stock-bar {
       display: grid;
@@ -874,7 +981,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 4px;
-      height: 44px;
+      height: 50px;
       flex: none;
       padding: 1px 8px;
       background: #221a14;
@@ -915,6 +1022,32 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .hint-slot { position: relative; flex: 1 1 0; min-width: 0; display: flex; }
+    .hint-slot > .hint-btn { flex: 1 1 auto; }
+    .hint-help {
+      position: absolute; top: -5px; right: -5px; z-index: 2;
+      width: 20px; height: 20px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 12px; font-weight: 900; line-height: 1;
+      color: #2b1505; background: #f3c97d; border: 1.5px solid #fff1cf;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+    .hint-help::before { content: ""; position: absolute; inset: -10px; } /* 40px touch area */
+    .hint-help[aria-expanded="true"] { background: #fff1cf; }
+    .hint-bubble {
+      position: absolute; top: calc(100% + 8px); z-index: 30;
+      width: min(240px, calc(100% - 12px));
+      padding: 9px 11px; border-radius: 11px;
+      background: #fff6e5; color: #2b1505; border: 1.5px solid #d7a86c;
+      font-size: 12px; font-weight: 700; line-height: 1.4;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+    .hint-bubble::before {
+      content: ""; position: absolute; top: -7px; left: var(--tail, 20px);
+      width: 12px; height: 12px; background: inherit;
+      border-left: inherit; border-top: inherit; transform: rotate(45deg);
+    }
+    .hint-btn:disabled { opacity: 0.4; filter: grayscale(0.8); cursor: default; }
     .hint-btn.active {
       background: linear-gradient(180deg, #74511a, #4d330e);
       border-color: #fde047;
@@ -922,36 +1055,23 @@
       box-shadow: 0 0 0 1.5px rgba(253, 224, 71, 0.55);
     }
     #gameCanvas.hint-picking { cursor: crosshair; }
-    .clear-done-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 3px 12px;
-      border-radius: 999px;
-      background: rgba(34, 68, 36, 0.72);
-      border: 1px solid rgba(134, 239, 172, 0.55);
-      color: #bbf7d0;
-      font-size: 12px;
-      font-weight: 800;
-    }
     .clear-actions {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
       gap: 7px;
       padding-top: 4px;
     }
     .clear-actions button {
-      height: 44px;
+      height: 48px;
       padding: 0 6px;
-      border-radius: 11px;
-      font-size: 13px;
+      border-radius: 12px;
+      font-size: 15px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    #btnOptions, #btnUndo, #btnReset { width: 38px; height: 38px; padding: 0; justify-content: center; }
+    #btnOptions, #btnUndo, #btnReset, #btnBackLevel { width: 44px; height: 44px; padding: 0; justify-content: center; }
     #bulbRack { gap: 2px; }
     #statusText, #stageProgress { font-variant-numeric: tabular-nums; white-space: nowrap; }
     #statusBadge { max-inline-size: 64px; }
@@ -965,16 +1085,28 @@
     }
     @media (max-height: 730px) and (max-width: 520px) {
       body { padding-block: 4px; }
-      .workshop-shell { width: min(100%, clamp(270px, calc((100svh - 158px) * 380 / 614), 430px)); }
+      :root {
+        --chrome-h: 142px; /* header 50 + bulb bar 40 + hint bar 50 + shell border 2 */
+        --shell-w: min(100vw - 16px, clamp(270px, calc((100svh - 158px) * 380 / 614), 430px));
+      }
       .workshop-shell > header { height: 50px; padding-block: 4px; }
       .bulb-rack-bar { height: 40px; padding-inline: 4px; }
       .hint-toolbar { height: 50px; padding: 4px 5px; }
+      #btnOptions, #btnUndo, #btnReset, #btnBackLevel { width: 38px; height: 38px; }
       .hint-btn { height: 42px; }
       .hint-icon-lg { width: 32px; height: 32px; }
       #bulbRack .bulb-socket { width: 17px; }
       #statusBadge { padding-inline: 5px; }
     }
     @media (max-height: 630px) { .home-actions { margin-top: 64px; } }
+    /* Narrow shells cannot fit the hint names: icon + count only (name stays in aria-label). */
+    @media (max-width: 420px) {
+      .hint-toolbar .hint-btn-label span { display: none; }
+      .hint-toolbar .hint-btn { justify-content: center; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
   <link rel="stylesheet" href="assets/editor.css">
 </head>
@@ -982,7 +1114,7 @@
 
   <section id="homeScene" class="entry-scene" aria-labelledby="homeTitle">
     <div class="home-top-bar">
-      <div class="gem-pill" aria-label="보석">
+      <div class="gem-pill" data-label="gems" aria-label="보석">
         <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
           <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
           <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
@@ -998,7 +1130,7 @@
       <img src="assets/gearix-title.webp" width="960" height="378" alt="Gearix: Fix &amp; Spin Puzzle">
     </h1>
     <div class="home-actions">
-      <button id="startGame" class="wood-btn">작업 시작</button>
+      <button id="startGame" class="wood-btn start-cta"><span id="startLabel"></span><span id="startChip" class="start-chip" dir="ltr"></span></button>
       <div class="home-secondary">
         <button id="selectLevel" class="wood-btn-dark" data-i18n="levels">레벨 선택</button>
         <button id="homeWorkshop" class="wood-btn-dark" data-i18n="workshop">레벨 공방</button>
@@ -1026,7 +1158,7 @@
     </header>
 
     <div class="resource-strip">
-      <div class="gem-pill" aria-label="보석">
+      <div class="gem-pill" data-label="gems" aria-label="보석">
         <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
           <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
           <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
@@ -1035,14 +1167,14 @@
       </div>
       <div class="hint-stock-chip">
         <span class="hint-btn-label">
-          <img class="hint-icon-md" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+          <img class="hint-icon-md" src="assets/hint-fake-pin.jpg" alt="" aria-hidden="true">
           <span data-i18n="hintFakePin">가짜 핀 지우기</span>
         </span>
         <span class="hint-count-badge" data-hint-count="fakePin">2</span>
       </div>
       <div class="hint-stock-chip">
         <span class="hint-btn-label">
-          <img class="hint-icon-md" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+          <img class="hint-icon-md" src="assets/hint-gear-reveal.jpg" alt="" aria-hidden="true">
           <span data-i18n="hintGear">기어 표시하기</span>
         </span>
         <span class="hint-count-badge" data-hint-count="gearReveal">2</span>
@@ -1055,19 +1187,30 @@
       <progress id="stageProgressBar" data-label="repaired" value="0" max="24" aria-label="수리 완료"></progress>
     </div>
 
-    <!-- Chapter Tabs -->
-    <div id="chapterTabs" class="grid grid-cols-5 gap-1">
-      <button data-ch="Plane" class="chapter-tab active px-1 h-9 rounded-lg text-[11px] font-semibold truncate">대패</button>
-      <button data-ch="Hammer" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">망치</button>
-      <button data-ch="Saw" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">톱</button>
-      <button data-ch="Spanner" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">렌치</button>
-      <button data-ch="Infinite" class="chapter-tab px-1 h-9 rounded-lg text-[11px] font-semibold truncate">무한</button>
+    <!-- Level Grid or Infinite Panel -->
+    <div id="heartBar" class="heart-bar" hidden>
+      <span id="heartPips" class="heart-pips" role="img"></span>
+      <span id="heartTimer" dir="ltr"></span>
     </div>
 
-    <!-- Level Grid or Infinite Panel -->
-    <div id="stageBody" class="overflow-y-auto flex-1 pr-0.5"></div>
+    <div id="stageTabs" class="grid grid-cols-2 gap-2" role="tablist">
+      <button type="button" class="chapter-tab rounded-lg" role="tab" data-stage-tab="official" data-i18n="officialLevels">정규 레벨</button>
+      <button type="button" class="chapter-tab rounded-lg" role="tab" data-stage-tab="user" data-i18n="userLevels">사용자 레벨</button>
+    </div>
+    <div id="stageBody" class="overflow-y-auto flex-1"></div>
 
     <!-- Unlock Infinite Pack Confirmation Popup -->
+    <div id="heartOverlay" class="hidden absolute inset-0 modal-backdrop z-40 flex items-center justify-center p-5 rounded-2xl" role="dialog" aria-modal="true" aria-labelledby="heartHeading">
+      <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-3">
+        <h3 id="heartHeading" class="text-xl font-extrabold text-[#fff7e6]" dir="auto"></h3>
+        <p id="heartError" class="unlock-pack-error" role="status"></p>
+        <div class="flex items-center gap-2 pt-1">
+          <button id="btnHeartCancel" type="button" data-i18n="cancel" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">취소</button>
+          <button id="btnHeartConfirm" type="button" class="wood-btn flex-[1.5] h-11 rounded-xl text-sm font-extrabold inline-flex items-center justify-center"></button>
+        </div>
+      </div>
+    </div>
+
     <div id="unlockPackOverlay" class="hidden absolute inset-0 modal-backdrop z-40 flex items-center justify-center p-5 rounded-2xl" role="dialog" aria-modal="true" aria-labelledby="unlockPackHeading">
       <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-3">
         <h3 id="unlockPackHeading" class="text-xl font-extrabold text-[#fff7e6]" data-i18n="unlockPackTitle">패키지 잠금 해제</h3>
@@ -1075,12 +1218,13 @@
         <p id="unlockPackError" class="unlock-pack-error" role="status"></p>
         <div class="flex items-center gap-2 pt-1">
           <button id="btnUnlockCancel" type="button" data-i18n="cancel" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">취소</button>
-          <button id="btnUnlockConfirm" type="button" class="wood-btn flex-[1.3] h-11 rounded-xl text-sm font-extrabold inline-flex items-center justify-center gap-1.5">
-            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
-            <span>5</span>
-            <span>·</span>
+          <button id="btnUnlockConfirm" type="button" class="wood-btn flex-[1.5] h-11 rounded-xl text-sm font-extrabold inline-flex items-center justify-center">
+            <span class="unlock-price" dir="ltr">
+              <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span>5</span>
+            </span>
             <span data-i18n="unlockPackBtn">잠금 해제</span>
           </button>
         </div>
@@ -1093,7 +1237,7 @@
     <header class="scene-header">
       <h2 id="shopHeading" class="stage-heading" data-i18n="hintShop">힌트 상점</h2>
       <div class="scene-header-actions">
-        <div class="gem-pill" aria-label="보석">
+        <div class="gem-pill" data-label="gems" aria-label="보석">
           <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
             <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
             <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
@@ -1107,14 +1251,14 @@
     <div class="shop-stock-bar">
       <div class="hint-stock-chip">
         <span class="hint-btn-label">
-          <img class="hint-icon-md" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+          <img class="hint-icon-md" src="assets/hint-fake-pin.jpg" alt="" aria-hidden="true">
           <span data-i18n="hintFakePin">가짜 핀 지우기</span>
         </span>
         <span class="hint-count-badge" data-hint-count="fakePin">2</span>
       </div>
       <div class="hint-stock-chip">
         <span class="hint-btn-label">
-          <img class="hint-icon-md" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+          <img class="hint-icon-md" src="assets/hint-gear-reveal.jpg" alt="" aria-hidden="true">
           <span data-i18n="hintGear">기어 표시하기</span>
         </span>
         <span class="hint-count-badge" data-hint-count="gearReveal">2</span>
@@ -1131,7 +1275,7 @@
         <article class="shop-pack-card featured">
           <div class="shop-pack-row">
             <div class="shop-pack-thumb" aria-hidden="true">
-              <img src="assets/shop-toolbox-pack.webp" width="320" height="320" alt="">
+              <img src="assets/shop-toolbox-pack.jpg" width="320" height="320" alt="">
             </div>
             <div class="shop-pack-info">
               <div class="shop-pack-header">
@@ -1140,12 +1284,12 @@
               </div>
               <div class="shop-contents">
                 <span class="shop-item-pill">
-                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.jpg" alt="" aria-hidden="true">
                   <span data-i18n="hintGear">기어 표시하기</span>
                   <span>×10</span>
                 </span>
                 <span class="shop-item-pill">
-                  <img class="hint-icon-sm" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+                  <img class="hint-icon-sm" src="assets/hint-fake-pin.jpg" alt="" aria-hidden="true">
                   <span data-i18n="hintFakePin">가짜 핀 지우기</span>
                   <span>×10</span>
                 </span>
@@ -1165,7 +1309,7 @@
         <article class="shop-pack-card">
           <div class="shop-pack-row">
             <div class="shop-pack-thumb" aria-hidden="true">
-              <img src="assets/shop-bulb-pack.webp" width="320" height="320" alt="">
+              <img src="assets/shop-bulb-pack.jpg" width="320" height="320" alt="">
             </div>
             <div class="shop-pack-info">
               <div class="shop-pack-header">
@@ -1173,12 +1317,12 @@
               </div>
               <div class="shop-contents">
                 <span class="shop-item-pill">
-                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.jpg" alt="" aria-hidden="true">
                   <span data-i18n="hintGear">기어 표시하기</span>
-                  <span>×7</span>
+                  <span>×8</span>
                 </span>
                 <span class="shop-item-pill">
-                  <img class="hint-icon-sm" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+                  <img class="hint-icon-sm" src="assets/hint-fake-pin.jpg" alt="" aria-hidden="true">
                   <span data-i18n="hintFakePin">가짜 핀 지우기</span>
                   <span>×5</span>
                 </span>
@@ -1198,20 +1342,20 @@
         <article class="shop-pack-card">
           <div class="shop-pack-row">
             <div class="shop-pack-thumb" aria-hidden="true">
-              <img src="assets/shop-eraser-pack.webp" width="320" height="320" alt="">
+              <img src="assets/shop-eraser-pack.jpg" width="320" height="320" alt="">
             </div>
             <div class="shop-pack-info">
               <div class="shop-pack-header">
-                <h4 class="shop-card-title" data-i18n="eraserPack">지우개 패키지</h4>
+                <h4 class="shop-card-title" data-i18n="eraserPack">빠루 패키지</h4>
               </div>
               <div class="shop-contents">
                 <span class="shop-item-pill">
-                  <img class="hint-icon-sm" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+                  <img class="hint-icon-sm" src="assets/hint-fake-pin.jpg" alt="" aria-hidden="true">
                   <span data-i18n="hintFakePin">가짜 핀 지우기</span>
                   <span>×7</span>
                 </span>
                 <span class="shop-item-pill">
-                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+                  <img class="hint-icon-sm" src="assets/hint-gear-reveal.jpg" alt="" aria-hidden="true">
                   <span data-i18n="hintGear">기어 표시하기</span>
                   <span>×3</span>
                 </span>
@@ -1235,11 +1379,11 @@
         <div class="shop-bundle-grid">
           <article class="shop-bundle-card">
             <div class="shop-bundle-thumb" aria-hidden="true">
-              <img src="assets/shop-eraser-bundle.webp" width="320" height="320" alt="">
+              <img src="assets/shop-eraser-bundle.jpg" width="320" height="320" alt="">
             </div>
-            <h4 class="shop-bundle-title" data-i18n="eraserBundle">지우개 번들</h4>
+            <h4 class="shop-bundle-title" data-i18n="eraserBundle">빠루 번들</h4>
             <span class="shop-item-pill">
-              <img class="hint-icon-sm" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
+              <img class="hint-icon-sm" src="assets/hint-fake-pin.jpg" alt="" aria-hidden="true">
               <span>×6</span>
             </span>
             <button type="button" data-buy-product="eraserBundle" class="wood-btn shop-buy-btn">
@@ -1254,11 +1398,11 @@
 
           <article class="shop-bundle-card">
             <div class="shop-bundle-thumb" aria-hidden="true">
-              <img src="assets/shop-bulb-bundle.webp" width="320" height="320" alt="">
+              <img src="assets/shop-bulb-bundle.jpg" width="320" height="320" alt="">
             </div>
             <h4 class="shop-bundle-title" data-i18n="bulbBundle">전구 번들</h4>
             <span class="shop-item-pill">
-              <img class="hint-icon-sm" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
+              <img class="hint-icon-sm" src="assets/hint-gear-reveal.jpg" alt="" aria-hidden="true">
               <span>×7</span>
             </span>
             <button type="button" data-buy-product="bulbBundle" class="wood-btn shop-buy-btn">
@@ -1280,7 +1424,7 @@
         <div class="shop-card">
           <div class="shop-card-top">
             <div class="shop-item-icon" aria-hidden="true">
-              <img src="assets/hint-fake-pin.webp" width="256" height="256" alt="">
+              <img src="assets/hint-fake-pin.jpg" width="256" height="256" alt="">
             </div>
             <div class="shop-card-meta">
               <div class="shop-card-title-row">
@@ -1303,7 +1447,7 @@
         <div class="shop-card">
           <div class="shop-card-top">
             <div class="shop-item-icon" aria-hidden="true">
-              <img src="assets/hint-gear-reveal.webp" width="256" height="256" alt="">
+              <img src="assets/hint-gear-reveal.jpg" width="256" height="256" alt="">
             </div>
             <div class="shop-card-meta">
               <div class="shop-card-title-row">
@@ -1331,7 +1475,7 @@
 
     <!-- Top Wooden HUD Bar -->
     <header class="wood-bar px-2 py-1.5 flex items-center justify-between gap-2 relative z-10">
-      <button id="btnBackLevel" type="button" data-label="back" class="wood-btn w-10 h-10 rounded-xl flex items-center justify-center shrink-0" title="돌아가기" aria-label="돌아가기">
+      <button id="btnBackLevel" type="button" data-label="back" class="wood-btn rounded-xl flex items-center justify-center shrink-0" aria-label="돌아가기">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"/>
         </svg>
@@ -1360,12 +1504,12 @@
       </div>
       <div id="bulbRack" class="flex items-center justify-center gap-2 min-h-[36px]" aria-hidden="true"></div>
       <div class="flex items-center gap-1 shrink-0">
-        <button id="btnReset" data-label="reset" class="wood-btn-dark rounded-lg flex items-center justify-center" title="다시 배치 (R)" aria-label="리셋">
+        <button id="btnReset" data-label="reset" class="wood-btn-dark rounded-lg flex items-center justify-center" aria-label="다시 배치">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/>
           </svg>
         </button>
-        <button id="btnUndo" data-label="undo" class="wood-btn-dark rounded-lg text-xs font-bold flex items-center justify-center" title="실행 취소 (Z)" aria-label="되돌리기">
+        <button id="btnUndo" data-label="undo" class="wood-btn-dark rounded-lg text-xs font-bold flex items-center justify-center" aria-label="되돌리기">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
         </button>
       </div>
@@ -1373,27 +1517,33 @@
 
     <!-- Hint & Gem Bar -->
     <div class="hint-toolbar relative z-10">
-      <button id="btnHintFakePin" type="button" class="wood-btn-dark hint-btn" data-label="hintFakePin">
-        <span class="hint-btn-label">
-          <img class="hint-icon-lg" src="assets/hint-fake-pin.webp" alt="" aria-hidden="true">
-          <span data-i18n="hintFakePin">가짜 핀 지우기</span>
-        </span>
-        <span class="hint-count-badge" data-hint-count="fakePin">2</span>
-      </button>
-      <button id="btnHintGear" type="button" class="wood-btn-dark hint-btn" data-label="hintGear" aria-pressed="false">
-        <span class="hint-btn-label">
-          <img class="hint-icon-lg" src="assets/hint-gear-reveal.webp" alt="" aria-hidden="true">
-          <span data-i18n="hintGear">기어 표시하기</span>
-        </span>
-        <span class="hint-count-badge" data-hint-count="gearReveal">2</span>
-      </button>
-      <button id="btnOpenShopInGame" type="button" class="gem-pill gem-pill-btn shrink-0" data-label="hintShop" title="힌트 상점">
+      <span class="hint-slot">
+        <button id="btnHintFakePin" type="button" class="wood-btn-dark hint-btn" data-label="hintFakePin">
+          <span class="hint-btn-label">
+            <img class="hint-icon-lg" src="assets/hint-fake-pin.jpg" alt="" aria-hidden="true">
+            <span data-i18n="hintFakePin">가짜 핀 지우기</span>
+          </span>
+          <span class="hint-count-badge" data-hint-count="fakePin">2</span>
+        </button>
+        <button type="button" class="hint-help" data-hint-help="hintFakePinDesc" data-label="hintFakePin" aria-expanded="false">?</button>
+      </span>
+      <span class="hint-slot">
+        <button id="btnHintGear" type="button" class="wood-btn-dark hint-btn" data-label="hintGear" aria-pressed="false">
+          <span class="hint-btn-label">
+            <img class="hint-icon-lg" src="assets/hint-gear-reveal.jpg" alt="" aria-hidden="true">
+            <span data-i18n="hintGear">기어 표시하기</span>
+          </span>
+          <span class="hint-count-badge" data-hint-count="gearReveal">2</span>
+        </button>
+        <button type="button" class="hint-help" data-hint-help="hintGearDesc" data-label="hintGear" aria-expanded="false">?</button>
+      </span>
+      <p id="hintBubble" class="hint-bubble" role="status" hidden></p>
+      <button id="btnOpenShopInGame" type="button" class="gem-pill gem-pill-btn shrink-0" data-label="hintShop">
         <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
           <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
           <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
         </svg>
         <span data-gem-count>10</span>
-        <span aria-hidden="true" style="color:#7dd3fc" class="font-extrabold">+</span>
       </button>
     </div>
 
@@ -1406,31 +1556,38 @@
 
       <!-- Clear Celebration Overlay -->
       <div id="clearOverlay" class="hidden absolute inset-0 modal-backdrop z-30 flex items-center justify-center p-5">
-        <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-4">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 text-[#2b1505] shadow-[0_0_24px_rgba(251,191,36,0.7)] mx-auto">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
+        <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-4 clear-stagger">
+          <div class="clear-emblem" aria-hidden="true">
+            <div class="emblem-core">
+              <img src="assets/clear-emblem.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<svg width=52 height=52 viewBox=&quot;0 0 24 24&quot; fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round><polyline points=&quot;20 6 9 17 4 12&quot;/></svg>'}))">
+            </div>
+          </div>
+          <div class="space-y-1">
+            <h2 class="clear-headline" data-i18n="repaired"></h2>
+            <div id="clearTitle" class="clear-sub"></div>
+          </div>
+          <div class="clear-stats">
+            <span class="clear-stat" data-label="moves">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5m0-1a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4 15.5a1.5 1.5 0 0 1 2.3-2L9 16"/></svg>
+              <span id="clearMoves" dir="ltr">1</span>
+            </span>
+            <span class="clear-stat" data-label="time">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+              <span id="clearTime" dir="ltr">0:05</span>
+            </span>
+          </div>
+          <div id="clearGems" class="gem-pill" data-label="gems" hidden>
+            <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
+              <polyline points="3 9 12 12 21 9" stroke="#bae6fd" stroke-width="1.2"/>
             </svg>
+            <span id="clearGemText" dir="ltr">+1</span>
           </div>
-          <div class="space-y-1.5">
-            <h2 id="clearTitle" class="text-xl font-extrabold text-[#fff7e6]">01 · 첫 번째 맞물림</h2>
-            <div class="clear-done-pill" data-i18n="repaired">수리 완료</div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-xs bg-black/25 rounded-xl p-2.5 border border-amber-700/35">
-            <div>
-              <div class="text-amber-200/70" data-i18n="moves">배치 횟수</div>
-              <div id="clearMoves" class="font-bold text-sm text-amber-100 mt-0.5">1회</div>
-            </div>
-            <div>
-              <div class="text-amber-200/70" data-i18n="time">소요 시간</div>
-              <div id="clearTime" dir="ltr" class="font-bold text-sm text-amber-100 mt-0.5">0:05</div>
-            </div>
-          </div>
-          <button id="levelHeart" hidden class="wood-btn-dark heart-button rounded-lg" type="button" aria-pressed="false" data-label="heart">♡</button>
+          <div id="clearReact" class="react-bar" hidden></div>
           <div class="clear-actions">
             <button id="btnClearReplay" type="button" data-i18n="replay" class="wood-btn-dark">다시 하기</button>
             <button id="btnClearNext" type="button" data-i18n="next" class="wood-btn">다음</button>
-            <button id="btnClearHome" type="button" data-i18n="home" class="wood-btn-dark">메인</button>
+            <button id="btnClearLevels" type="button" data-i18n="levelShort" class="wood-btn-dark">레벨</button>
           </div>
         </div>
       </div>
@@ -1440,9 +1597,10 @@
         <div class="modal-panel pop-in w-full max-w-[310px] rounded-2xl p-5 text-center space-y-4">
           <h2 id="leaveTitle" class="text-xl font-extrabold text-[#fff7e6]" data-i18n="giveUpLeave">포기하고 나가기</h2>
           <p class="text-xs leading-snug text-amber-100/75" data-i18n="leaveConfirm">현재 진행 중인 레벨을 포기하고 나가시겠습니까?</p>
+          <div id="leaveReact" class="react-bar" hidden></div>
           <div class="flex items-center gap-2 pt-1">
-            <button id="btnLeaveCancel" type="button" data-i18n="keepPlaying" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">계속하기</button>
-            <button id="btnLeaveConfirm" type="button" data-i18n="giveUpLeave" class="wood-btn flex-1 h-11 rounded-xl text-sm font-extrabold">포기하고 나가기</button>
+            <button id="btnLeaveCancel" type="button" data-i18n="keepPlaying" class="wood-btn flex-1 h-11 rounded-xl text-sm font-extrabold">계속하기</button>
+            <button id="btnLeaveConfirm" type="button" data-i18n="giveUpLeave" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">포기하고 나가기</button>
           </div>
         </div>
       </div>
@@ -1476,8 +1634,15 @@
   <section id="editorScene" class="creator-scene editor-scene" aria-labelledby="editorTitle" hidden>
     <header class="creator-heading">
       <h2 id="editorTitle" data-i18n="edit">레벨 편집</h2>
-      <button id="exitEditor" class="wood-btn-dark rounded-lg" data-i18n="workshop">레벨 공방</button>
+      <button id="exitEditor" class="wood-btn-dark rounded-lg" data-i18n="exit">나가기</button>
     </header>
+    <dialog id="discardDialog" class="modal-panel discard-dialog rounded-2xl p-5 text-center" aria-labelledby="discardText">
+      <p id="discardText" class="text-base font-extrabold text-[#fff7e6]" data-i18n="discardEdits">저장하지 않은 편집 내용은 사라집니다</p>
+      <form method="dialog" class="flex items-center gap-2">
+        <button value="" type="submit" data-i18n="keepPlaying" class="wood-btn flex-1 h-11 rounded-xl text-sm font-extrabold">계속하기</button>
+        <button value="exit" type="submit" data-i18n="exit" class="wood-btn-dark flex-1 h-11 rounded-xl text-sm font-bold">나가기</button>
+      </form>
+    </dialog>
     <label class="editor-name">
       <span data-i18n="levelName">레벨 이름</span>
       <input id="draftTitle" type="text" maxlength="48" autocomplete="off" dir="auto">
@@ -1494,6 +1659,9 @@
       <label id="editorSizeField"><span data-i18n="size">크기</span>
         <select id="editorSize" dir="ltr"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
       </label>
+      <fieldset id="editorVarField" class="editor-var" hidden><legend data-i18n="varSizes">가변</legend>
+        <label><input type="checkbox" value="S"><span>S</span></label><label><input type="checkbox" value="M"><span>M</span></label><label><input type="checkbox" value="L"><span>L</span></label><label><input type="checkbox" value="XL"><span>XL</span></label>
+      </fieldset>
       <label id="editorDirectionField"><span data-i18n="direction">회전</span>
         <select id="editorDirection" dir="ltr"><option value="1">↻</option><option value="-1">↺</option><option id="eitherDirection" value="0">↔</option></select>
       </label>
@@ -1619,6 +1787,7 @@
         this.ctx = null;
         this.output = null;
         this.volume = 0.8;
+        this.last = -1;
       }
       init() {
         if (!this.volume) return;
@@ -1630,7 +1799,7 @@
           this.output.gain.value = this.volume;
           this.output.connect(this.ctx.destination);
         }
-        if (this.ctx && this.ctx.state === 'suspended') {
+        if (this.ctx && this.ctx.state !== 'running') {
           this.ctx.resume().catch(() => {});
         }
       }
@@ -1642,6 +1811,7 @@
         if (!this.volume) return;
         this.init();
         if (!this.ctx) return;
+        this.last = this.ctx.currentTime;
         const t0 = this.ctx.currentTime + delay;
         const osc = this.ctx.createOscillator();
         const g = this.ctx.createGain();
@@ -1656,23 +1826,34 @@
         osc.start(t0);
         osc.stop(t0 + dur + 0.02);
       }
+      // Slight pitch drift keeps the most repeated sounds from fatiguing.
+      drift() { return 0.95 + Math.random() * 0.1; }
       pick() {
-        this.tone(420, 0.06, 'triangle', 0.11, 0, 560);
+        const k = this.drift();
+        this.tone(420 * k, 0.06, 'triangle', 0.11, 0, 560 * k);
       }
       snap() {
-        this.tone(190, 0.075, 'triangle', 0.18, 0, 110);
-        this.tone(680, 0.045, 'sine', 0.09, 0.01, 480);
+        const k = this.drift();
+        this.tone(190 * k, 0.075, 'triangle', 0.18, 0, 110 * k);
+        this.tone(680 * k, 0.045, 'sine', 0.09, 0.01, 480 * k);
       }
       returnTray() {
-        this.tone(330, 0.07, 'sine', 0.10, 0, 210);
+        const k = this.drift();
+        this.tone(330 * k, 0.07, 'sine', 0.10, 0, 210 * k);
+      }
+      // Generic button tap; skipped when the button already made its own sound.
+      tap() {
+        if (this.ctx && this.ctx.currentTime - this.last < 0.06) return;
+        this.tone(880, 0.035, 'sine', 0.05, 0, 660);
       }
       reject() {
         this.tone(150, 0.11, 'sawtooth', 0.10, 0, 95);
         this.tone(120, 0.12, 'triangle', 0.11, 0.05, 85);
       }
       jam() {
-        this.tone(110, 0.09, 'sawtooth', 0.08, 0, 95);
-        this.tone(102, 0.09, 'sawtooth', 0.08, 0.10, 88);
+        // Starts after the snap and sits in phone-speaker range.
+        this.tone(220, 0.08, 'square', 0.11, 0.09, 175);
+        this.tone(196, 0.10, 'square', 0.11, 0.20, 150);
       }
       bulbOn(index = 0) {
         const notes = [523.25, 659.25, 783.99, 1046.5];
@@ -1687,8 +1868,8 @@
       win() {
         const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
         chord.forEach((f, i) => {
-          this.tone(f, 0.34, 'triangle', 0.13, i * 0.075);
-          this.tone(f * 1.5, 0.22, 'sine', 0.05, i * 0.075 + 0.02);
+          this.tone(f, 0.34, 'triangle', 0.13, 0.12 + i * 0.075);
+          this.tone(f * 1.5, 0.22, 'sine', 0.05, 0.14 + i * 0.075);
         });
       }
     }
@@ -1784,6 +1965,7 @@
             { x: p3.x, y: p3.y, fixed: { type: 'target', size: 'M' } },
           ],
           tray: ['L', 'S'],
+          preset: [{ peg: 2, size: 'S' }], // wrong gear already seated: teaches pulling it back to storage
           solution: [{ peg: 1, size: 'S' }, { peg: 2, size: 'L' }],
         }));
       }
@@ -2219,7 +2401,7 @@
             { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'S', reqDir: 1 } },
             { x: pRShort.x, y: pRShort.y },
           ],
-          tray: ['M', 'S', 'L', 'M'],
+          tray: ['M', 'S', 'L', 'M', 'XL'],
           solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'M' }, { peg: 4, size: 'S' }, { peg: 5, size: 'M' }],
         }));
       }
@@ -2231,6 +2413,7 @@
         const t1 = polar(p1, RAD.L + RAD.M, -105);
         const t2 = polar(p2, RAD.S + RAD.L, 100);
         const decoy = polar(motorA, RAD.M + RAD.M, 55);
+        const wrongWay = trilaterate(motorB, RAD.M + RAD.XL, t1, RAD.M + RAD.XL, 1);
         levels.push(centerLevel({
           id: 21, chapter: 'Spanner', title: '쌍동력 동기화',
           pegs: [
@@ -2241,8 +2424,9 @@
             { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M', reqDir: 1 } },
             { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'L', reqDir: -1 } },
             { x: decoy.x, y: decoy.y },
+            { x: wrongWay.x, y: wrongWay.y },
           ],
-          tray: ['S', 'L'],
+          tray: ['S', 'L', 'XL', 'M'],
           solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }],
         }));
       }
@@ -2255,6 +2439,7 @@
         const b1 = polar(mB, RAD.S + RAD.M, -105);
         const b2 = polar(b1, RAD.M + RAD.L, -55);
         const tB = polar(b2, RAD.L + RAD.S, -110);
+        const bridge = trilaterate(b2, RAD.L + RAD.M, tA, RAD.M + RAD.M, -1);
         levels.push(centerLevel({
           id: 22, chapter: 'Spanner', title: '독립 회로',
           pegs: [
@@ -2266,8 +2451,9 @@
             { x: b1.x, y: b1.y },
             { x: b2.x, y: b2.y },
             { x: tB.x, y: tB.y, fixed: { type: 'target', size: 'S', reqDir: -1 } },
+            { x: bridge.x, y: bridge.y },
           ],
-          tray: ['L', 'M', 'S', 'L'],
+          tray: ['L', 'M', 'S', 'L', 'M'],
           solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }, { peg: 5, size: 'M' }, { peg: 6, size: 'L' }],
         }));
       }
@@ -2281,6 +2467,8 @@
         const relay = polar(p1, RAD.XL + RAD.M, -90);
         const p4 = polar(relay, RAD.M + RAD.S, -90);
         const t3 = polar(p4, RAD.S + RAD.S, -90);
+        const crossL = trilaterate(t1, RAD.M + RAD.L, t3, RAD.S + RAD.L, -1);
+        const crossR = trilaterate(t2, RAD.M + RAD.L, t3, RAD.S + RAD.L, 1);
         levels.push(centerLevel({
           id: 23, chapter: 'Spanner', title: '시계탑 왕관',
           pegs: [
@@ -2293,15 +2481,17 @@
             { x: relay.x, y: relay.y, fixed: { type: 'fixed', size: 'M' } },
             { x: p4.x, y: p4.y },
             { x: t3.x, y: t3.y, fixed: { type: 'target', size: 'S', reqDir: 1 } },
+            { x: crossL.x, y: crossL.y },
+            { x: crossR.x, y: crossR.y },
           ],
-          tray: ['S', 'XL', 'S', 'S'],
+          tray: ['S', 'XL', 'S', 'S', 'L'],
           solution: [{ peg: 1, size: 'XL' }, { peg: 2, size: 'S' }, { peg: 4, size: 'S' }, { peg: 7, size: 'S' }],
         }));
       }
       {
         const m1 = { x: 80, y: 310 };
         const p1 = polar(m1, RAD.S + RAD.L, -65);
-        const p2 = polar(p1, RAD.L + RAD.M, 5);
+        const p2 = polar(p1, RAD.L + RAD.M + 14, 5); // gap: only motor 2 drives this side
         const p3 = polar(p2, RAD.M + RAD.S, -70);
         const p4 = polar(p2, RAD.M + RAD.L, 65);
         const m2 = polar(p4, RAD.L + RAD.S, 10);
@@ -2309,6 +2499,8 @@
         const t2 = polar(p3, RAD.S + RAD.L, -10);
         const p5 = polar(p3, RAD.S + RAD.M, -140);
         const t3 = polar(p5, RAD.M + RAD.S, -75);
+        const jamLink = trilaterate(p1, RAD.L + RAD.S, p2, RAD.M + RAD.S, 1);
+        const wrongWay = trilaterate(t2, RAD.L + RAD.M, t3, RAD.S + RAD.M, 1);
         levels.push(centerLevel({
           id: 24, chapter: 'Spanner', title: '마스터 클락워크',
           pegs: [
@@ -2322,8 +2514,10 @@
             { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'L', reqDir: 1 } },
             { x: p5.x, y: p5.y },
             { x: t3.x, y: t3.y, fixed: { type: 'target', size: 'S', reqDir: -1 } },
+            { x: jamLink.x, y: jamLink.y },
+            { x: wrongWay.x, y: wrongWay.y },
           ],
-          tray: ['M', 'L', 'S', 'L', 'M'],
+          tray: ['M', 'L', 'S', 'L', 'M', 'S'],
           solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'M' }, { peg: 3, size: 'S' }, { peg: 4, size: 'L' }, { peg: 8, size: 'M' }],
         }));
       }
@@ -2462,6 +2656,12 @@
         const simInit = evaluatePhysics(lv, {});
         const simSol = evaluatePhysics(lv, solMap);
         if (simInit.solved || !simSol.solved || simSol.anyJam || simSol.oob !== 0) continue;
+        // Every tray gear of the answer must be needed: no dead-end leaf gears.
+        if (lv.solution.some(s => {
+          const without = { ...solMap };
+          delete without[s.peg];
+          return evaluatePhysics(lv, without).solved;
+        })) continue;
 
         // Add fake pins + unused gears for Normal (2-3) and Hard (3-5)
         if (cfg.decoyMax > 0) {
@@ -2558,6 +2758,7 @@
             type: p.fixed.type,
             motorDir: p.fixed.dir || 0,
             reqDir: p.fixed.reqDir || 0,
+            variable: Boolean(p.fixed.sizes),
             dir: 0,
             omega: 0,
             phase0: 0,
@@ -2622,10 +2823,10 @@
         for (let head = 0; head < queue.length; head++) {
           const u = queue[head];
           const from = gears[u];
-          const expectedDir = -from.dir;
 
           for (const v of adj[u]) {
             const to = gears[v];
+            const expectedDir = -from.dir;
             // A tooth on one side faces a gap on the other, even at zero speed.
             const contact = Math.atan2(to.y - from.y, to.x - from.x);
             const fromTooth = from.teeth * (contact - from.phase0);
@@ -2719,7 +2920,7 @@
     const STORAGE_KEY = 'fixit_gear_puzzle_save_v1';
     const SHOP_PRODUCTS = {
       eraserPack:   { cost: 10, fakePin: 7,  gearReveal: 3  },
-      bulbPack:     { cost: 15, fakePin: 5,  gearReveal: 7  },
+      bulbPack:     { cost: 15, fakePin: 5,  gearReveal: 8  },
       toolboxPack:  { cost: 20, fakePin: 10, gearReveal: 10 },
       eraserBundle: { cost: 5,  fakePin: 6,  gearReveal: 0  },
       bulbBundle:   { cost: 10, fakePin: 0,  gearReveal: 7  },
@@ -2729,6 +2930,10 @@
     const INF_PACK_SIZE = 50;
     const INF_FREE_PACKS = 2; // First 2 packages (100 levels) free per difficulty
     const INF_PACK_UNLOCK_COST = 5;
+    // Gem faucet (first clears only, so replays cannot be farmed).
+    // Gems on first clear only: last level of each tutorial chapter, every 10th infinite level.
+    const tutorialGemReward = id => (id % 6 === 0 ? 2 : 0);
+    const infiniteGemReward = num => (num % 10 === 0 ? 1 : 0);
     const INF_DIFFICULTIES = [
       { id: 'easy',   gears: 3, bulbs: 2, rule: 'S–L',        packKeys: ['infEasy1', 'infEasy2', 'infEasy3', 'infEasy4'] },
       { id: 'normal', gears: 4, bulbs: 2, rule: 'XL · +2~3',  packKeys: ['infNormal1', 'infNormal2', 'infNormal3', 'infNormal4'] },
@@ -2742,18 +2947,22 @@
       gems: 10,
       hints: { fakePin: 2, gearReveal: 2 },
       levelHints: {},
+      energy: { count: 3, at: 0 },
     };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         saveData = Object.assign(saveData, parsed);
-        if (!Number.isFinite(saveData.gems) || saveData.gems < 0) saveData.gems = 10;
+        if (!Number.isFinite(saveData.gems) || saveData.gems < 0) saveData.gems = 0;
         else saveData.gems = Math.floor(saveData.gems);
         saveData.hints = {
           fakePin: Number.isFinite(parsed?.hints?.fakePin) && parsed.hints.fakePin >= 0 ? Math.floor(parsed.hints.fakePin) : 2,
           gearReveal: Number.isFinite(parsed?.hints?.gearReveal) && parsed.hints.gearReveal >= 0 ? Math.floor(parsed.hints.gearReveal) : 2,
         };
+        const energy = parsed?.energy;
+        saveData.energy = Number.isInteger(energy?.count) && energy.count >= 0 && energy.count <= 3 && Number.isFinite(energy.at)
+          ? { count: energy.count, at: energy.at } : { count: 3, at: 0 };
         if (!saveData.levelHints || typeof saveData.levelHints !== 'object' || Array.isArray(saveData.levelHints)) {
           saveData.levelHints = {};
         }
@@ -2779,9 +2988,12 @@
     }
 
     function infinitePackTitle(diff, packIdx) {
-      const meta = INF_DIFFICULTIES.find(d => d.id === diff);
-      if (meta && packIdx < meta.packKeys.length) return tr(meta.packKeys[packIdx]);
-      return tr('infPackExtra', { n: packIdx + 1 });
+      return tr('packN', { n: packIdx + 1 });
+    }
+
+    // Tutorial levels open in order: a level is playable once the one before it is cleared.
+    function isTutorialUnlocked(id) {
+      return id <= 1 || Boolean(saveData.cleared[id - 1] || saveData.cleared[id]);
     }
 
     function levelHintKey(level) {
@@ -2916,9 +3128,9 @@
     let revealedGears = new Map();    // pegIdx -> size revealed by Show Gear hint
     let activeHintMode = null;        // null | 'gearReveal'
     let selectedItemId = null; // For tap-to-place convenience
-    let hasInteractedLv1 = false;
 
     // Drag & Juice state
+    let lastInputAt = performance.now(); // idle cue timing for variable gear buttons
     let drag = null;          // { itemId, size, fromPeg, x, y, pointerId, hoverPeg, valid, conflicts }
     let scrollTouch = null;
     let rejectFlash = null;   // { x, y, r, conflicts, ttl }
@@ -2926,6 +3138,8 @@
     let toastTimeout = null;
     let shopStatusTimeout = null;
     let prevLitCount = 0;
+    let prevLitKeys = new Set();
+    let lastGemReward = 0;
     let prevJam = false;
 
     let logicalHeight = LOGICAL_H;
@@ -2948,6 +3162,100 @@
     const clearTime = document.getElementById('clearTime');
     const stageScene = document.getElementById('stageScene');
     const stageBody = document.getElementById('stageBody');
+    const stageTabs = document.getElementById('stageTabs');
+    let stageTab = 'official';
+    let userCat = 'new';
+    const USER_CATS = { new: 'userNew', hot: 'userHot', popular: 'userPopular', hearts: 'userHearts', random: 'userRandom', played: 'userPlayed', code: 'userCode' };
+    // User-level hearts: 3 max, one per level entry, one back per hour, 1 gem refills all at zero.
+    const HEART_MAX = 3, HEART_REGEN_MS = 3600e3, HEART_REFILL_COST = 1;
+    const heartBar = document.getElementById('heartBar');
+    const heartOverlay = document.getElementById('heartOverlay');
+    const btnHeartConfirm = document.getElementById('btnHeartConfirm');
+    let pendingHeartStart = null;
+    function syncHearts(now = Date.now()) {
+      const e = saveData.energy;
+      if (e.at > now) e.at = now; // device clock moved back
+      while (e.count < HEART_MAX && now - e.at >= HEART_REGEN_MS) { e.count++; e.at += HEART_REGEN_MS; }
+      return e;
+    }
+    function renderHearts() {
+      if (heartBar.hidden) return;
+      const e = syncHearts();
+      document.getElementById('heartPips').textContent = '♥'.repeat(e.count) + '♡'.repeat(HEART_MAX - e.count);
+      document.getElementById('heartPips').setAttribute('aria-label', `♥ ${e.count} / ${HEART_MAX}`);
+      const left = Math.max(0, Math.ceil((HEART_REGEN_MS - (Date.now() - e.at)) / 1000));
+      document.getElementById('heartTimer').textContent = e.count >= HEART_MAX ? ''
+        : `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      if (!heartOverlay.classList.contains('hidden')) renderHeartConfirm();
+    }
+    setInterval(renderHearts, 1000);
+    function renderHeartConfirm() {
+      const e = syncHearts();
+      const refill = e.count === 0;
+      const broke = refill && saveData.gems < HEART_REFILL_COST;
+      document.getElementById('heartError').textContent = broke ? tr('notEnoughGems') : '';
+      btnHeartConfirm.disabled = broke;
+      btnHeartConfirm.dataset.mode = refill ? 'refill' : 'enter';
+      btnHeartConfirm.innerHTML = refill
+        ? `<span class="unlock-price" dir="ltr"><svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><polygon points="12 2 21 9 12 22 3 9" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.6" stroke-linejoin="round"/></svg><span>${HEART_REFILL_COST}</span><span aria-hidden="true">→</span><span class="heart-cost">♥</span><span>${HEART_MAX}</span></span>`
+        : `<span class="unlock-price" dir="ltr"><span class="heart-cost">♥</span><span>1</span></span><span>${tr('start')}</span>`;
+    }
+    function askHeart(title, start) {
+      pendingHeartStart = start;
+      document.getElementById('heartHeading').textContent = title;
+      renderHeartConfirm();
+      heartOverlay.classList.remove('hidden');
+      (btnHeartConfirm.disabled ? document.getElementById('btnHeartCancel') : btnHeartConfirm).focus({ preventScroll: true });
+    }
+    function closeHeart() {
+      pendingHeartStart = null;
+      heartOverlay.classList.add('hidden');
+    }
+    document.getElementById('btnHeartCancel').onclick = closeHeart;
+    btnHeartConfirm.onclick = () => {
+      const e = syncHearts();
+      if (btnHeartConfirm.dataset.mode === 'refill') {
+        if (e.count > 0 || saveData.gems < HEART_REFILL_COST) return renderHeartConfirm();
+        saveData.gems -= HEART_REFILL_COST;
+        e.count = HEART_MAX;
+        persistSave();
+        updateInventoryUI();
+        renderHearts();
+        return renderHeartConfirm();
+      }
+      if (e.count <= 0 || !pendingHeartStart) return renderHeartConfirm();
+      if (e.count === HEART_MAX) e.at = Date.now();
+      e.count--;
+      persistSave();
+      const start = pendingHeartStart;
+      closeHeart();
+      start();
+    };
+    stageTabs.addEventListener('click', e => {
+      const tab = e.target.closest('[data-stage-tab]');
+      if (!tab) return;
+      stageTab = tab.dataset.stageTab;
+      stageBody.scrollTop = 0;
+      renderStageScene();
+    });
+    // Mouse drag scrolls the lists the way a touch drag already does natively.
+    for (const el of [stageBody, document.querySelector('.shop-catalog')]) {
+      let startY = null, startTop = 0, moved = false;
+      el.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse') return;
+        startY = e.clientY; startTop = el.scrollTop; moved = false;
+      });
+      window.addEventListener('pointermove', e => {
+        if (startY === null) return;
+        if (Math.abs(e.clientY - startY) > 6) moved = true;
+        if (moved) el.scrollTop = startTop - (e.clientY - startY);
+      });
+      window.addEventListener('pointerup', () => { startY = null; });
+      el.addEventListener('click', e => {
+        if (!moved) return;
+        moved = false; e.stopPropagation(); e.preventDefault();
+      }, true);
+    }
     const stageProgress = document.getElementById('stageProgress');
     const stageProgressBar = document.getElementById('stageProgressBar');
     const btnStageBack = document.getElementById('btnStageBack');
@@ -3227,8 +3535,10 @@
     function loadLevel(levelObj) {
       showScene(cabinet);
       canvas.classList.remove('dragging');
-      if (levelObj.chapter !== 'Custom') document.getElementById('startGame').textContent = tr('resume');
+      lastInputAt = performance.now();
       currentLevel = populateRandomPins(levelObj);
+      currentLevel = {...currentLevel, pegs: currentLevel.pegs.map(p => p.fixed?.sizes
+        ? {...p, fixed: {...p.fixed, size: p.fixed.sizes[Math.floor(Math.random() * p.fixed.sizes.length)]}} : p)};
       placedMap = {};
       pegToItemId = {};
       undoStack = [];
@@ -3260,6 +3570,13 @@
       trayStacks = SIZE_ORDER.map(size => ({size, items: trayItems.filter(item => item.size === size)}))
         .filter(stack => stack.items.length);
       computeTraySlots();
+      for (const {peg, size} of currentLevel.preset || []) {
+        const item = trayItems.find(it => it.size === size && it.usedOnPeg === null);
+        if (!item) continue;
+        placedMap[peg] = size;
+        pegToItemId[peg] = item.id;
+        item.usedOnPeg = peg;
+      }
 
       if (isCampaign(currentLevel)) {
         saveData.lastLevelId = currentLevel.id;
@@ -3267,6 +3584,8 @@
       } else if (currentLevel.chapter === 'Infinite') {
         infiniteDiff = currentLevel.infiniteDiff || 'normal';
         infiniteCounter = currentLevel.number || 1;
+        saveData.lastInf = { diff: infiniteDiff, num: infiniteCounter };
+        persistSave();
       }
 
       recomputePhysics(true);
@@ -3275,7 +3594,8 @@
     }
 
     function loadLevelById(id) {
-      const lv = CAMPAIGN_LEVELS.find(l => l.id === id) || CAMPAIGN_LEVELS[0];
+      let lv = CAMPAIGN_LEVELS.find(l => l.id === id) || CAMPAIGN_LEVELS[0];
+      if (!isTutorialUnlocked(lv.id)) lv = CAMPAIGN_LEVELS.find(l => !saveData.cleared[l.id]) || CAMPAIGN_LEVELS[0];
       loadLevel(lv);
     }
 
@@ -3294,35 +3614,48 @@
         }
 
         if (physics.litCount > prevLitCount) {
-          sfx.bulbOn(physics.litCount - 1);
+          if (!physics.solved) sfx.bulbOn(physics.litCount - 1);
           // Burst warm sparks on newly lit targets
           for (const t of physics.targets) {
-            if (t.lit) spawnSparks(t.x, t.y, '#ffe46b', 14);
+            if (t.lit && !prevLitKeys.has(`${t.x},${t.y}`)) boardFx('burstGold', t.x, t.y + 40);
           }
         }
       }
 
+      prevLitKeys = new Set(physics.targets.filter(t => t.lit).map(t => `${t.x},${t.y}`));
       prevLitCount = physics.litCount;
       prevJam = physics.anyJam;
 
       if (physics.solved && !levelCleared) {
         levelCleared = true;
-        clearTimer = 0.55;
+        if (currentLevel.chapter === 'Custom' && !currentLevel.test) editor.markResult(currentLevel.id, 'cleared');
+        clearTimer = 0.9;
         solvedSeconds = Math.max(1, Math.round((performance.now() - levelStartTime) / 1000));
         activeHintMode = null;
         selectedItemId = null;
         sfx.win();
-        for (const t of physics.targets) {
-          spawnSparks(t.x, t.y, '#ffd84d', 26);
-        }
+        for (const t of physics.targets) boardFx('burstGold', t.x, t.y + 40, 1.3);
+        // Finale: two popper volleys, rockets from the floor and air bursts, staggered so the sky keeps filling.
+        boardFx('confetti', LOGICAL_W / 2, BOARD_H - 20, 2.4);
+        boardFx('confetti', LOGICAL_W / 2, BOARD_H - 60, 2, {flip: true, delay: 0.55});
+        boardFx('fireworkRocket', 95, BOARD_H, 1.35);
+        boardFx('fireworkBurst', 285, 120, 1.25, {delay: 0.25});
+        boardFx('fireworkRocket', 290, BOARD_H, 1.2, {flip: true, delay: 0.8});
+        boardFx('fireworkBurst', 120, 150, 1.1, {flip: true, delay: 1.1});
+        boardFx('fireworkBurst', 200, 90, 1.4, {delay: 1.7});
+        lastGemReward = 0;
         if (isCampaign(currentLevel)) {
+          if (!saveData.cleared[currentLevel.id]) lastGemReward = tutorialGemReward(currentLevel.id);
           saveData.cleared[currentLevel.id] = 1;
           saveData.lastLevelId = Math.min(CAMPAIGN_LEVELS.length, currentLevel.id + 1);
-          persistSave();
         } else if (currentLevel.chapter === 'Infinite' && currentLevel.infiniteDiff && currentLevel.number) {
-          saveData.infiniteCleared[infiniteLevelKey(currentLevel.infiniteDiff, currentLevel.number)] = 1;
-          persistSave();
+          const key = infiniteLevelKey(currentLevel.infiniteDiff, currentLevel.number);
+          if (!saveData.infiniteCleared[key]) lastGemReward = infiniteGemReward(currentLevel.number);
+          saveData.infiniteCleared[key] = 1;
+          saveData.lastInf = { diff: currentLevel.infiniteDiff, num: currentLevel.number + 1 };
         }
+        saveData.gems += lastGemReward;
+        persistSave();
         updateInventoryUI();
       }
     }
@@ -3390,6 +3723,7 @@
         pegToItemId: { ...pegToItemId },
         usedMap: trayItems.map(it => it.usedOnPeg),
         trayOrders: trayItems.map(it => it.trayOrder),
+        varSizes: currentLevel.pegs.map(p => p.fixed?.sizes ? p.fixed.size : null),
       };
       undoStack.push(snap);
       if (undoStack.length > 40) undoStack.shift();
@@ -3405,6 +3739,7 @@
         it.usedOnPeg = snap.usedMap[i];
         it.trayOrder = snap.trayOrders[i];
       });
+      currentLevel.pegs.forEach((p, i) => { if (snap.varSizes[i]) p.fixed.size = snap.varSizes[i]; });
       for (const pegIdx of disabledFakePegs) {
         if (placedMap[pegIdx]) {
           const item = trayItems[pegToItemId[pegIdx]];
@@ -3419,6 +3754,33 @@
       recomputePhysics();
       updateHud();
       updateInventoryUI();
+    }
+
+    function cycleVarGear(pegIdx) {
+      const peg = currentLevel.pegs[pegIdx], f = peg.fixed;
+      const next = f.sizes[(f.sizes.indexOf(f.size) + 1) % f.sizes.length];
+      const r = RAD[next];
+      const conflicts = [];
+      currentLevel.pegs.forEach((o, idx) => {
+        const size = idx !== pegIdx && (o.fixed ? o.fixed.size : placedMap[idx]);
+        if (size && dist(peg, o) < r + RAD[size] - CENTER_ROUNDING_TOLERANCE) {
+          conflicts.push({ type: 'gear', pegIdx: idx, x: o.x, y: o.y, r: RAD[size] });
+        }
+      });
+      // A bigger size never pushes gears away: clear the way first.
+      if (conflicts.length || peg.x - r < 4 || peg.x + r > LOGICAL_W - 4 || peg.y - r < 4 || peg.y + r > BOARD_H - 4) {
+        sfx.reject();
+        rejectFlash = { x: peg.x, y: peg.y, r: gearOuterRadius(next), conflicts, ttl: 0.45 };
+        showToast('noSpace', 'error');
+        return;
+      }
+      pushUndoSnapshot();
+      movesCount++;
+      f.size = next;
+      sfx.snap();
+      boardFx('spark', peg.x, peg.y + 10, 0.8, {flip: Math.random() < 0.5});
+      recomputePhysics();
+      updateHud();
     }
 
     function placeItemOnPeg(itemId, pegIdx) {
@@ -3444,7 +3806,6 @@
 
       pushUndoSnapshot();
       movesCount++;
-      hasInteractedLv1 = true;
 
       if (oldPeg !== null) {
         delete placedMap[oldPeg];
@@ -3475,7 +3836,7 @@
 
       sfx.snap();
       const peg = currentLevel.pegs[pegIdx];
-      spawnSparks(peg.x, peg.y, '#f7d98c', 8);
+      boardFx('spark', peg.x, peg.y + 10, 0.8, {flip: Math.random() < 0.5});
       recomputePhysics();
       return true;
     }
@@ -3509,6 +3870,9 @@
         if (product) btn.disabled = saveData.gems < product.cost;
       }
       const picking = activeHintMode === 'gearReveal';
+      // Nothing left to use a hint on in this level: grey the button out.
+      btnHintFakePin.disabled = !fakePinTargets().length;
+      btnHintGear.disabled = !gearRevealTargets().length;
       btnHintGear.classList.toggle('active', picking);
       btnHintGear.setAttribute('aria-pressed', String(picking));
       canvas.classList.toggle('hint-picking', picking);
@@ -3542,7 +3906,7 @@
       persistSave();
       sfx.bulbOn(product.cost >= 10 ? 2 : 1);
       updateInventoryUI();
-      setShopStatus(product.fakePin + product.gearReveal > 1 ? 'packPurchased' : 'purchased', 'ok');
+      setShopStatus('');
     }
 
     function disableFakePeg(pegIdx) {
@@ -3558,19 +3922,23 @@
       spawnSparks(peg.x, peg.y, '#9ca3af', 12);
     }
 
+    function fakePinTargets() {
+      if (!currentLevel || levelCleared) return [];
+      const solutionPegs = new Set(currentLevel.solution.map(s => s.peg));
+      return currentLevel.pegs.flatMap((p, idx) => !p.fixed && !solutionPegs.has(idx) && !disabledFakePegs.has(idx) ? [idx] : []);
+    }
+    function gearRevealTargets() {
+      if (!currentLevel || levelCleared) return [];
+      return currentLevel.pegs.flatMap((p, idx) => !p.fixed && !disabledFakePegs.has(idx) && !revealedGears.has(idx) ? [idx] : []);
+    }
+
     function useFakePinHint() {
       if (levelCleared || !currentLevel) return;
       if (activeHintMode) {
         activeHintMode = null;
         updateInventoryUI();
       }
-      const solutionPegs = new Set(currentLevel.solution.map(s => s.peg));
-      const fakeCandidates = [];
-      currentLevel.pegs.forEach((p, idx) => {
-        if (!p.fixed && !solutionPegs.has(idx) && !disabledFakePegs.has(idx)) {
-          fakeCandidates.push(idx);
-        }
-      });
+      const fakeCandidates = fakePinTargets();
       if (!fakeCandidates.length) {
         sfx.reject();
         showToast('noFakePins', 'info');
@@ -3579,7 +3947,7 @@
       if (saveData.hints.fakePin <= 0) {
         sfx.reject();
         showToast('noHints', 'warn');
-        openShop(cabinet);
+        if (saveData.gems >= SHOP_PRODUCTS.fakePin.cost) openShop(cabinet);
         return;
       }
       const pegIdx = fakeCandidates[Math.floor(Math.random() * fakeCandidates.length)];
@@ -3590,7 +3958,6 @@
       persistSave();
       updateInventoryUI();
       sfx.hint();
-      showToast('fakePinRemoved', 'info');
     }
 
     function toggleGearRevealHint() {
@@ -3604,7 +3971,7 @@
       if (saveData.hints.gearReveal <= 0) {
         sfx.reject();
         showToast('noHints', 'warn');
-        openShop(cabinet);
+        if (saveData.gems >= SHOP_PRODUCTS.gearReveal.cost) openShop(cabinet);
         return;
       }
       selectedItemId = null;
@@ -3639,11 +4006,9 @@
         const peg = currentLevel.pegs[pegIdx];
         spawnSparks(peg.x, peg.y, '#fde047', 16);
         sfx.hint();
-        showToast('gearRevealed', 'info');
       } else {
         disableFakePeg(pegIdx);
         sfx.hint();
-        showToast('fakePinRemoved', 'info');
       }
       saveLevelHints(currentLevel);
       persistSave();
@@ -3653,6 +4018,48 @@
     // =========================================================================
     // 10. PARTICLES & VISUAL POLISH
     // =========================================================================
+    // PixelFX (MIT, assets/fx/PIXELFX-LICENSE.txt) effects baked to sprite sheets: frame size, columns, count, fps, pivot.
+    const FX = {
+      confetti: [200, 140, 9, 103, 30, 100, 126],
+      sunburst: [128, 128, 7, 48, 12, 64, 64],
+      burstGold: [112, 108, 7, 42, 30, 56, 94],
+      burstGem: [112, 108, 7, 42, 30, 56, 94],
+      spark: [136, 80, 4, 16, 30, 44, 64],
+      fireworkBurst: [240, 248, 8, 55, 15, 120, 100],
+      fireworkRocket: [300, 300, 8, 58, 15, 150, 288],
+      confettiRain: [190, 300, 12, 90, 15, 95, 0],
+    };
+    const fxSheets = {};
+    // Plays an effect with its pivot at (x, y) CSS px inside host; loops end when the host is hidden or removed.
+    function playFx(name, host, x, y, scale, {loop = false, flip = false, delay = 0} = {}) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const [w, h, cols, count, fps, px, py] = FX[name];
+      const img = fxSheets[name] ||= Object.assign(new Image(), {src: `assets/fx/${name.replace(/[A-Z]/, m => '-' + m.toLowerCase())}.png`});
+      const el = Object.assign(document.createElement('canvas'), {width: w, height: h, className: 'pixel-fx'});
+      Object.assign(el.style, {
+        width: w * scale + 'px', height: h * scale + 'px', left: x - px * scale + 'px', top: y - py * scale + 'px',
+        transformOrigin: `${px * scale}px ${py * scale}px`, transform: flip ? 'scaleX(-1)' : '',
+      });
+      host.prepend(el);
+      const c = el.getContext('2d');
+      const start = performance.now() + delay * 1000;
+      const step = now => {
+        let f = Math.floor((now - start) / 1000 * fps);
+        if (!el.isConnected || (loop && el.closest('.hidden,[hidden]')) || (!loop && f >= count)) return el.remove();
+        requestAnimationFrame(step);
+        if (f < 0 || !img.complete) return;
+        f %= count;
+        c.clearRect(0, 0, w, h);
+        c.drawImage(img, (f % cols) * w, Math.floor(f / cols) * h, w, h, 0, 0, w, h);
+      };
+      requestAnimationFrame(step);
+    }
+    // Board logical coords -> CSS px over the game canvas.
+    function boardFx(name, lx, ly, scale = 1, opts) {
+      const k = canvas.clientWidth / LOGICAL_W;
+      playFx(name, canvas.parentElement, canvas.offsetLeft + lx * k, canvas.offsetTop + ly * k, scale * k, opts);
+    }
+
     function spawnSparks(x, y, color, count) {
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
@@ -3711,6 +4118,7 @@
         jammed = false,
         reqDir = 0,
         motorDir = 0,
+        variable = false,
         outlineHighlight = null,
       } = options;
 
@@ -3739,9 +4147,7 @@
         c.fill();
       }
 
-      if (gearAtlas.naturalWidth) {
-        drawGearSprite(c, gearAtlas, 0, 0, size, angle, type);
-      }
+      if (gearAtlas.naturalWidth) drawGearSprite(c, gearAtlas, 0, 0, size, angle, type);
 
       // Status icons stay upright as the gear turns.
       const hubR = Math.max(8, r * 0.28);
@@ -3790,6 +4196,40 @@
           c.fill();
           c.fillRect(-2.4, 2.6, 4.8, 2.6);
         }
+      } else if (type === 'fixed' && variable) {
+        // Variable fixed gear: a red push button instead of the bolt, inviting a tap
+        const br = Math.max(9, hubR * 0.95);
+        const rim = c.createLinearGradient(0, -br, 0, br);
+        rim.addColorStop(0, '#e5e7eb');
+        rim.addColorStop(1, '#4b5563');
+        c.beginPath();
+        c.arc(0, 0, br, 0, Math.PI * 2);
+        c.fillStyle = rim;
+        c.fill();
+        // After 10 s without input, the button dips once every 10 s so players see it can be pressed.
+        const idle = performance.now() - lastInputAt, phase = (idle % 10000) / 380;
+        const press = idle >= 10000 && phase < 1 ? Math.sin(phase * Math.PI) : 0;
+        c.translate(0, press * 1.2);
+        const dome = c.createRadialGradient(-br * 0.25, -br * 0.3, br * 0.1, 0, 0, br * 0.78);
+        dome.addColorStop(0, '#ff8a8a');
+        dome.addColorStop(0.55, '#e11d1d');
+        dome.addColorStop(1, '#7f1010');
+        c.beginPath();
+        c.arc(0, 0, br * 0.76 * (1 - 0.12 * press), 0, Math.PI * 2);
+        c.fillStyle = dome;
+        c.fill();
+        if (press) {
+          c.fillStyle = `rgba(40, 0, 0, ${0.35 * press})`;
+          c.fill();
+        }
+        c.strokeStyle = '#3b0606';
+        c.lineWidth = 1;
+        c.stroke();
+        c.beginPath();
+        c.ellipse(-br * 0.22, -br * 0.3, br * 0.3 * (1 - 0.4 * press), br * 0.17 * (1 - 0.4 * press), -0.5, 0, Math.PI * 2);
+        c.fillStyle = `rgba(255, 255, 255, ${0.6 - 0.35 * press})`;
+        c.fill();
+        c.translate(0, -press * 1.2);
       } else if (type === 'fixed') {
         // Fixed hexagonal bolt head (clearly immovable)
         c.beginPath();
@@ -3945,6 +4385,39 @@
       ctx.setTransform(width / LOGICAL_W, 0, 0, height / logicalHeight, 0, 0);
     }
 
+    function tutorialDemo() {
+      if (!isCampaign(currentLevel)) return null;
+      if (currentLevel.id === 1 && !Object.keys(placedMap).length) {
+        const stack = trayStacks[0];
+        const peg = currentLevel.pegs[currentLevel.solution[0].peg];
+        return stack && {from: {x: stack.slotX, y: stack.slotY}, to: peg, size: stack.size};
+      }
+      const preset = currentLevel.id === 2 && currentLevel.preset?.[0];
+      if (preset && placedMap[preset.peg] === preset.size) {
+        const stack = trayStacks.find(st => st.size === preset.size);
+        return stack && {from: currentLevel.pegs[preset.peg], to: {x: stack.slotX, y: stack.slotY}, size: preset.size};
+      }
+      return null;
+    }
+
+    // Pointing hand with the fingertip at (x, y): dark pass first, light pass on top = one outlined shape.
+    const FINGER_PARTS = [[-5, 0, 10, 34, 5], [-5, 20, 28, 30, 7], [4, 18, 7, 14, 3.5], [10, 19, 7, 14, 3.5], [16, 21, 7, 13, 3.5], [-15, 27, 14, 9, 4.5]];
+    function drawFinger(c, x, y, scale = 1) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(-0.38);
+      c.scale(scale, scale);
+      c.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      c.shadowBlur = 6;
+      c.shadowOffsetY = 3;
+      c.fillStyle = '#4a2c14';
+      for (const [px, py, w, h, r] of FINGER_PARTS) { c.beginPath(); c.roundRect(px - 2, py - 2, w + 4, h + 4, r + 2); c.fill(); }
+      c.shadowColor = 'transparent';
+      c.fillStyle = '#fff4df';
+      for (const [px, py, w, h, r] of FINGER_PARTS) { c.beginPath(); c.roundRect(px, py, w, h, r); c.fill(); }
+      c.restore();
+    }
+
     function render(now) {
       if (cabinet.hidden || optionsDialog.open) {
         lastFrameTime = now;
@@ -4050,6 +4523,7 @@
             jammed: g.jammed,
             reqDir: g.reqDir,
             motorDir: g.motorDir,
+            variable: g.variable,
             outlineHighlight: isConflicting ? '#ef4444' : null,
           });
 
@@ -4065,37 +4539,6 @@
             ctx.restore();
           }
         }
-      }
-
-      // 6) Draw Lv.1 gentle onboarding drag-hint arc (disappears once user touches any gear)
-      if (currentLevel.id === 1 && !hasInteractedLv1 && !levelCleared && trayStacks.length > 0 && !drag) {
-        const it = trayStacks[0];
-        const targetPeg = currentLevel.pegs[1];
-        const prog = (simTime * 0.72) % 1;
-        const ease = prog < 0.75 ? (prog / 0.75) : 1;
-        const sm = ease * ease * (3 - 2 * ease);
-        const hx = it.slotX + (targetPeg.x - it.slotX) * sm;
-        const hy = it.slotY + (targetPeg.y - it.slotY) * sm;
-        const fade = prog < 0.15 ? prog / 0.15 : (prog > 0.8 ? (1 - prog) / 0.2 : 1);
-
-        ctx.save();
-        ctx.globalAlpha = 0.55 * fade;
-        ctx.strokeStyle = '#fff5c0';
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.moveTo(it.slotX, it.slotY - 12);
-        ctx.lineTo(targetPeg.x, targetPeg.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.beginPath();
-        ctx.arc(hx, hy, 11, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 244, 180, 0.85)';
-        ctx.fill();
-        ctx.strokeStyle = '#6b3e12';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.restore();
       }
 
       // 7) Draw Reject Flash animation
@@ -4171,6 +4614,24 @@
       });
       ctx.restore();
 
+      // 8b) First-level finger demos: Lv1 tray -> peg, Lv2 wrongly seated gear -> storage.
+      const demo = !drag && !levelCleared ? tutorialDemo() : null;
+      if (demo) {
+        const prog = (simTime / 2.2) % 1;
+        const move = Math.min(1, Math.max(0, (prog - 0.18) / 0.55));
+        const t = move * move * (3 - 2 * move);
+        const x = demo.from.x + (demo.to.x - demo.from.x) * t;
+        const y = demo.from.y + (demo.to.y - demo.from.y) * t;
+        const fade = prog < 0.1 ? prog / 0.1 : prog > 0.85 ? (1 - prog) / 0.15 : 1;
+        const pressed = prog > 0.12 && prog < 0.78;
+        ctx.save();
+        ctx.globalAlpha = 0.5 * fade;
+        if (pressed) drawGear(ctx, x, y, demo.size, 0, {alpha: 0.55});
+        ctx.globalAlpha = fade;
+        drawFinger(ctx, x, y, pressed ? 0.92 : 1);
+        ctx.restore();
+      }
+
       // 9) Preview and moving gear use the same sprite dimensions as storage and board.
       if (drag) {
         if (drag.hoverPeg !== -1) {
@@ -4231,11 +4692,18 @@
     }
 
     canvas.addEventListener('pointerdown', (e) => {
+      if (levelCleared && clearTimer > 0 && e.button === 0) {
+        clearTimer = 0; // tap skips the celebration delay
+        showClearModal();
+        return;
+      }
+      lastInputAt = performance.now();
       if (levelCleared || cabinet.hidden || drag || scrollTouch || e.button !== 0) return;
       e.preventDefault();
       sfx.init();
       const pt = getLogicalCoords(e);
-      const liftY = e.pointerType === 'touch' ? -24 : 0;
+      // Lift the gear clear of the fingertip; bigger gears need a bigger lift.
+      const liftFor = size => e.pointerType === 'touch' ? -Math.max(24, gearOuterRadius(size) * 0.9) : 0;
 
       // 0) If Show Gear hint targeting mode is active, pick the tapped pin
       if (activeHintMode === 'gearReveal') {
@@ -4277,7 +4745,6 @@
           canvas.setPointerCapture(e.pointerId);
           canvas.classList.add('dragging');
           sfx.pick();
-          hasInteractedLv1 = true;
           const gear = physics.gears.find(g => g.pegIdx === hitPeg);
           drag = {
             itemId,
@@ -4289,7 +4756,7 @@
             x: gear.x,
             y: gear.y,
             offsetX: gear.x - pt.x,
-            offsetY: gear.y - pt.y + liftY,
+            offsetY: gear.y - pt.y + liftFor(item.size),
             isTouch: e.pointerType === 'touch',
             pointerId: e.pointerId,
             hoverPeg: -1,
@@ -4299,6 +4766,11 @@
           };
           return;
         }
+
+        // 1b) Tapping a variable fixed gear cycles its size
+        const varPeg = currentLevel.pegs.findIndex(p => p.fixed?.sizes
+          && Math.hypot(p.x - pt.x, p.y - pt.y) <= gearOuterRadius(p.fixed.size) + 4);
+        if (varPeg !== -1) return cycleVarGear(varPeg);
 
         // 2) If a tray gear is selected (tap-to-place), tapping an empty peg places it!
         if (selectedItemId !== null) {
@@ -4336,7 +4808,6 @@
           canvas.setPointerCapture(e.pointerId);
           canvas.classList.add('dragging');
           sfx.pick();
-          hasInteractedLv1 = true;
           drag = {
             itemId: hitItem.id,
             size: hitItem.size,
@@ -4347,7 +4818,7 @@
             x: hitStack.slotX,
             y: hitStack.slotY,
             offsetX: hitStack.slotX - pt.x,
-            offsetY: hitStack.slotY - pt.y + liftY,
+            offsetY: hitStack.slotY - pt.y + liftFor(hitItem.size),
             isTouch: e.pointerType === 'touch',
             pointerId: e.pointerId,
             hoverPeg: -1,
@@ -4458,18 +4929,27 @@
       clearTime.textContent = `${mm}:${ss}`;
 
       const nextBtn = document.getElementById('btnClearNext');
-      const heart = document.getElementById('levelHeart');
-      heart.hidden = currentLevel.chapter !== 'Custom' || currentLevel.test;
-      if (!heart.hidden) editor.updateHeart(currentLevel.id);
+      editor.renderReactions(document.getElementById('clearReact'), currentLevel.chapter === 'Custom' && !currentLevel.test ? currentLevel.id : null);
       if (currentLevel.chapter === 'Custom') {
         nextBtn.textContent = tr(currentLevel.test ? 'edit' : 'workshop');
       } else {
         nextBtn.textContent = tr('next');
       }
+      document.getElementById('clearGems').hidden = !lastGemReward;
+      document.getElementById('clearGemText').textContent = `+${lastGemReward}`;
       clearOverlay.classList.remove('hidden');
+      const emblem = clearOverlay.querySelector('.clear-emblem');
+      emblem.querySelector('.pixel-fx')?.remove();
+      playFx('sunburst', emblem, 56, 56, 2.1, {loop: true});
+      clearOverlay.querySelectorAll(':scope > .pixel-fx').forEach(el => el.remove());
+      playFx('confettiRain', clearOverlay, clearOverlay.clientWidth / 2, 0, clearOverlay.clientWidth / 190, {loop: true, delay: 0.6});
+      if (lastGemReward) {
+        const gem = document.getElementById('clearGems');
+        playFx('burstGem', gem, gem.offsetWidth / 2, gem.offsetHeight / 2 + 40, 0.9, {delay: 0.35});
+      }
     }
 
-    let activeStageChapter = 'Plane';
+    const TUTORIAL_CHAPTERS = ['Plane', 'Hammer', 'Saw', 'Spanner'];
     let openInfDiff = null;
     let openInfPack = null;
     const infPackCounts = { easy: 4, normal: 4, hard: 4 };
@@ -4522,6 +5002,7 @@
     const CHECK_SVG_XS = `<svg width="8" height="8" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
     const LOCK_SVG = `<svg class="inf-lock-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
     const GEM_SVG_SM = `<svg class="gem-icon" style="width:13px;height:13px;" aria-hidden="true" viewBox="0 0 24 24" fill="none"><polygon points="12 2 21 9 12 22 3 9" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    const rewardPill = n => `<span class="reward-pill" dir="ltr" aria-label="${tr('gems')} +${n}">${GEM_SVG_SM}<span>${n}</span></span>`;
 
     const unlockPackOverlay = document.getElementById('unlockPackOverlay');
     const unlockPackMessage = document.getElementById('unlockPackMessage');
@@ -4579,21 +5060,110 @@
       btnStageBack.hidden = returnScene !== cabinet;
       updateInventoryUI();
 
-      document.querySelectorAll('#chapterTabs button').forEach(btn => {
-        const active = btn.dataset.ch === activeStageChapter;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
-
-      if (activeStageChapter === 'Infinite') {
+      {
         syncInfPackCounts();
-        const totalInfLevels = INF_DIFFICULTIES.reduce((sum, d) => sum + infPackCounts[d.id] * INF_PACK_SIZE, 0);
-        const totalInfCleared = INF_DIFFICULTIES.reduce((sum, d) => sum + countInfClearedForDiff(d.id), 0);
+        const campaignCleared = CAMPAIGN_LEVELS.filter(l => saveData.cleared[l.id]).length;
+        const totalInfLevels = CAMPAIGN_LEVELS.length + INF_DIFFICULTIES.reduce((sum, d) => sum + infPackCounts[d.id] * INF_PACK_SIZE, 0);
+        const totalInfCleared = campaignCleared + INF_DIFFICULTIES.reduce((sum, d) => sum + countInfClearedForDiff(d.id), 0);
         stageProgress.textContent = `${totalInfCleared} / ${totalInfLevels}`;
         stageProgressBar.max = totalInfLevels;
         stageProgressBar.value = Math.min(totalInfCleared, totalInfLevels);
+        for (const tab of stageTabs.children) {
+          const on = tab.dataset.stageTab === stageTab;
+          tab.classList.toggle('active', on);
+          tab.setAttribute('aria-selected', on);
+        }
+        stageProgress.parentElement.hidden = stageTab === 'user';
+        heartBar.hidden = stageTab !== 'user';
+        renderHearts();
+        if (stageTab === 'user') {
+          const cats = document.createElement('div');
+          cats.className = 'user-cats';
+          for (const [id, key] of Object.entries(USER_CATS)) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chapter-tab rounded-lg' + (id === userCat ? ' active' : '');
+            chip.textContent = tr(key);
+            chip.onclick = () => { userCat = id; renderStageScene(); };
+            cats.append(chip);
+          }
+          stageBody.replaceChildren(cats, editor.stageList(userCat, askHeart));
+          return;
+        }
+
+        const isTutOpen = openInfDiff === 'tutorial';
+        const tutChapters = !isTutOpen ? '' : `<div class="inf-pack-list">${TUTORIAL_CHAPTERS.map(ch => {
+          const list = CAMPAIGN_LEVELS.filter(l => l.chapter === ch);
+          const key = `tutorial:${ch}`;
+          const unlocked = isTutorialUnlocked(list[0].id);
+          const isOpen = unlocked && openInfPack === key;
+          const done = list.filter(l => saveData.cleared[l.id]).length;
+          const rangeStr = `${String(list[0].id).padStart(2, '0')} ~ ${String(list[list.length - 1].id).padStart(2, '0')}`;
+          if (!unlocked) {
+            return `
+              <div class="inf-pack-item locked">
+                <button type="button" class="inf-pack-btn" disabled aria-label="${tr(ch)} ${rangeStr} · ${tr('locked')}">
+                  <span class="tut-ch-head">
+                    <img class="tut-ch-icon" src="assets/tool-${ch.toLowerCase()}.jpg?v=2" alt="" aria-hidden="true">
+                    <span>
+                      <span class="inf-pack-title-row">${LOCK_SVG}<span class="inf-pack-name">${tr(ch)}</span></span>
+                      <span class="inf-pack-range" dir="ltr">${rangeStr}</span>
+                    </span>
+                  </span>
+                </button>
+              </div>`;
+          }
+          const cards = !isOpen ? '' : `<div class="grid grid-cols-2 gap-2 tut-level-grid">${list.map(lv => {
+            const isCleared = Boolean(saveData.cleared[lv.id]);
+            const isLocked = !isTutorialUnlocked(lv.id);
+            const isCurr = currentLevel && isCampaign(currentLevel) && currentLevel.id === lv.id;
+            return `
+              <button type="button" data-tut-level="${lv.id}" ${isLocked ? `disabled aria-label="Lv.${lv.id} · ${tr('locked')}"` : ''} class="lv-card p-3 rounded-xl text-left flex flex-col justify-between min-h-[76px] ${isCleared ? 'cleared' : ''} ${isCurr ? 'current' : ''} ${isLocked ? 'locked' : ''}">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-extrabold text-amber-300">Lv.${String(lv.id).padStart(2, '0')}</span>
+                  ${isLocked ? LOCK_SVG : `<span class="clear-check-badge ${isCleared ? '' : 'pending'}" aria-label="${isCleared ? tr('repaired') : ''}">${isCleared ? CHECK_SVG_SM : ''}</span>`}
+                </div>
+                <div class="text-xs font-bold text-[#fff7e8] leading-snug mt-1">${levelTitle(lv)}</div>
+                ${!isCleared && tutorialGemReward(lv.id) ? rewardPill(tutorialGemReward(lv.id)) : ''}
+              </button>`;
+          }).join('')}</div>`;
+          return `
+            <div class="inf-pack-item ${isOpen ? 'open' : ''}">
+              <button type="button" class="inf-pack-btn" data-toggle-pack="${key}" aria-expanded="${isOpen}">
+                <span class="tut-ch-head">
+                  <img class="tut-ch-icon" src="assets/tool-${ch.toLowerCase()}.jpg?v=2" alt="" aria-hidden="true">
+                  <span>
+                    <span class="inf-pack-name">${tr(ch)}</span>
+                    <span class="inf-pack-range" dir="ltr">${rangeStr}</span>
+                  </span>
+                </span>
+                <span class="inf-diff-right">
+                  <span class="inf-count-pill" dir="ltr">${done} / ${list.length}</span>
+                  ${CHEVRON_SVG}
+                </span>
+              </button>
+              ${cards}
+            </div>`;
+        }).join('')}</div>`;
+        const tutorialHtml = `
+          <div class="inf-diff-item ${isTutOpen ? 'open' : ''}">
+            <button type="button" class="inf-diff-btn" data-toggle-diff="tutorial" aria-expanded="${isTutOpen}">
+              <span class="inf-diff-head">
+                <img class="diff-icon" src="assets/shop-toolbox-pack.jpg" alt="" onerror="this.remove()">
+                <span class="inf-diff-left">
+                  <span class="inf-diff-title">${tr('tutorial')}</span>
+                </span>
+              </span>
+              <span class="inf-diff-right">
+                <span class="inf-count-pill" dir="ltr">${campaignCleared} / ${CAMPAIGN_LEVELS.length}</span>
+                ${CHEVRON_SVG}
+              </span>
+            </button>
+            ${tutChapters}
+          </div>`;
 
         stageBody.innerHTML = `<div class="inf-acc-list">
+          ${tutorialHtml}
           ${INF_DIFFICULTIES.map(diff => {
             const isDiffOpen = openInfDiff === diff.id;
             const packCount = infPackCounts[diff.id];
@@ -4621,7 +5191,7 @@
                     tiles.push(`
                       <button type="button" data-inf-diff="${diff.id}" data-inf-num="${n}" class="inf-lv-tile ${isCleared ? 'cleared' : ''} ${isCurr ? 'current' : ''}" aria-label="${tr(diff.id)} ${String(n).padStart(2, '0')}${isCleared ? ' · ' + tr('repaired') : ''}">
                         <span>${String(n).padStart(2, '0')}</span>
-                        ${isCleared ? `<span class="inf-lv-check" aria-hidden="true">${CHECK_SVG_XS}</span>` : ''}
+                        ${isCleared ? `<span class="inf-lv-check" aria-hidden="true">${CHECK_SVG_XS}</span>` : infiniteGemReward(n) ? rewardPill(infiniteGemReward(n)) : ''}
                       </button>
                     `);
                   }
@@ -4673,9 +5243,12 @@
             return `
               <div class="inf-diff-item ${isDiffOpen ? 'open' : ''}">
                 <button type="button" class="inf-diff-btn" data-toggle-diff="${diff.id}" aria-expanded="${isDiffOpen}">
-                  <span class="inf-diff-left">
-                    <span class="inf-diff-title">${tr(diff.id)}</span>
-                    <span class="inf-diff-rule" dir="ltr">⚙ ${diff.gears} · 💡 ${diff.bulbs} · ${diff.rule}</span>
+                  <span class="inf-diff-head">
+                    <img class="diff-icon" src="assets/diff-${diff.id}.jpg" alt="" onerror="this.remove()">
+                    <span class="inf-diff-left">
+                      <span class="inf-diff-title">${tr(diff.id)}</span>
+                      <span class="inf-diff-rule" dir="ltr">⚙ ${diff.gears} · 💡 ${diff.bulbs} · ${diff.rule}</span>
+                    </span>
                   </span>
                   <span class="inf-diff-right">
                     <span class="inf-count-pill" dir="ltr">${diffCleared} / ${diffTotal}</span>
@@ -4739,32 +5312,10 @@
             loadLevel(generateInfiniteLevel(diffId, num));
           });
         });
-        return;
+        stageBody.querySelectorAll('button[data-tut-level]').forEach(btn => {
+          btn.addEventListener('click', () => loadLevelById(Number(btn.dataset.tutLevel)));
+        });
       }
-
-      const clearedCount = Object.keys(saveData.cleared).length;
-      stageProgress.textContent = `${clearedCount} / ${CAMPAIGN_LEVELS.length}`;
-      stageProgressBar.max = CAMPAIGN_LEVELS.length;
-      stageProgressBar.value = clearedCount;
-
-      const list = CAMPAIGN_LEVELS.filter(l => l.chapter === activeStageChapter);
-      stageBody.innerHTML = `<div class="grid grid-cols-2 gap-2 py-1"></div>`;
-      const grid = stageBody.firstElementChild;
-      list.forEach(lv => {
-        const isCleared = Boolean(saveData.cleared[lv.id]);
-        const isCurr = currentLevel && isCampaign(currentLevel) && currentLevel.id === lv.id;
-        const btn = document.createElement('button');
-        btn.className = `lv-card p-3 rounded-xl text-left flex flex-col justify-between min-h-[76px] ${isCleared ? 'cleared' : ''} ${isCurr ? 'current' : ''}`;
-        btn.innerHTML = `
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-xs font-extrabold text-amber-300">Lv.${String(lv.id).padStart(2, '0')}</span>
-            <span class="clear-check-badge ${isCleared ? '' : 'pending'}" aria-label="${isCleared ? tr('repaired') : ''}">${isCleared ? CHECK_SVG_SM : ''}</span>
-          </div>
-          <div class="text-xs font-bold text-[#fff7e8] leading-snug mt-1">${levelTitle(lv)}</div>
-        `;
-        btn.addEventListener('click', () => loadLevelById(lv.id));
-        grid.appendChild(btn);
-      });
     }
 
     const homeScene = document.getElementById('homeScene');
@@ -4775,6 +5326,7 @@
       width: LOGICAL_W, height: BOARD_H, radii: RAD, randomPinLayouts,
       simulate: evaluatePhysics, checkPlacementValid,
       tr, showScene, play: loadLevel, home: () => showScene(homeScene),
+      stage: () => { currentLevel = null; returnScene = homeScene; renderStageScene(); showScene(stageScene); },
       art: boardArt, atlas: gearAtlas, drawGear, drawGearDepth, drawEmptyPeg, drawMountedGearPin,
     });
     const optionsDialog = document.getElementById('optionsDialog');
@@ -4805,13 +5357,7 @@
         el.setAttribute('aria-label', label);
         if (el.matches('button')) el.title = label;
       }
-      for (const tab of document.querySelectorAll('#chapterTabs button')) {
-        tab.textContent = tr(tab.dataset.ch);
-      }
-      const campaignStarted = (currentLevel && currentLevel.chapter !== 'Custom')
-        || saveData.lastLevelId > 1 || Object.keys(saveData.cleared).length
-        || Object.keys(saveData.infiniteCleared).length;
-      document.getElementById('startGame').textContent = tr(campaignStarted ? 'resume' : 'start');
+      updateStartButton();
       document.getElementById('musicVolume').setAttribute('aria-label', tr('music') + ' · ' + tr('volume'));
       document.getElementById('effectsVolume').setAttribute('aria-label', tr('effects') + ' · ' + tr('volume'));
       if (boardToast.dataset.message) boardToast.textContent = tr(boardToast.dataset.message);
@@ -4918,6 +5464,7 @@
         closeUnlockPackModal();
       }
       updateInventoryUI();
+      if (scene === homeScene) updateStartButton();
       const focusId = scene === homeScene ? 'startGame' : scene === cabinet ? 'btnBackLevel'
         : scene === workshopScene ? 'newLevel' : scene === editorScene ? 'draftTitle'
         : scene === shopScene ? 'btnCloseShop' : 'stageOpenShop';
@@ -4928,7 +5475,12 @@
         const packIdx = Math.floor((level.number - 1) / INF_PACK_SIZE);
         openInfDiff = level.infiniteDiff;
         openInfPack = isInfPackUnlocked(level.infiniteDiff, packIdx) ? `${level.infiniteDiff}:${packIdx}` : null;
+        return;
       }
+      // Tutorial level, or nothing loaded yet: open the chapter the player is on.
+      const lv = level && isCampaign(level) ? level : CAMPAIGN_LEVELS.find(l => l.id === saveData.lastLevelId);
+      openInfDiff = 'tutorial';
+      openInfPack = `tutorial:${lv?.chapter || 'Plane'}`;
     }
     function openLevels() {
       if (!cabinet.hidden && currentLevel?.chapter === 'Custom') {
@@ -4936,16 +5488,14 @@
         return;
       }
       returnScene = cabinet.hidden ? homeScene : cabinet;
-      const chapter = currentLevel?.chapter;
-      activeStageChapter = chapter && chapter !== 'Custom' ? chapter
-        : CAMPAIGN_LEVELS.find(l => l.id === saveData.lastLevelId)?.chapter || 'Plane';
       syncAccordionToLevel(currentLevel);
       renderStageScene();
       showScene(stageScene);
     }
     function openLeaveConfirm() {
       if (cabinet.hidden || !currentLevel) return;
-      if (levelCleared) {
+      const userLevel = currentLevel.chapter === 'Custom' && !currentLevel.test;
+      if (levelCleared || (!userLevel && !Object.keys(placedMap).length)) { // nothing to lose; user levels still ask for a reaction
         confirmLeaveLevel();
         return;
       }
@@ -4957,6 +5507,7 @@
       }
       if (!leaveOverlay.classList.contains('hidden')) return;
       leaveOpenedAt = performance.now();
+      editor.renderReactions(document.getElementById('leaveReact'), userLevel ? currentLevel.id : null);
       leaveOverlay.classList.remove('hidden');
       document.getElementById('btnLeaveCancel').focus({preventScroll: true});
     }
@@ -4975,13 +5526,11 @@
       const leaving = currentLevel;
       currentLevel = null;
       if (leaving?.chapter === 'Custom') {
+        if (!leaving.test && !levelCleared) editor.markResult(leaving.id, 'gaveUp');
         editor.exitPlay(leaving.test);
         return;
       }
       returnScene = homeScene;
-      const chapter = leaving?.chapter;
-      activeStageChapter = chapter && chapter !== 'Custom' ? chapter
-        : CAMPAIGN_LEVELS.find(l => l.id === saveData.lastLevelId)?.chapter || 'Plane';
       syncAccordionToLevel(leaving);
       renderStageScene();
       showScene(stageScene);
@@ -5000,9 +5549,34 @@
       if (shopReturnScene === stageScene) renderStageScene();
       showScene(shopReturnScene);
     }
+    // Where the home CTA leads: the level in progress, else the next campaign/infinite level.
+    function startTarget() {
+      if (currentLevel && currentLevel.chapter !== 'Custom') return currentLevel;
+      if (CAMPAIGN_LEVELS.every(l => saveData.cleared[l.id])) {
+        const li = saveData.lastInf;
+        const ok = li && INF_DIFFICULTIES.some(d => d.id === li.diff) && Number.isInteger(li.num) && li.num > 0
+          && isInfPackUnlocked(li.diff, Math.floor((li.num - 1) / INF_PACK_SIZE));
+        return { chapter: 'Infinite', infiniteDiff: ok ? li.diff : 'easy', number: ok ? li.num : 1 };
+      }
+      return CAMPAIGN_LEVELS.find(l => l.id === saveData.lastLevelId) || CAMPAIGN_LEVELS[0];
+    }
+    function updateStartButton() {
+      const started = (currentLevel && currentLevel.chapter !== 'Custom')
+        || saveData.lastLevelId > 1 || Object.keys(saveData.cleared).length
+        || Object.keys(saveData.infiniteCleared).length;
+      document.getElementById('startLabel').textContent = tr(started ? 'resume' : 'start');
+      const t = startTarget();
+      const chip = document.getElementById('startChip');
+      chip.innerHTML = t.chapter === 'Infinite'
+        ? `<img src="assets/diff-${t.infiniteDiff}.jpg" alt=""><span>${String(t.number).padStart(2, '0')}</span>`
+        : `<img src="assets/tool-${t.chapter.toLowerCase()}.jpg?v=2" alt=""><span>${String(t.id).padStart(2, '0')}</span>`;
+      chip.querySelector('img').onerror = e => e.target.remove();
+    }
     document.getElementById('startGame').onclick = () => {
-      if (currentLevel && currentLevel.chapter !== 'Custom') showScene(cabinet);
-      else loadLevelById(saveData.lastLevelId || 1);
+      if (currentLevel && currentLevel.chapter !== 'Custom') return showScene(cabinet);
+      const t = startTarget();
+      if (t.chapter === 'Infinite') loadLevel(generateInfiniteLevel(t.infiniteDiff, t.number));
+      else loadLevelById(t.id);
     };
     document.getElementById('selectLevel').onclick = openLevels;
     document.getElementById('homeShop').onclick = () => openShop(homeScene);
@@ -5027,13 +5601,32 @@
     leaveOverlay.addEventListener('click', (e) => {
       if (e.target === leaveOverlay) closeLeaveConfirm();
     });
-    document.getElementById('chapterTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-ch]');
-      if (!btn) return;
-      activeStageChapter = btn.dataset.ch;
-      renderStageScene();
-    });
     btnHintFakePin.addEventListener('click', useFakePinHint);
+    // "?" on each hint item: a short explanation bubble under the toolbar.
+    const hintBubble = document.getElementById('hintBubble');
+    function closeHintBubble() {
+      hintBubble.hidden = true;
+      for (const b of document.querySelectorAll('.hint-help')) b.setAttribute('aria-expanded', 'false');
+    }
+    for (const help of document.querySelectorAll('.hint-help')) {
+      help.addEventListener('click', () => {
+        const open = help.getAttribute('aria-expanded') === 'true';
+        closeHintBubble();
+        if (open) return;
+        hintBubble.textContent = tr(help.dataset.hintHelp);
+        hintBubble.hidden = false;
+        const bar = hintBubble.parentElement.getBoundingClientRect();
+        const slot = help.parentElement.getBoundingClientRect();
+        const left = Math.min(Math.max(6, slot.left - bar.left), bar.width - hintBubble.offsetWidth - 6);
+        hintBubble.style.insetInlineStart = '';
+        hintBubble.style.left = `${left}px`;
+        hintBubble.style.setProperty('--tail', `${Math.max(12, help.getBoundingClientRect().left - bar.left - left + 4)}px`);
+        help.setAttribute('aria-expanded', 'true');
+      });
+    }
+    document.addEventListener('pointerdown', e => {
+      if (!hintBubble.hidden && !e.target.closest('.hint-help, #hintBubble')) closeHintBubble();
+    }, true);
     btnHintGear.addEventListener('click', toggleGearRevealHint);
     document.getElementById('btnUndo').addEventListener('click', doUndo);
     document.getElementById('btnReset').addEventListener('click', () => {
@@ -5042,9 +5635,6 @@
     });
     document.getElementById('btnClearReplay').addEventListener('click', () => {
       loadLevel(currentLevel);
-    });
-    document.getElementById('levelHeart').addEventListener('click', () => {
-      if (levelCleared && currentLevel.chapter === 'Custom' && !currentLevel.test) editor.toggleHeart(currentLevel.id);
     });
     document.getElementById('btnClearNext').addEventListener('click', () => {
       if (currentLevel.chapter === 'Custom') {
@@ -5057,7 +5647,6 @@
           clearOverlay.classList.add('hidden');
           currentLevel = null;
           returnScene = homeScene;
-          activeStageChapter = 'Infinite';
           if (nextPackIdx + 1 > infPackCounts[diff]) infPackCounts[diff] = nextPackIdx + 1;
           openInfDiff = diff;
           openInfPack = null;
@@ -5073,10 +5662,15 @@
         loadLevel(generateInfiniteLevel('easy', 1));
       }
     });
-    document.getElementById('btnClearHome').addEventListener('click', () => {
+    document.getElementById('btnClearLevels').addEventListener('click', () => {
       clearOverlay.classList.add('hidden');
+      const leaving = currentLevel;
+      if (leaving?.chapter === 'Custom') return editor.exitPlay(leaving.test);
       currentLevel = null;
-      showScene(homeScene);
+      returnScene = homeScene;
+      syncAccordionToLevel(leaving);
+      renderStageScene();
+      showScene(stageScene);
     });
 
     // Keyboard shortcuts
@@ -5113,6 +5707,8 @@
       else if (k === 'f') useFakePinHint();
       else if (k === 'z') doUndo();
     });
+
+    document.addEventListener('click', (e) => { if (e.target.closest('button')) sfx.tap(); });
 
     let lastFrameTime = performance.now();
     applyLanguage();

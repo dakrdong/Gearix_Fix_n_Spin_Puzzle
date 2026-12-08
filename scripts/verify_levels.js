@@ -107,6 +107,7 @@ function buildLevels() {
         { x: p3.x, y: p3.y, fixed: { type: 'target', size: 'M' } },
       ],
       tray: ['L', 'S'],
+      preset: [{ peg: 2, size: 'S' }],
       solution: [{ peg: 1, size: 'S' }, { peg: 2, size: 'L' }],
     }));
   }
@@ -643,7 +644,7 @@ function buildLevels() {
         { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'S', reqDir: 1 } },
         { x: pRShort.x, y: pRShort.y }, // decoy shortcut
       ],
-      tray: ['M', 'S', 'L', 'M'],
+      tray: ['M', 'S', 'L', 'M', 'XL'],
       solution: [
         { peg: 1, size: 'L' },
         { peg: 2, size: 'M' },
@@ -662,6 +663,7 @@ function buildLevels() {
     const t1 = polar(p1, RAD.L + RAD.M, -105); // Target M (+1 CW)
     const t2 = polar(p2, RAD.S + RAD.L, 100);  // Target L (-1 CCW)
     const decoy = polar(motorA, RAD.M + RAD.M, 55);
+    const wrongWay = trilaterate(motorB, RAD.M + RAD.XL, t1, RAD.M + RAD.XL, 1);
     levels.push(centerLevel({
       id: 21, chapter: 'Spanner', title: '쌍동력 동기화',
       pegs: [
@@ -672,8 +674,9 @@ function buildLevels() {
         { x: t1.x, y: t1.y, fixed: { type: 'target', size: 'M', reqDir: 1 } },
         { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'L', reqDir: -1 } },
         { x: decoy.x, y: decoy.y },
+        { x: wrongWay.x, y: wrongWay.y },
       ],
-      tray: ['S', 'L'],
+      tray: ['S', 'L', 'XL', 'M'],
       solution: [{ peg: 1, size: 'L' }, { peg: 2, size: 'S' }],
     }));
   }
@@ -688,6 +691,7 @@ function buildLevels() {
     const mB = { x: 285, y: 330 }; // S, CW (+1)
     const b1 = polar(mB, RAD.S + RAD.M, -105); // M (-1)
     const b2 = polar(b1, RAD.M + RAD.L, -55); // L (+1)
+    const bridge = trilaterate(b2, RAD.L + RAD.M, tA, RAD.M + RAD.M, -1);
     const tB = polar(b2, RAD.L + RAD.S, -110); // Target S (-1 CCW)
     levels.push(centerLevel({
       id: 22, chapter: 'Spanner', title: '독립 회로',
@@ -700,8 +704,9 @@ function buildLevels() {
         { x: b1.x, y: b1.y },
         { x: b2.x, y: b2.y },
         { x: tB.x, y: tB.y, fixed: { type: 'target', size: 'S', reqDir: -1 } },
+        { x: bridge.x, y: bridge.y },
       ],
-      tray: ['L', 'M', 'S', 'L'],
+      tray: ['L', 'M', 'S', 'L', 'M'],
       solution: [
         { peg: 1, size: 'L' },
         { peg: 2, size: 'S' },
@@ -722,6 +727,8 @@ function buildLevels() {
     const relay = polar(p1, RAD.XL + RAD.M, -90); // Fixed M (+1)
     const p4 = polar(relay, RAD.M + RAD.S, -90); // S (-1)
     const t3 = polar(p4, RAD.S + RAD.S, -90); // Target S (+1 CW)
+    const crossL = trilaterate(t1, RAD.M + RAD.L, t3, RAD.S + RAD.L, -1);
+    const crossR = trilaterate(t2, RAD.M + RAD.L, t3, RAD.S + RAD.L, 1);
     levels.push(centerLevel({
       id: 23, chapter: 'Spanner', title: '시계탑 왕관',
       pegs: [
@@ -734,8 +741,10 @@ function buildLevels() {
         { x: relay.x, y: relay.y, fixed: { type: 'fixed', size: 'M' } },
         { x: p4.x, y: p4.y }, // S
         { x: t3.x, y: t3.y, fixed: { type: 'target', size: 'S', reqDir: 1 } },
+        { x: crossL.x, y: crossL.y },
+        { x: crossR.x, y: crossR.y },
       ],
-      tray: ['S', 'XL', 'S', 'S'],
+      tray: ['S', 'XL', 'S', 'S', 'L'],
       solution: [
         { peg: 1, size: 'XL' },
         { peg: 2, size: 'S' },
@@ -749,7 +758,7 @@ function buildLevels() {
     // Even cycle + dual motors + 3 targets
     const m1 = { x: 80, y: 310 }; // S, CW (+1)
     const p1 = polar(m1, RAD.S + RAD.L, -65); // L (-1)
-    const p2 = polar(p1, RAD.L + RAD.M, 5); // M (+1)
+    const p2 = polar(p1, RAD.L + RAD.M + 14, 5); // M (+1)
     const p3 = polar(p2, RAD.M + RAD.S, -70); // S (-1)
     const p4 = polar(p2, RAD.M + RAD.L, 65); // L (-1)
     const m2 = polar(p4, RAD.L + RAD.S, 10); // S, CW (+1) -> matches p4(-1) <-> m2(+1)!
@@ -757,6 +766,8 @@ function buildLevels() {
     const t2 = polar(p3, RAD.S + RAD.L, -10);  // Target L (+1 CW)
     const p5 = polar(p3, RAD.S + RAD.M, -140); // M (+1)
     const t3 = polar(p5, RAD.M + RAD.S, -75);  // Target S (-1 CCW)
+    const jamLink = trilaterate(p1, RAD.L + RAD.S, p2, RAD.M + RAD.S, 1);
+    const wrongWay = trilaterate(t2, RAD.L + RAD.M, t3, RAD.S + RAD.M, 1);
     levels.push(centerLevel({
       id: 24, chapter: 'Spanner', title: '마스터 클락워크',
       pegs: [
@@ -770,8 +781,10 @@ function buildLevels() {
         { x: t2.x, y: t2.y, fixed: { type: 'target', size: 'L', reqDir: 1 } },
         { x: p5.x, y: p5.y }, // M
         { x: t3.x, y: t3.y, fixed: { type: 'target', size: 'S', reqDir: -1 } },
+        { x: jamLink.x, y: jamLink.y },
+        { x: wrongWay.x, y: wrongWay.y },
       ],
-      tray: ['M', 'L', 'S', 'L', 'M'],
+      tray: ['M', 'L', 'S', 'L', 'M', 'S'],
       solution: [
         { peg: 1, size: 'L' },
         { peg: 2, size: 'M' },

@@ -1,5 +1,9 @@
 .creator-scene {
-  width: min(100%, 430px);
+  width: var(--shell-w);
+  height: var(--shell-h);
+  flex: none;
+  overflow-y: auto;
+  align-content: start;
   display: grid;
   gap: 12px;
   padding: 14px;
@@ -172,5 +176,44 @@
 .creator-status { min-height: 1.25em; font-size: 13px; color: #eed5a7; overflow-wrap: anywhere; }
 #editorStatus { min-height: 2.5em; line-height: 1.25; }
 .creator-status[data-ready="true"] { color: #d4e4a5; }
-.heart-button { width: 48px; height: 44px; font-size: 23px; }
-.heart-button[aria-pressed="true"], .creator-card-title span { color: #ffab97; }
+.creator-card-title span { color: #ffab97; }
+.discard-dialog { width: min(310px, calc(100vw - 40px)); margin: auto; border: 1px solid #c98a4b80; }
+.discard-dialog::backdrop { background: #000000a6; }
+.discard-dialog form { padding-top: 20px; }
+.react-bar { display: grid; gap: 6px; }
+.react-row { display: flex; gap: 6px; }
+.react-chip { flex: 1 1 0; min-width: 0; min-height: 36px; padding: 0 6px; border-radius: 10px; border: 1px solid #ffffff1f; background: #00000038; color: #f5e6cc; font-size: 13px; font-weight: 700; line-height: 1.1; transition: background .15s, transform .1s; }
+.react-chip:active { transform: scale(.95); }
+.react-chip[aria-pressed="true"] { background: #f59e0b; border-color: #fde68a; color: #3b2106; }
+.react-chip.react-heart { flex: 0 0 48px; font-size: 20px; color: #ffab97; }
+.react-chip.react-heart[aria-pressed="true"] { background: #e11d48; border-color: #fda4af; color: #fff; }
+/* Faint workshop behind the level library: present, never competing with the cards. */
+#workshopScene { background: linear-gradient(180deg, #2c221bb3, #1f1610cc 75%), url("../assets/workshop.webp") center bottom / cover; }
+/* Share-code import sits at the very bottom of the library. */
+#workshopScene { display: flex; flex-direction: column; }
+#workshopScene > * { flex: none; }
+#importLevelForm { order: 1; margin-top: auto; }
+#editorToolsList .tool-help {
+  margin-inline-start: auto; flex: none; position: relative;
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; font-weight: 900; color: #2b1505; background: #f3c97d; border: 1.5px solid #fff1cf;
+}
+#editorToolsList .tool-help::before { content: ""; position: absolute; inset: -10px; } /* 40px touch area */
+.tool-help-text {
+  margin: 2px 4px 5px; padding: 8px 10px; border-radius: 9px;
+  background: #fff6e5; color: #2b1505; border: 1.5px solid #d7a86c;
+  font-size: 12px; font-weight: 700; line-height: 1.4;
+}
+.editor-var { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.editor-var legend { float: inline-start; font-size: 12px; font-weight: 700; margin-inline-end: 4px; }
+.editor-var[hidden] { display: none; }
+.editor-tools .editor-var label {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 38px; border: 1px solid #997253; border-radius: 6px; background: #251c16; font-weight: 800;
+}
+.editor-tools .editor-var label span { display: inline; font-size: 14px; }
+.editor-var input { width: 18px !important; height: 18px; min-height: 0 !important; padding: 0 !important; accent-color: #fbbf24; }
+.creator-scene { scrollbar-width: none; }
+.creator-scene::-webkit-scrollbar { display: none; }
+.editor-tools .editor-var label.is-answer { background: #14532d; border-color: #22c55e; color: #dcfce7; cursor: not-allowed; }
+.editor-var label.is-answer input { accent-color: #15803d; }
