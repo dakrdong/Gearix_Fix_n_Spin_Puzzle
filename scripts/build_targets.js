@@ -33,8 +33,8 @@ fs.mkdirSync(out, {recursive: true});
 const api = process.env.LEVELS_API ? `<script>window.GearixLevelsApi = ${JSON.stringify(process.env.LEVELS_API.replace(/\/$/, ''))};</script>` : '';
 // ITCH_URL=https://<user>.itch.io/<game> turns on the in-game support buttons (itch.io donation dialog).
 const support = target === 'itchio' && process.env.ITCH_URL ? `<script>window.GearixSupportUrl = ${JSON.stringify(process.env.ITCH_URL.replace(/\/$/, '') + '/donate')};</script>` : '';
-// CF_BEACON=<Cloudflare Web Analytics token> adds page-view analytics (itch only; Nekoland gets its own platform metrics).
-const beacon = target === 'itchio' && process.env.CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({token: process.env.CF_BEACON})}'></script>` : '';
+// CF_BEACON=<Cloudflare Web Analytics token> adds page-view analytics (itch and ONE store; Nekoland gets its own platform metrics).
+const beacon = ['itchio', 'onestore'].includes(target) && process.env.CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({token: process.env.CF_BEACON})}'></script>` : '';
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 fs.writeFileSync(path.join(out, 'index.html'), html.replace('</head>', `${TARGETS[target].head || ''}${api}${support}${beacon}\n</head>`));
 for (const [name, body] of Object.entries(TARGETS[target].files || {})) fs.writeFileSync(path.join(out, name), body);
