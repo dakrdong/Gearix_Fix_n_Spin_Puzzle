@@ -2652,8 +2652,8 @@
       const cfg = difficulty === 'easy'
         ? { movable: 3, targets: 2, sizes: ['S', 'M', 'L'], reqDir: false, decoyMin: 0, decoyMax: 0 }
         : difficulty === 'hard'
-        ? { movable: 5, targets: 3, sizes: ['S', 'M', 'L', 'XL'], reqDir: true, decoyMin: 3, decoyMax: 5 }
-        : { movable: 4, targets: 2, sizes: ['S', 'M', 'L', 'XL'], reqDir: false, decoyMin: 2, decoyMax: 3 };
+        ? { movable: 5, targets: 3, sizes: ['S', 'M', 'L', 'XL'], reqDir: true, decoyMin: 2, decoyMax: 3, traps: 3 }
+        : { movable: 4, targets: 2, sizes: ['S', 'M', 'L', 'XL'], reqDir: false, decoyMin: 1, decoyMax: 2, traps: 1 };
 
       const rng = makeSeededRng(`gearix-inf-${difficulty}-${seedIdx}`);
       const randSize = () => cfg.sizes[Math.floor(rng() * cfg.sizes.length)];
@@ -2786,7 +2786,48 @@
           delete solMap[step.peg];
         }
 
-        // Add fake pins + unused gears for Normal (2-3) and Hard (3-5)
+        // Traps: a pin where a tray gear meshes two gears of the finished machine and breaks it (jam, or a
+        // target driven the wrong way). Before the real route is built it looks like progress.
+        const trapSizes = {};
+        if (cfg.traps) {
+          const solved = evaluatePhysics(lv, solMap).gears;
+          const cands = [];
+          for (let i = 0; i < solved.length; i++) {
+            for (let j = i + 1; j < solved.length; j++) {
+              const a = solved[i], b = solved[j];
+              for (const sz of cfg.sizes) for (const pick of [1, -1]) {
+                if (dist(a, b) > a.r + b.r + RAD[sz] * 2 - 2) continue;
+                cands.push({ pos: trilaterate(a, a.r + RAD[sz], b, b.r + RAD[sz], pick), sz, dirTrap: (a.type === 'target' || b.type === 'target') && a.dir === b.dir });
+              }
+            }
+          }
+          for (let i = cands.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [cands[i], cands[j]] = [cands[j], cands[i]];
+          }
+          if (cfg.reqDir) cands.sort((p, q) => q.dirTrap - p.dirTrap); // hard: wrong-direction routes first
+          for (const { pos, sz } of cands) {
+            if (Object.keys(trapSizes).length >= cfg.traps) break;
+            if (!lv.pegs.every(p => dist(p, pos) >= 40)) continue;
+            const idx = lv.pegs.length;
+            const withTrap = { ...lv, pegs: [...lv.pegs, pos] };
+            if (!checkPlacementValid(withTrap, { ...solMap, ...trapSizes }, idx, sz).ok) continue;
+            const full = evaluatePhysics(withTrap, { ...solMap, [idx]: sz });
+            if (full.solved && !full.anyJam) continue;
+            // no shortcut: the trap gear must not stand in for any answer gear
+            if (lv.solution.some(s => {
+              const swap = { ...solMap, [idx]: sz };
+              delete swap[s.peg];
+              return evaluatePhysics(withTrap, swap).solved;
+            })) continue;
+            lv.pegs.push(pos);
+            lv.tray.push(sz);
+            trapSizes[idx] = sz;
+          }
+          if (Object.keys(trapSizes).length < Math.min(2, cfg.traps)) continue;
+        }
+
+        // Add fake pins + unused gears for Normal (1-2) and Hard (2-3)
         if (cfg.decoyMax > 0) {
           const totalDecoys = cfg.decoyMin + Math.floor(rng() * (cfg.decoyMax - cfg.decoyMin + 1));
           const minPins = Math.max(1, totalDecoys - 3);
@@ -2795,7 +2836,7 @@
           const targetUnusedGears = totalDecoys - targetFakePins;
 
           const occupied = lv.pegs.map((peg, idx) => {
-            const sz = peg.fixed?.size ?? solMap[idx];
+            const sz = peg.fixed?.size ?? solMap[idx] ?? trapSizes[idx];
             return {
               x: peg.x,
               y: peg.y,
