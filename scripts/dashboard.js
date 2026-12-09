@@ -14,6 +14,7 @@ const queries = {
   funnel: "SELECT CAST(substr(ref,3) AS INTEGER) lv, COUNT(DISTINCT device) d, COUNT(DISTINCT CASE WHEN cleared THEN device END) c FROM runs WHERE kind='campaign' GROUP BY lv ORDER BY lv",
   buys: "SELECT COALESCE(SUM(purchase_id NOT LIKE 'SANDBOX%'),0) real, COALESCE(SUM(purchase_id LIKE 'SANDBOX%'),0) sandbox, COALESCE(SUM(purchase_id LIKE 'SANDBOX%' AND consumed=1),0) sandboxConsumed FROM onestore_purchases",
   devices: "SELECT COUNT(*) total, COALESCE(SUM(sessions>1),0) multi FROM devices",
+  avgSession: "SELECT ROUND(AVG(active)/1000.0) sec FROM sessions",
 };
 const keys = Object.keys(queries);
 const out = execFileSync('npx', ['wrangler@4', 'd1', 'execute', 'gearix-levels', '--remote', '--json', '--command', keys.map(k => queries[k]).join(';\n')],
@@ -58,6 +59,7 @@ async function check(name, url, init) {
     runs,
     buys: rows.buys[0],
     devices: rows.devices[0],
+    avgSessionSec: rows.avgSession[0]?.sec ?? null,
   };
   const tpl = fs.readFileSync(path.join(root, 'store/web-status-dashboard.html'), 'utf8');
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
