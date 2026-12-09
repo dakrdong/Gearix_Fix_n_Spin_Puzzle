@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gearix 접속 현황</title>
+<meta name="claude:search" content="웹게임 Gearix의 서비스 상태와 스토어별 접속 통계를 한 화면에 모은 운영 대시보드. 서버 응답 점검표, 스토어별 세션·기기 막대, 일자별 접속, 캠페인 레벨 진행 깔때기, 기기·국가 분포, 인앱 결제 현황을 보여준다. 황동과 짙은 나무색의 톱니 퍼즐 게임 색으로 만든 데이터 보고서 형태다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an operations report, dense and calm
+   IDEA the brass maker's plate on the game's gearbox: stamped figures on dark walnut
+   PICTURE the level funnel drawn as gears that shrink as players drop off, plus store bars
+   COLOUR walnut ground, cream ink, brass lead, teal for ONE store, rust for warnings
+   TYPE Gothic A1 800 + Gothic A1
+   LAYOUT finding and figures on top; funnel full width; status, stores, days, devices in two columns; stack under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe3,#1d140d);--panel:light-dark(#fffaf1,#2a1d13);--ink:light-dark(#2b1a0d,#f3e6cf);--mute:light-dark(#76604a,#b9a183);--line:light-dark(#e2d3bd,#3f2c1d);--brass:light-dark(#b07a1c,#e0a93a);--teal:light-dark(#11766f,#4cc2b4);--rust:light-dark(#b2401f,#ee7a55);--nek:light-dark(#8a5bb5,#bf95e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:19px;margin:0 0 14px;font-weight:800}
+.lede{color:var(--mute);margin:0 0 26px;max-width:68ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1;color:var(--brass);font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.wide{grid-column:1/-1}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.bar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;color:var(--mute)}
+.num b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:6px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--teal);font-weight:800}
+.fig{position:relative;min-height:230px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Gothic A1",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+ul.todo{margin:0;padding-left:1.1em}ul.todo li{margin:6px 0}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:5.5em minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:no-preference){.gear{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>모든 주소 정상 응답, 출시 이틀간 기기 10대가 접속했습니다</h1>
+  <p class="lede">2026-12-09 기준, 게임 서버(D1)에 쌓인 익명 통계입니다. 원스토어 판매 첫날 접속 기기는 3대이고, 실제 결제는 아직 없습니다.</p>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <section class="card wide">
+      <h2>캠페인 진행: 1레벨 시작 7대 중 10레벨까지 온 기기는 1대</h2>
+      <div class="fig"><svg id="funnel" role="img" aria-label="캠페인 레벨별 시작 기기와 클리어 기기"></svg></div>
+      <div class="legend"><span><i style="background:var(--brass)"></i>시작한 기기</span><span><i style="background:var(--teal)"></i>클리어한 기기</span></div>
+      <p class="note">전체 캠페인 25레벨 중 11레벨 이후 기록은 없습니다. 3레벨에서 시작 기기가 절반 가까이 줄어듭니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>서비스 주소 점검</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>대상</th><th class="r">상태</th><th class="r">응답</th></tr></thead>
+        <tbody id="status"></tbody>
+      </table></div>
+      <p class="note">원스토어 페이지는 원스토어 도메인에서만 iframe을 허용하는 헤더(frame-ancestors)가 그대로 있습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>스토어별 접속</h2>
+      <div id="stores"></div>
+      <div class="legend"><span><i style="background:var(--brass)"></i>세션</span><span>오른쪽 숫자: 세션 · 기기 · 평균 플레이(분)</span></div>
+      <h2 style="margin-top:22px">일자별 세션</h2>
+      <div id="days"></div>
+    </section>
+
+    <section class="card">
+      <h2>기기와 국가</h2>
+      <div id="os"></div>
+      <div id="country" style="margin-top:14px"></div>
+      <p class="note">Mac Chrome 18세션에는 개발·테스트 접속이 섞여 있을 가능성이 큽니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>결제와 레벨 기록</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>항목</th><th class="r">값</th></tr></thead>
+        <tbody id="misc"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card wide">
+      <h2>다음에 볼 것</h2>
+      <ul class="todo">
+        <li>첫 실제(SANDBOX가 아닌) 원스토어 결제가 들어오면 소비 처리(consumed=1)를 확인합니다.</li>
+        <li>3레벨 이탈: 시작 3대 중 클리어 2대입니다. 표본이 늘면 3레벨 난도를 다시 봅니다.</li>
+        <li>페이지뷰·유입 경로는 Cloudflare 대시보드의 Web Analytics(Host: gearix.gearix.workers.dev, itch는 itch.zone)에서 확인합니다. 이 페이지에는 포함하지 않았습니다.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const D = {
+    stores: [
+      {name:'itch.io', s:17, d:6, m:0.9, c:'var(--brass)'},
+      {name:'원스토어', s:12, d:3, m:1.7, c:'var(--teal)'},
+      {name:'네코랜드', s:1, d:1, m:1.1, c:'var(--nek)'},
+    ],
+    days: [
+      {day:'12월 8일', parts:[['itch.io',15,'var(--brass)'],['네코랜드',1,'var(--nek)']]},
+      {day:'12월 9일', parts:[['원스토어',12,'var(--teal)'],['itch.io',2,'var(--brass)']]},
+    ],
+    status: [
+      ['원스토어 게임 페이지', 200, 0.74],
+      ['원스토어 에셋(gears.webp)', 200, 1.10],
+      ['레벨 서버 /levels', 200, 1.20],
+      ['원스토어 결제 알림(PNS)', 200, 0.38],
+      ['itch.io 게임 페이지', 200, 0.59],
+      ['네코랜드 게임 페이지', 200, null],
+    ],
+    os: [['Mac · Chrome',18],['Android · Chrome',9],['Windows · Chrome',2],['iOS · Safari',1]],
+    country: [['한국',8],['네덜란드',1],['영국',1]],
+    funnel: [[1,7,5],[2,5,5],[3,3,2],[4,2,2],[5,2,1],[6,1,1],[7,1,1],[8,1,1],[9,1,1],[10,1,1]],
+    misc: [
+      ['원스토어 결제(실제)','0건'],
+      ['원스토어 결제(샌드박스)','3건 · 모두 소비됨'],
+      ['캠페인 도전','32회 · 클리어 22회'],
+      ['무한 모드 도전','13회 · 클리어 5회'],
+      ['레벨당 평균 시간','캠페인 8초 · 무한 10초'],
+      ['2세션 이상 접속 기기','10대 중 4대'],
+    ],
+  };
+  const sessions = D.stores.reduce((a,s)=>a+s.s,0);
+  document.getElementById('kpis').innerHTML = [
+    [D.status.length+'/'+D.status.length,'주소 정상 응답'],
+    ['10','접속 기기'],
+    [sessions,'세션'],
+    ['71%','1레벨 클리어율(5/7)'],
+    ['0건','실제 결제'],
+  ].map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+  document.getElementById('status').innerHTML = D.status.map(([n,c,t])=>`<tr><td>${esc(n)}</td><td class="r ok">${esc(c)}</td><td class="r">${t==null?'–':esc(t.toFixed(2))+'초'}</td></tr>`).join('');
+
+  const maxS = Math.max(...D.stores.map(s=>s.s));
+  document.getElementById('stores').innerHTML = D.stores.map(s=>`<div class="row"><span>${esc(s.name)}</span><div class="bar"><i style="width:${s.s/maxS*100}%;background:${s.c}"></i></div><span class="num"><b>${s.s}</b> · ${s.d} · ${s.m}</span></div>`).join('');
+
+  const maxD = Math.max(...D.days.map(d=>d.parts.reduce((a,p)=>a+p[1],0)));
+  document.getElementById('days').innerHTML = D.days.map(d=>{
+    const tot = d.parts.reduce((a,p)=>a+p[1],0);
+    return `<div class="row"><span>${esc(d.day)}</span><div class="bar" style="width:${tot/maxD*100}%">${d.parts.map(p=>`<i title="${esc(p[0])} ${p[1]}" style="width:${p[1]/tot*100}%;background:${p[2]}"></i>`).join('')}</div><span class="num"><b>${tot}</b></span></div>`;
+  }).join('');
+
+  const rows = (list, color) => { const m = Math.max(...list.map(x=>x[1])); return list.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><div class="bar"><i style="width:${v/m*100}%;background:${color}"></i></div><span class="num"><b>${v}</b></span></div>`).join(''); };
+  document.getElementById('os').innerHTML = rows(D.os, 'var(--brass)');
+  document.getElementById('country').innerHTML = rows(D.country, 'var(--teal)');
+
+  document.getElementById('misc').innerHTML = D.misc.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="r">${esc(v)}</td></tr>`).join('');
+
+  const s = document.getElementById('funnel');
+  const gear = (cx, cy, r, fill, cls) => {
+    const teeth = Math.max(8, Math.round(r/2.6)), pts = [];
+    for (let i = 0; i < teeth*2; i++) { const a = i*Math.PI/teeth, rr = i%2 ? r*0.82 : r; pts.push((cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1)); }
+    return `<g class="${cls}"><polygon points="${pts.join(' ')}" fill="${fill}"/><circle cx="${cx}" cy="${cy}" r="${(r*0.3).toFixed(1)}" fill="var(--panel)"/></g>`;
+  };
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, n = D.funnel.length, max = D.funnel[0][1];
+    const step = W/n, base = H-44, rMax = Math.min(step*0.46, (H-80)/2);
+    s.innerHTML = D.funnel.map(([lv, d, c], i) => {
+      const cx = step*i + step/2, r = Math.max(7, rMax*Math.sqrt(d/max)), rc = Math.max(4, rMax*Math.sqrt(c/max)*0.62), cy = base - rMax;
+      return gear(cx, cy, r, 'var(--brass)', i===0?'gear':'') + `<circle cx="${cx}" cy="${cy}" r="${rc.toFixed(1)}" fill="var(--teal)"/>`
+        + `<text x="${cx}" y="${cy - r - 8}" text-anchor="middle">${d}/${c}</text>`
+        + (W < 520 && i%2 ? '' : `<text x="${cx}" y="${H-14}" text-anchor="middle" style="fill:var(--mute)">${lv}레벨</text>`);
+    }).join('');
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body>
+</html>
