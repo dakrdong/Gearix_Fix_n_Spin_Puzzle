@@ -4313,17 +4313,37 @@
       c.restore();
     }
 
+    // Soft drop shadow per size/material, blurred once. A canvas shadowBlur on every gear every frame
+    // stalls GPU canvases (choppy frames, stray tile edges on Android WebView).
+    const SHADOW_PAD = 32;
+    const gearShadows = new Map();
+    function gearShadow(size, type) {
+      const key = size + type;
+      if (gearShadows.has(key)) return gearShadows.get(key);
+      const tile = SPRITE_TILE + SHADOW_PAD * 2;
+      const shadow = document.createElement('canvas');
+      shadow.width = shadow.height = tile;
+      const s = shadow.getContext('2d', {willReadFrequently: true}); // CPU canvas: the blur is baked once, off the GPU
+      // Same look as shadowBlur 4 device px at the sprite's drawn size, in atlas pixels.
+      s.shadowBlur = 4 * SPRITE_TILE / (gearOuterRadius(size) * 2);
+      s.shadowColor = 'rgba(31, 17, 9, 0.68)';
+      s.shadowOffsetX = tile; // the sprite lands off canvas, only its shadow stays
+      s.drawImage(gearSideAtlas, SIZE_ORDER.indexOf(size) * SPRITE_TILE, SPRITE_MATERIAL_ROW[type] * SPRITE_TILE, SPRITE_TILE, SPRITE_TILE,
+        SHADOW_PAD - tile, SHADOW_PAD, SPRITE_TILE, SPRITE_TILE);
+      gearShadows.set(key, shadow);
+      return shadow;
+    }
+
     function drawGearDepth(c, x, y, size, angle, type = 'player') {
       if (!gearSideAtlas.width) return;
       const depth = 2.2 + RAD[size] * 0.05;
-      const pixelRatio = c.canvas.width / LOGICAL_W;
+      const radius = gearOuterRadius(size) * (1 + SHADOW_PAD * 2 / SPRITE_TILE);
       c.save();
-      c.shadowColor = 'rgba(31, 17, 9, 0.68)';
-      c.shadowBlur = 4 * pixelRatio;
-      c.shadowOffsetX = 1.5 * pixelRatio;
-      c.shadowOffsetY = 2 * pixelRatio;
-      drawGearSprite(c, gearSideAtlas, x + depth * 0.45, y + depth, size, angle, type);
+      c.translate(x + depth * 0.45 + 1.5, y + depth + 2);
+      c.rotate(angle);
+      c.drawImage(gearShadow(size, type), -radius, -radius, radius * 2, radius * 2);
       c.restore();
+      drawGearSprite(c, gearSideAtlas, x + depth * 0.45, y + depth, size, angle, type);
 
       // Stack the shaded sprite toward the face along the same light direction.
       for (const layer of [0.75, 0.5, 0.25]) {
@@ -4635,12 +4655,10 @@
       c.translate(x, y);
       c.rotate(-0.38);
       c.scale(scale, scale);
-      c.shadowColor = 'rgba(0, 0, 0, 0.45)';
-      c.shadowBlur = 6;
-      c.shadowOffsetY = 3;
+      c.fillStyle = 'rgba(0, 0, 0, 0.25)'; // flat drop shadow: no per-frame shadowBlur
+      for (const [px, py, w, h, r] of FINGER_PARTS) { c.beginPath(); c.roundRect(px - 2, py + 2, w + 4, h + 4, r + 2); c.fill(); }
       c.fillStyle = '#4a2c14';
       for (const [px, py, w, h, r] of FINGER_PARTS) { c.beginPath(); c.roundRect(px - 2, py - 2, w + 4, h + 4, r + 2); c.fill(); }
-      c.shadowColor = 'transparent';
       c.fillStyle = '#fff4df';
       for (const [px, py, w, h, r] of FINGER_PARTS) { c.beginPath(); c.roundRect(px, py, w, h, r); c.fill(); }
       c.restore();
