@@ -97,11 +97,12 @@
         0 0 26px 8px rgba(245, 158, 11, 0.45);
     }
     .bulb-glass.wrong-dir {
-      border-color: #fdba74;
-      background: radial-gradient(circle at 42% 38%, #fff1dc 0%, #fb923c 55%, #c2410c 100%);
-      box-shadow: 0 0 10px 2px rgba(249, 115, 22, 0.65);
-      animation: pulseWarn 0.9s infinite ease-in-out;
+      border-color: #fecaca;
+      background: radial-gradient(circle at 42% 38%, #ffe4e4 0%, #ef4444 55%, #991b1b 100%);
+      box-shadow: 0 0 12px 4px rgba(239, 68, 68, 0.8);
+      animation: blinkWrong 0.4s infinite steps(2, jump-none);
     }
+    @keyframes blinkWrong { from { opacity: 1; } to { opacity: 0.35; } }
     .bulb-base {
       width: 10px;
       height: 6px;
@@ -1822,6 +1823,7 @@
     const TEETH = { S: 8, M: 12, L: 16, XL: 20 };
     const SIZE_ORDER = ['S', 'M', 'L', 'XL'];
     const TOL = 4.0;
+    const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
     const CENTER_ROUNDING_TOLERANCE = 0.15;
     const BASE_LINEAR_SPEED = 42; // pitch pixels / sec (so omega = speed / R)
 
@@ -4407,7 +4409,9 @@
 
       const r = RAD[size];
       const outerR = gearOuterRadius(size);
-      const glow = (type === 'motor' && !jammed) || lit || wrongDir;
+      const glow = (type === 'motor' && !jammed) || lit;
+      // Wrong-way target: red warning light blinking about 2.5 times a second (steady under reduced motion).
+      const blink = wrongDir && (REDUCED_MOTION.matches || Math.sin(performance.now() / 64) > -0.2);
       c.save();
       c.globalAlpha = alpha;
       c.translate(x, y);
@@ -4415,11 +4419,21 @@
       // Warm glow behind powered targets or motors
       if (glow) {
         const glowGrad = c.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.42);
-        glowGrad.addColorStop(0, wrongDir ? 'rgba(251, 146, 60, 0.55)' : 'rgba(255, 224, 96, 0.65)');
+        glowGrad.addColorStop(0, 'rgba(255, 224, 96, 0.65)');
         glowGrad.addColorStop(1, 'rgba(255, 210, 60, 0)');
         c.fillStyle = glowGrad;
         c.beginPath();
         c.arc(0, 0, r * 1.42, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      if (blink) {
+        const warn = c.createRadialGradient(0, 0, r * 0.5, 0, 0, r * 1.6);
+        warn.addColorStop(0, 'rgba(255, 40, 40, 0.75)');
+        warn.addColorStop(1, 'rgba(255, 40, 40, 0)');
+        c.fillStyle = warn;
+        c.beginPath();
+        c.arc(0, 0, r * 1.6, 0, Math.PI * 2);
         c.fill();
       }
 
@@ -4463,14 +4477,14 @@
         const badgeR = Math.max(10, hubR * 0.92);
         c.beginPath();
         c.arc(0, 0, badgeR, 0, Math.PI * 2);
-        c.fillStyle = lit ? '#fff8d6' : (wrongDir ? '#4a1b08' : '#242930');
+        c.fillStyle = lit ? '#fff8d6' : (wrongDir ? (blink ? '#dc2626' : '#450a0a') : '#242930');
         c.fill();
-        c.strokeStyle = lit ? '#f59e0b' : (wrongDir ? '#fb923c' : '#9aa4b0');
+        c.strokeStyle = lit ? '#f59e0b' : (wrongDir ? '#fecaca' : '#9aa4b0');
         c.lineWidth = 1.6;
         c.stroke();
 
         if (reqDir !== 0) {
-          drawDirectionArc(c, badgeR * 0.62, reqDir, lit ? '#15803d' : (wrongDir ? '#fdba74' : '#e2e8f0'), 2.1);
+          drawDirectionArc(c, badgeR * 0.62, reqDir, lit ? '#15803d' : (wrongDir ? '#ffffff' : '#e2e8f0'), 2.1);
         } else {
           // Small lightbulb icon inside target hub
           c.fillStyle = lit ? '#f59e0b' : '#9ca3af';
