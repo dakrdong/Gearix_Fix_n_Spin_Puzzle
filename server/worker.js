@@ -163,7 +163,11 @@ async function oneClaim(env, body, now) {
     if (p && typeof p === 'object') await oneRecord(env, p, now);
   }
   const rows = (await env.DB.prepare('SELECT purchase_id, product, token, market, consumed FROM onestore_purchases WHERE device = ?').bind(body.device).all()).results;
-  for (const r of rows.filter(r => !r.consumed)) await oneRecord(env, {purchaseId: r.purchase_id, productId: r.product, purchaseToken: r.token, market: r.market}, now);
+  // already_owned: an unconsumed buy of this product blocks the next one, even one made under another device id
+  // (wiped storage). Consuming it unblocks the account; its gems still go to the device that paid.
+  const stuck = ONESTORE_GEMS[body.owned] ? (await env.DB.prepare('SELECT purchase_id, product, token, market FROM onestore_purchases WHERE product = ? AND consumed = 0 AND device != ? LIMIT 5')
+    .bind(body.owned, body.device).all()).results : [];
+  for (const r of [...rows.filter(r => !r.consumed), ...stuck]) await oneRecord(env, {purchaseId: r.purchase_id, productId: r.product, purchaseToken: r.token, market: r.market}, now);
   return json({purchases: rows.map(r => ({purchaseId: r.purchase_id, gems: ONESTORE_GEMS[r.product] || 0}))});
 }
 

@@ -74,7 +74,7 @@ globalThis.fetch = async (url, init = {}) => {
   const [, product, token, consume] = url.match(/products\/([^/]+)\/([^/]+)(\/consume)?$/);
   const p = store.get(token);
   if (!p) return new Response('{}', {status: 404});
-  if (consume) { p.consumptionState = 1; return Response.json({result: {code: 'Success'}}); }
+  if (consume) { if (p.failConsume) return new Response('{}', {status: 503}); p.consumptionState = 1; return Response.json({result: {code: 'Success'}}); }
   return Response.json(p);
 };
 Object.assign(env, {ONESTORE_CLIENT_ID: 'gearix', ONESTORE_CLIENT_SECRET: 's'});
@@ -87,4 +87,12 @@ assert.deepEqual((await claim(a, [{purchaseId: 'FAKE1', productId: 'gems_80', pu
 store.set('SANDBOX2', {purchaseState: 0, consumptionState: 0, developerPayload: a, purchaseId: 'SANDBOX2'});
 await call('POST', '/onestore/pns', {purchaseState: 'COMPLETED', purchaseId: 'SANDBOX2', productId: 'gems_10', purchaseToken: 'SANDBOX2', marketCode: 'MKT_ONE'});
 assert.deepEqual((await claim(a)).body.purchases.map(p => p.gems).sort(), [10, 35], 'PNS purchase restored without the game seeing it');
+// Consume failed: the buy stays unconsumed and blocks the account (already_owned) until a claim names the product.
+store.set('SANDBOX3', {purchaseState: 0, consumptionState: 0, developerPayload: a, purchaseId: 'SANDBOX3', failConsume: true});
+await claim(a, [{purchaseId: 'SANDBOX3', productId: 'gems_80', purchaseToken: 'SANDBOX3'}]);
+assert.equal(store.get('SANDBOX3').consumptionState, 0, 'consume failed');
+delete store.get('SANDBOX3').failConsume;
+assert.deepEqual((await call('POST', '/onestore/claim', {device: b, owned: 'gems_80'})).body.purchases, [], 'gems stay with the payer');
+assert.equal(store.get('SANDBOX3').consumptionState, 1, 'already_owned claim consumes the stuck buy');
+assert.ok((await claim(a)).body.purchases.some(p => p.purchaseId === 'SANDBOX3' && p.gems === 80), 'payer still gets the gems');
 console.log('onestore ok');

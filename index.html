@@ -5755,9 +5755,9 @@
       const PENDING_KEY = 'gearix_onestore_pending_v1';
       const readPending = () => { try { return JSON.parse(localStorage.getItem(PENDING_KEY)) || []; } catch (_) { return []; } };
       const writePending = list => { try { localStorage.setItem(PENDING_KEY, JSON.stringify(list)); } catch (_) {} };
-      const claim = async () => {
+      const claim = async owned => {
         const purchases = readPending();
-        const res = await fetch(LEVELS_API + '/onestore/claim', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({device: telemetry.device, purchases})});
+        const res = await fetch(LEVELS_API + '/onestore/claim', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({device: telemetry.device, purchases, owned})});
         if (!res.ok) throw new Error('claim ' + res.status);
         for (const p of (await res.json()).purchases) await creditGems(p.purchaseId, p.gems);
         writePending(readPending().filter(p => !purchases.some(q => q.purchaseId === p.purchaseId)));
@@ -5767,10 +5767,17 @@
         document.documentElement.dataset.iap = '';
         for (const btn of document.querySelectorAll('[data-gem-product]')) {
           btn.querySelector('.cube-price').replaceChildren();
+          const productId = btn.dataset.gemProduct;
+          const buy = () => one.iap.purchase({productId, developerPayload: telemetry.device});
           btn.onclick = async () => {
             btn.disabled = true;
             try {
-              const r = await one.iap.purchase({productId: btn.dataset.gemProduct, developerPayload: telemetry.device});
+              // already_owned: an earlier buy was never consumed. Let the server consume it, then try once more.
+              const r = await buy().catch(async err => {
+                if (err?.reason !== 'already_owned') throw err;
+                await claim(productId);
+                return buy();
+              });
               writePending([...readPending(), {purchaseId: r.purchaseId, productId: r.productId, purchaseToken: r.purchaseToken, market}]);
               await claim();
               sfx.bulbOn(2);
