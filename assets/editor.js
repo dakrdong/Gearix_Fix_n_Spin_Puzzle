@@ -444,7 +444,10 @@ function createGearixEditor(game) {
     }
     const selected = draft?.parts[selectedIndex];
     const kind = selected?.kind ?? toolKind(tool);
-    $('editorSizeField').hidden = !SOLID_GEARS.has(kind);
+    const movable = kind === 'gear' || kind === 'peg'; // '-' turns a movable gear into an empty pin
+    $('editorSizeField').hidden = !SOLID_GEARS.has(kind) && kind !== 'peg';
+    $('editorPinSize').hidden = $('editorPinSize').disabled = !movable;
+    if (!selected && !movable && placementSize === '-') placementSize = 'M';
     $('editorDirectionField').hidden = kind !== 'motor' && kind !== 'target';
     $('editorRandomCounts').hidden = toolKind(tool) !== 'gear';
     if (!selected && tool === 'varGear') placementVar = SIZES.filter(size => size === placementSize || placementVar.includes(size));
@@ -459,7 +462,7 @@ function createGearixEditor(game) {
     randomPinsInput.value = String(draft?.randomPins ?? 0);
     randomGearsInput.value = String(draft?.randomGears ?? 0);
     $('deleteEditorPart').hidden = !selected;
-    sizeInput.value = selected?.size ?? placementSize;
+    sizeInput.value = selected ? (selected.size ?? '-') : placementSize;
     $('eitherDirection').disabled = kind === 'motor';
     directionInput.value = String(selected?.dir ?? (kind === 'motor' && placementDirection === 0 ? 1 : placementDirection));
     refreshEditor();
@@ -620,11 +623,12 @@ function createGearixEditor(game) {
     selectPart(-1);
     if (kind === 'erase') return;
     if (draft.parts.length >= MAX_PARTS) return notifyEditor('pieceLimit');
-    const part = {kind};
-    if (SOLID_GEARS.has(kind)) part.size = placementSize;
+    const pin = kind === 'gear' && placementSize === '-';
+    const part = {kind: pin ? 'peg' : kind};
+    if (SOLID_GEARS.has(part.kind)) part.size = placementSize;
     if (kind === 'motor' || kind === 'target') part.dir = Number(directionInput.value);
     if (tool === 'varGear') part.sizes = SIZES.filter(size => size === part.size || placementVar.includes(size));
-    const locked = SOLID_GEARS.has(kind) ? snapGuides(at) : {};
+    const locked = SOLID_GEARS.has(part.kind) ? snapGuides(at) : {};
     const next = addOrMove(part, at, -1, locked);
     if (!next) return notifyEditor(spaceIssue(part, at, -1, locked));
     changeParts([...draft.parts, next], draft.parts.length);
@@ -1002,7 +1006,9 @@ function createGearixEditor(game) {
     const part = draft.parts[selectedIndex];
     const size = sizeInput.value;
     const withAnswer = sizes => SIZES.filter(s => s === size || sizes.includes(s));
-    if (part) updatePart(selectedIndex, {...part, size, ...(part.sizes ? {sizes: withAnswer(part.sizes)} : {})});
+    if (part && size === '-') updatePart(selectedIndex, {kind: 'peg', x: part.x, y: part.y});
+    else if (part?.kind === 'peg') updatePart(selectedIndex, {kind: 'gear', x: part.x, y: part.y, size});
+    else if (part) updatePart(selectedIndex, {...part, size, ...(part.sizes ? {sizes: withAnswer(part.sizes)} : {})});
     else {
       placementSize = size;
       if (tool === 'varGear') placementVar = withAnswer(placementVar);
