@@ -88,7 +88,7 @@ ul.todo{margin:0;padding-left:1.1em}ul.todo li{margin:6px 0}
       <h2>기기와 국가</h2>
       <div id="os"></div>
       <div id="country" style="margin-top:14px"></div>
-      <p class="note">Mac Chrome 세션에는 개발·테스트 접속이 섞여 있을 수 있습니다.</p>
+      <p class="note" id="testNote"></p>
     </section>
 
     <section class="card">
@@ -128,6 +128,7 @@ ul.todo{margin:0;padding-left:1.1em}ul.todo li{margin:6px 0}
   const f0 = D.funnel[0] || [1, 0, 0], fl = D.funnel[D.funnel.length - 1] || f0;
   $('title').textContent = (okCount === D.status.length ? '모든 주소 정상 응답, ' : `주소 ${D.status.length - okCount}곳 응답 이상, `) + `기기 ${D.devices.total}대가 접속했습니다`;
   $('lede').textContent = `${D.asOf} 기준, 게임 서버(D1)에 쌓인 익명 통계입니다. 원스토어 접속 기기 ${one.d}대, 실제 결제 ${D.buys.real}건.`;
+  $('testNote').textContent = D.testDevices ? `우리 개발·테스트 기기 ${D.testDevices}대는 결제 기록을 뺀 모든 통계에서 제외했습니다.` : '';
   $('funnelTitle').textContent = `캠페인 진행: 1레벨 시작 ${f0[1]}대 중 ${fl[0]}레벨까지 온 기기는 ${fl[1]}대`;
   $('funnelNote').textContent = `전체 캠페인 ${D.campaignTotal}레벨 중 ${fl[0]}레벨까지 기록이 있습니다.`;
   $('frameNote').textContent = D.frameOk ? '원스토어 페이지의 iframe 허용 헤더(frame-ancestors)가 그대로 있습니다.' : '원스토어 페이지에서 iframe 허용 헤더(frame-ancestors)가 보이지 않습니다. 앱 안에서 흰 화면이 될 수 있습니다.';
