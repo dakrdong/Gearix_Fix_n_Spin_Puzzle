@@ -3059,6 +3059,7 @@
     const STORE = window.GearixStore || 'web';
     document.documentElement.dataset.store = STORE;
     let NO_SALES = STORE === 'itchio' || STORE === 'onestore'; // no in-game purchases: more gems from play, shop keeps singles (ONE store: until IAP is up)
+    let refreshPrices = () => {}; // ONE store fills gem pack prices; retried each time the shop opens
     // Nekoland build: platform SDK (/__neko/sdk.js) for cube payments, pause/resume and screen insets.
     const neko = STORE === 'nekoland' ? window.Nekoland?.sdk : null;
     const GEM_PRODUCTS = {gems_10: 10, gems_35: 35, gems_80: 80}; // productId -> gems, prices live in nekogame.json
@@ -4607,7 +4608,9 @@
     }
 
     function tutorialDemo() {
-      if (!isCampaign(currentLevel)) return null;
+      // Hard 1 is where players skipping ahead from tutorial level 4 can meet their first variable gear.
+      const hardFirst = currentLevel.chapter === 'Infinite' && currentLevel.infiniteDiff === 'hard' && currentLevel.number === 1;
+      if (!isCampaign(currentLevel) && !hardFirst) return null;
       if (currentLevel.id === 1 && !Object.keys(placedMap).length) {
         const stack = trayStacks[0];
         const peg = currentLevel.pegs[currentLevel.solution[0].peg];
@@ -4615,7 +4618,7 @@
       }
       // Variable gear intro: tap the red button until the gear reaches its answer size.
       const firstVariable = CAMPAIGN_LEVELS.find(l => l.pegs.some(p => p.fixed?.sizes));
-      const varPeg = currentLevel.id === firstVariable?.id && currentLevel.pegs.find(p => p.fixed?.answer && p.fixed.size !== p.fixed.answer);
+      const varPeg = (hardFirst || currentLevel.id === firstVariable?.id) && currentLevel.pegs.find(p => p.fixed?.answer && p.fixed.size !== p.fixed.answer);
       if (varPeg) return {from: varPeg, to: varPeg, size: null};
       const preset = currentLevel.id === 2 && currentLevel.preset?.[0];
       if (preset && placedMap[preset.peg] === preset.size) {
@@ -5760,10 +5763,18 @@
         }
         claim().catch(err => console.warn('ONE store claim', err)); // restore anything paid but not yet delivered
         if (!one.iap.isSupported('getProductDetails')) return;
-        for (const d of await one.iap.getProductDetailsAsync(Object.keys(GEM_PRODUCTS)).catch(() => [])) {
-          const price = document.querySelector(`[data-gem-product="${d.productId}"] .cube-price`);
-          if (price) price.textContent = d.price;
-        }
+        let priced = false;
+        refreshPrices = async () => {
+          if (priced) return;
+          const list = await one.iap.getProductDetailsAsync(Object.keys(GEM_PRODUCTS)).catch(err => (console.warn('ONE store prices', err?.reason || err), []));
+          for (const d of list) {
+            const price = document.querySelector(`[data-gem-product="${d.productId}"] .cube-price`);
+            if (!price) continue;
+            price.textContent = new Intl.NumberFormat(document.documentElement.lang || undefined, {style: 'currency', currency: d.priceCurrencyCode, maximumFractionDigits: 2}).format(d.priceAmountMicros / 1e6);
+            priced = true;
+          }
+        };
+        refreshPrices();
       };
       const run = one => start(one).catch(err => console.warn('ONE store SDK', err?.reason || err));
       if (window.GearixOneStoreSdk) run(window.GearixOneStoreSdk);
@@ -5949,6 +5960,7 @@
       shopReturnScene = fromScene || (cabinet.hidden ? (stageScene.hidden ? homeScene : stageScene) : cabinet);
       if (shopReturnScene === cabinet && !levelCleared) shopOpenedAt = performance.now();
       setShopStatus('');
+      refreshPrices();
       showScene(shopScene);
     }
     function closeShop() {
