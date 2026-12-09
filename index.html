@@ -484,6 +484,8 @@
       font-variant-numeric: tabular-nums;
       flex: none;
     }
+    /* empty hint an ad can refill: red play badge instead of the count */
+    .hint-count-badge.ad-ready { background: #e11d26 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23fff'/%3E%3C/svg%3E") center / 14px no-repeat; border-color: #fecaca; border-radius: 6px; min-width: 26px; color: transparent; }
     .stage-heading { font-size: 21px; font-weight: 850; }
     .stage-progress { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 5px; }
     .stage-progress progress {
@@ -1011,6 +1013,8 @@
       justify-content: center;
       gap: 6px;
     }
+    .shop-buy-row { display: flex; gap: 8px; }
+    .shop-buy-row > .shop-buy-btn { flex: 1; width: auto; }
     .shop-status {
       min-height: 18px;
       font-size: 12px;
@@ -1159,6 +1163,7 @@
     <defs>
       <linearGradient id="gemCrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0fbff"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
       <linearGradient id="gemPav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#075985"/></linearGradient>
+      <symbol id="adArt" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#e11d26"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></symbol>
       <symbol id="gemArt" viewBox="0 0 24 24">
         <polygon points="2 9 7 3 8.6 9" fill="#bae6fd"/>
         <polygon points="7 3 17 3 15.4 9 8.6 9" fill="url(#gemCrown)"/>
@@ -1488,12 +1493,19 @@
               <p class="shop-card-desc" data-i18n="hintFakePinDesc">쓰지 않는 핀 하나를 회색으로 비활성화해 경우의 수를 줄입니다.</p>
             </div>
           </div>
+<div class="shop-buy-row">
+          <button type="button" data-ad-hint="fakePin" class="wood-btn-dark shop-buy-btn" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#adArt"/></svg>
+            <span data-i18n="watchAd">광고</span>
+            <span data-ad-left>3</span>
+          </button>
           <button id="buyFakePin" type="button" data-buy-product="fakePin" class="wood-btn shop-buy-btn">
             <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
             <span>1</span>
             <span>·</span>
             <span data-i18n="buy">구매</span>
           </button>
+          </div>
         </div>
 
         <div class="shop-card">
@@ -1509,12 +1521,19 @@
               <p class="shop-card-desc" data-i18n="hintGearDesc">원하는 핀을 선택하면 들어갈 기어 크기를 투명하게 표시합니다. 가짜 핀이면 회색으로 비활성화됩니다.</p>
             </div>
           </div>
+<div class="shop-buy-row">
+          <button type="button" data-ad-hint="gearReveal" class="wood-btn-dark shop-buy-btn" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#adArt"/></svg>
+            <span data-i18n="watchAd">광고</span>
+            <span data-ad-left>3</span>
+          </button>
           <button id="buyGearReveal" type="button" data-buy-product="gearReveal" class="wood-btn shop-buy-btn">
             <svg class="gem-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#gemArt"/></svg>
             <span>2</span>
             <span>·</span>
             <span data-i18n="buy">구매</span>
           </button>
+          </div>
         </div>
       </div>
 
@@ -3105,6 +3124,11 @@
     let refreshPrices = () => {}; // ONE store fills gem pack prices; retried each time the shop opens
     // Nekoland build: platform SDK (/__neko/sdk.js) for cube payments, pause/resume and screen insets.
     const neko = STORE === 'nekoland' ? window.Nekoland?.sdk : null;
+    // Rewarded ads: up to AD_DAILY a day per hint type (shop + in-game share the count).
+    const AD_DAILY = 3;
+    let rewardedAd = null; // set by the ONE store boot when rewarded ads are available: () => Promise<AdResult>
+    let adShowing = false;
+    const ONESTORE_REWARDED_PLACEMENT = ''; // ONEconsole > 수익화 > 인앱 광고: rewarded placement ID. Empty = no ads.
     const GEM_PRODUCTS = {gems_10: 10, gems_35: 35, gems_80: 80}; // productId -> gems, prices live in nekogame.json
     let platformPaused = false;
     let ringerSilent = false; // ONE store: phone on silent/vibrate mutes the game
@@ -3133,6 +3157,7 @@
       unlockedInfPacks: {},
       tutorialClearTimes: {},
       tooEasyPrompted: false,
+      adHints: { day: '', fakePin: 0, gearReveal: 0 },
       lastLevelId: 1,
       campaignVersion: 2,
       gems: 10,
@@ -3162,6 +3187,9 @@
           fakePin: Number.isFinite(parsed?.hints?.fakePin) && parsed.hints.fakePin >= 0 ? Math.floor(parsed.hints.fakePin) : 2,
           gearReveal: Number.isFinite(parsed?.hints?.gearReveal) && parsed.hints.gearReveal >= 0 ? Math.floor(parsed.hints.gearReveal) : 2,
         };
+        const ads = parsed?.adHints;
+        saveData.adHints = typeof ads?.day === 'string' && Number.isInteger(ads.fakePin) && Number.isInteger(ads.gearReveal)
+          ? { day: ads.day, fakePin: ads.fakePin, gearReveal: ads.gearReveal } : { day: '', fakePin: 0, gearReveal: 0 };
         const energy = parsed?.energy;
         saveData.energy = Number.isInteger(energy?.count) && energy.count >= 0 && energy.count <= 3 && Number.isFinite(energy.at)
           ? { count: energy.count, at: energy.at } : { count: 3, at: 0 };
@@ -4120,11 +4148,20 @@
       for (const el of document.querySelectorAll('[data-gem-count]')) {
         el.textContent = String(saveData.gems);
       }
-      for (const el of document.querySelectorAll('[data-hint-count="fakePin"]')) {
-        el.textContent = String(saveData.hints.fakePin);
+      // An empty hint that an ad can refill shows a play mark instead of 0.
+      for (const type of ['fakePin', 'gearReveal']) {
+        const n = saveData.hints[type];
+        const ad = !n && adsLeft(type) > 0;
+        for (const el of document.querySelectorAll(`[data-hint-count="${type}"]`)) {
+          el.textContent = String(n);
+          el.classList.toggle('ad-ready', ad);
+        }
       }
-      for (const el of document.querySelectorAll('[data-hint-count="gearReveal"]')) {
-        el.textContent = String(saveData.hints.gearReveal);
+      for (const btn of document.querySelectorAll('[data-ad-hint]')) {
+        const left = adsLeft(btn.dataset.adHint);
+        btn.hidden = !rewardedAd;
+        btn.disabled = !left || adShowing;
+        btn.querySelector('[data-ad-left]').textContent = `${left}/${AD_DAILY}`;
       }
       shopOwnedFakePin.textContent = tr('owned', {n: saveData.hints.fakePin});
       shopOwnedGearReveal.textContent = tr('owned', {n: saveData.hints.gearReveal});
@@ -4153,6 +4190,36 @@
           shopStatus.classList.remove('error');
         }, 2200);
       }
+    }
+
+    // Rewarded ads (ONE store only): up to AD_DAILY a day per hint type, shared by the shop and the in-game buttons.
+    // ponytail: granted on the client's 'rewarded' result (hints live in the local save anyway); add ONE store SSV if ads ever grant gems.
+    const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+    function adsLeft(type) {
+      if (!rewardedAd) return 0;
+      return Math.max(0, AD_DAILY - (saveData.adHints.day === localDay() ? saveData.adHints[type] : 0));
+    }
+    async function watchAdForHint(type, report) {
+      if (adShowing || !adsLeft(type)) return false;
+      adShowing = true;
+      updateInventoryUI();
+      const level = currentLevel;
+      let result = null;
+      try { result = await rewardedAd(); } catch (_) {}
+      adShowing = false;
+      if (result?.status === 'rewarded') {
+        const today = localDay();
+        if (saveData.adHints.day !== today) saveData.adHints = { day: today, fakePin: 0, gearReveal: 0 };
+        saveData.adHints[type]++;
+        saveData.hints[type]++;
+        persistSave();
+        sfx.bulbOn(1);
+      } else if (result?.status !== 'dismissed') {
+        sfx.reject();
+        report('adUnavailable', 'error');
+      }
+      updateInventoryUI();
+      return result?.status === 'rewarded' && currentLevel === level;
     }
 
     function buyProduct(productId) {
@@ -4208,6 +4275,7 @@
         return;
       }
       if (saveData.hints.fakePin <= 0) {
+        if (adsLeft('fakePin')) return void watchAdForHint('fakePin', showToast).then(ok => ok && useFakePinHint());
         sfx.reject();
         showToast('noHints', 'warn');
         if (saveData.gems >= SHOP_PRODUCTS.fakePin.cost) openShop(cabinet);
@@ -4233,6 +4301,7 @@
         return;
       }
       if (saveData.hints.gearReveal <= 0) {
+        if (adsLeft('gearReveal')) return void watchAdForHint('gearReveal', showToast).then(ok => ok && toggleGearRevealHint());
         sfx.reject();
         showToast('noHints', 'warn');
         if (saveData.gems >= SHOP_PRODUCTS.gearReveal.cost) openShop(cabinet);
@@ -5803,6 +5872,16 @@
         pickPlatformLanguage(info.userLanguage || info.locale);
         one.setLoadingProgress(100);
         await one.startGameAsync();
+        if (ONESTORE_REWARDED_PLACEMENT && one.ads.isSupported('rewarded')) {
+          const placementId = ONESTORE_REWARDED_PLACEMENT;
+          one.ads.loadRewarded({placementId});
+          rewardedAd = async () => {
+            const result = await one.ads.showRewardedAsync({placementId, requestId: `${telemetry.device}-${Date.now()}`});
+            one.ads.loadRewarded({placementId}); // next one ready
+            return result;
+          };
+          updateInventoryUI();
+        }
         if (LEVELS_API && one.iap.isSupported()) startOneStoreIap(one, info.userCountry ? 'MKT_GLB' : 'MKT_ONE');
       };
       // Gem packs: the Worker verifies each purchase with ONE store, consumes it and returns this device's purchases.
@@ -6089,6 +6168,8 @@
     shopScene.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-buy-product]');
       if (btn) buyProduct(btn.dataset.buyProduct);
+      const ad = e.target.closest('button[data-ad-hint]');
+      if (ad) watchAdForHint(ad.dataset.adHint, setShopStatus);
     });
     document.getElementById('goHome').onclick = () => showScene(homeScene);
     btnStageBack.onclick = () => showScene(returnScene);

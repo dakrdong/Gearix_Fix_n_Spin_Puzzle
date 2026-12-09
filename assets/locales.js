@@ -337,6 +337,37 @@ window.GearixLocales = (() => {
     if (values.length !== reactKeys.length) throw new Error(`Invalid reaction locale: ${code}`);
     for (const [index, key] of reactKeys.entries()) locale.text[key] = values[index];
   }
+  // Rewarded ads (ONE store): button label, and the message when no ad could be shown.
+  const adKeys = ['watchAd', 'adUnavailable'];
+  const adRows = {
+    "ko": "광고|지금은 광고가 없어요. 잠시 후 다시 시도해 주세요",
+    "en": "Ad|No ad right now. Try again later",
+    "zh-Hans": "广告|暂无广告，请稍后再试",
+    "zh-Hant": "廣告|目前沒有廣告，請稍後再試",
+    "ja": "広告|今は広告がありません。後でもう一度お試しください",
+    "es": "Anuncio|No hay anuncios ahora. Inténtalo más tarde",
+    "fr": "Pub|Aucune pub pour l'instant. Réessayez plus tard",
+    "de": "Werbung|Gerade keine Werbung. Später erneut versuchen",
+    "it": "Annuncio|Nessun annuncio ora. Riprova più tardi",
+    "pt-BR": "Anúncio|Sem anúncio agora. Tente mais tarde",
+    "ru": "Реклама|Сейчас нет рекламы. Попробуйте позже",
+    "uk": "Реклама|Зараз немає реклами. Спробуйте пізніше",
+    "tr": "Reklam|Şu an reklam yok. Daha sonra tekrar dene",
+    "ar": "إعلان|لا يوجد إعلان الآن. حاول لاحقًا",
+    "hi": "विज्ञापन|अभी कोई विज्ञापन नहीं है। बाद में फिर कोशिश करें",
+    "th": "โฆษณา|ตอนนี้ไม่มีโฆษณา ลองใหม่ภายหลัง",
+    "vi": "Quảng cáo|Hiện chưa có quảng cáo. Hãy thử lại sau",
+    "id": "Iklan|Belum ada iklan. Coba lagi nanti",
+    "ms": "Iklan|Tiada iklan sekarang. Cuba lagi nanti",
+    "nl": "Advertentie|Nu geen advertentie. Probeer het later opnieuw",
+    "pl": "Reklama|Brak reklamy. Spróbuj później",
+    "sv": "Reklam|Ingen reklam just nu. Försök igen senare",
+  };
+  for (const [code, locale] of Object.entries(locales)) {
+    const values = adRows[code].split('|');
+    if (values.length !== adKeys.length) throw new Error(`Invalid ad locale: ${code}`);
+    for (const [index, key] of adKeys.entries()) locale.text[key] = values[index];
+  }
 
   const tooEasyKeys = ['tooEasyTitle', 'yes', 'no'];
   const tooEasyRows = {
