@@ -338,30 +338,30 @@ window.GearixLocales = (() => {
     for (const [index, key] of reactKeys.entries()) locale.text[key] = values[index];
   }
   // Rewarded ads (ONE store): button label, and the message when no ad could be shown.
-  const adKeys = ['watchAd', 'adUnavailable'];
+  const adKeys = ['watchAd', 'adUnavailable', 'adNone'];
   const adRows = {
-    "ko": "광고|지금은 광고가 없어요. 잠시 후 다시 시도해 주세요",
-    "en": "Ad|No ad right now. Try again later",
-    "zh-Hans": "广告|暂无广告，请稍后再试",
-    "zh-Hant": "廣告|目前沒有廣告，請稍後再試",
-    "ja": "広告|今は広告がありません。後でもう一度お試しください",
-    "es": "Anuncio|No hay anuncios ahora. Inténtalo más tarde",
-    "fr": "Pub|Aucune pub pour l'instant. Réessayez plus tard",
-    "de": "Werbung|Gerade keine Werbung. Später erneut versuchen",
-    "it": "Annuncio|Nessun annuncio ora. Riprova più tardi",
-    "pt-BR": "Anúncio|Sem anúncio agora. Tente mais tarde",
-    "ru": "Реклама|Сейчас нет рекламы. Попробуйте позже",
-    "uk": "Реклама|Зараз немає реклами. Спробуйте пізніше",
-    "tr": "Reklam|Şu an reklam yok. Daha sonra tekrar dene",
-    "ar": "إعلان|لا يوجد إعلان الآن. حاول لاحقًا",
-    "hi": "विज्ञापन|अभी कोई विज्ञापन नहीं है। बाद में फिर कोशिश करें",
-    "th": "โฆษณา|ตอนนี้ไม่มีโฆษณา ลองใหม่ภายหลัง",
-    "vi": "Quảng cáo|Hiện chưa có quảng cáo. Hãy thử lại sau",
-    "id": "Iklan|Belum ada iklan. Coba lagi nanti",
-    "ms": "Iklan|Tiada iklan sekarang. Cuba lagi nanti",
-    "nl": "Advertentie|Nu geen advertentie. Probeer het later opnieuw",
-    "pl": "Reklama|Brak reklamy. Spróbuj później",
-    "sv": "Reklam|Ingen reklam just nu. Försök igen senare",
+    "ko": "광고|지금은 광고가 없어요. 잠시 후 다시 시도해 주세요|광고 없음",
+    "en": "Ad|No ad right now. Try again later|No ad",
+    "zh-Hans": "广告|暂无广告，请稍后再试|暂无广告",
+    "zh-Hant": "廣告|目前沒有廣告，請稍後再試|暫無廣告",
+    "ja": "広告|今は広告がありません。後でもう一度お試しください|広告なし",
+    "es": "Anuncio|No hay anuncios ahora. Inténtalo más tarde|Sin anuncio",
+    "fr": "Pub|Aucune pub pour l'instant. Réessayez plus tard|Pas de pub",
+    "de": "Werbung|Gerade keine Werbung. Später erneut versuchen|Keine Werbung",
+    "it": "Annuncio|Nessun annuncio ora. Riprova più tardi|Nessun annuncio",
+    "pt-BR": "Anúncio|Sem anúncio agora. Tente mais tarde|Sem anúncio",
+    "ru": "Реклама|Сейчас нет рекламы. Попробуйте позже|Нет рекламы",
+    "uk": "Реклама|Зараз немає реклами. Спробуйте пізніше|Немає реклами",
+    "tr": "Reklam|Şu an reklam yok. Daha sonra tekrar dene|Reklam yok",
+    "ar": "إعلان|لا يوجد إعلان الآن. حاول لاحقًا|لا إعلان",
+    "hi": "विज्ञापन|अभी कोई विज्ञापन नहीं है। बाद में फिर कोशिश करें|विज्ञापन नहीं",
+    "th": "โฆษณา|ตอนนี้ไม่มีโฆษณา ลองใหม่ภายหลัง|ไม่มีโฆษณา",
+    "vi": "Quảng cáo|Hiện chưa có quảng cáo. Hãy thử lại sau|Không có QC",
+    "id": "Iklan|Belum ada iklan. Coba lagi nanti|Tidak ada iklan",
+    "ms": "Iklan|Tiada iklan sekarang. Cuba lagi nanti|Tiada iklan",
+    "nl": "Advertentie|Nu geen advertentie. Probeer het later opnieuw|Geen advertentie",
+    "pl": "Reklama|Brak reklamy. Spróbuj później|Brak reklamy",
+    "sv": "Reklam|Ingen reklam just nu. Försök igen senare|Ingen reklam",
   };
   for (const [code, locale] of Object.entries(locales)) {
     const values = adRows[code].split('|');
