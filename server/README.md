@@ -25,6 +25,7 @@
 - ONEconsole `라이선스 관리`의 값을 비밀 값으로 넣습니다(파일·커밋에 쓰지 않음): `npx wrangler secret put ONESTORE_CLIENT_ID`, `npx wrangler secret put ONESTORE_CLIENT_SECRET`
 - 결제 알림(PNS) URL: `https://gearix-levels.gearix.workers.dev/onestore/pns` (게임이 결과를 못 받아도 다음 실행 때 지급)
 - 인앱 상품 ID: `gems_10`, `gems_35`, `gems_80`(관리형). 보석 수는 `worker.js`의 `ONESTORE_GEMS`
+- 리워드 광고 콜백(SSV) URL: `https://gearix-levels.gearix.workers.dev/onestore/ad-reward`. ONEconsole `수익화 > 인앱 광고`의 API Key와 같은 값을 `npx wrangler secret put ONESTORE_AD_KEY`로 넣습니다. 서명만 확인하고 200을 돌려주며, 힌트는 게임이 SDK 결과로 지급합니다.
 
 ## 처음 배포 (새 계정에서 다시 만들 때)
 

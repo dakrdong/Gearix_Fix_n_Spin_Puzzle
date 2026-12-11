@@ -6,6 +6,7 @@
 //   POST /events {device, session, events:[open|ping|level]} -> {ok}   analytics (see schema.sql)
 //   POST /onestore/claim {device, purchases?} -> {purchases:[{purchaseId, gems}]}   ONE store gem packs
 //   POST /onestore/pns   (ONE store payment notification)
+//   POST /onestore/ad-reward   (ONE store rewarded-ad SSV callback; secret ONESTORE_AD_KEY)
 // Devices are anonymous random ids from the game; nothing personal is stored.
 const DAY = 864e5;
 const LIST = 100;
@@ -171,6 +172,18 @@ async function oneClaim(env, body, now) {
   return json({purchases: rows.map(r => ({purchaseId: r.purchase_id, gems: ONESTORE_GEMS[r.product] || 0}))});
 }
 
+// Rewarded-ad SSV callback: x-API-KEY must match, x-TIMESTAMP within 5 min, x-SIGNATURE = hex HMAC-SHA256(key, timestamp + "\n" + rawBody).
+// ponytail: verified and acknowledged only; the game grants hints from the SDK result. Store requestIds here if ads ever grant gems.
+export async function adReward(env, headers, raw, now) {
+  const key = env.ONESTORE_AD_KEY;
+  const ts = headers.get('x-TIMESTAMP') || '';
+  if (!key || headers.get('x-API-KEY') !== key || !/^\d{13}$/.test(ts) || Math.abs(now - Number(ts)) > 3e5) return json({error: 'unauthorized'}, 401);
+  const hmac = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), {name: 'HMAC', hash: 'SHA-256'}, false, ['verify']);
+  const sig = (headers.get('x-SIGNATURE') || '').match(/^[0-9a-f]{64}$/i)?.[0];
+  const ok = sig && await crypto.subtle.verify('HMAC', hmac, Uint8Array.from(sig.match(/../g), h => parseInt(h, 16)), new TextEncoder().encode(ts + '\n' + raw));
+  return ok ? json({ok: true}) : json({error: 'unauthorized'}, 401);
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, {headers: cors});
@@ -179,6 +192,7 @@ export default {
     try {
       if (request.method === 'GET' && pathname === '/levels') return json({levels: await list(env.DB, now)}, 200, {'Cache-Control': 'public, max-age=60'});
       if (request.method !== 'POST') return json({error: 'not_found'}, 404);
+      if (pathname === '/onestore/ad-reward') return await adReward(env, request.headers, await request.text(), now);
       const body = await request.json().catch(() => null);
       if (pathname === '/onestore/pns') return await onePns(env, body, now);
       if (!body || typeof body.device !== 'string' || !/^[\w-]{8,40}$/.test(body.device)) return json({error: 'bad_device'}, 400);

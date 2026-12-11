@@ -96,3 +96,19 @@ assert.deepEqual((await call('POST', '/onestore/claim', {device: b, owned: 'gems
 assert.equal(store.get('SANDBOX3').consumptionState, 1, 'already_owned claim consumes the stuck buy');
 assert.ok((await claim(a)).body.purchases.some(p => p.purchaseId === 'SANDBOX3' && p.gems === 80), 'payer still gets the gems');
 console.log('onestore ok');
+
+// Rewarded-ad SSV callback (ONE store signs timestamp + "\n" + raw body with the API key)
+{
+  const {createHmac} = await import('node:crypto');
+  const adEnv = {...env, ONESTORE_AD_KEY: 'test_key-123'};
+  const body = '{"requestId":"dev-tx-88214","status":"SUCCESS","reason":""}';
+  const ad = (headers, b = body) => worker.fetch(new Request('https://x/onestore/ad-reward', {method: 'POST', headers, body: b}), adEnv).then(r => r.status);
+  const signed = (ts, key = 'test_key-123', b = body) => ({'x-API-KEY': key, 'x-TIMESTAMP': String(ts), 'x-SIGNATURE': createHmac('sha256', key).update(ts + '\n' + b).digest('hex')});
+  const now = Date.now();
+  assert.equal(await ad(signed(now)), 200);
+  assert.equal(await ad(signed(1700000000000)), 401, 'stale timestamp');
+  assert.equal(await ad(signed(now), body.replace('88214', '1')), 401, 'body changed after signing');
+  assert.equal(await ad(signed(now, 'other_key')), 401, 'wrong key');
+  assert.equal(await worker.fetch(new Request('https://x/onestore/ad-reward', {method: 'POST', headers: signed(now), body}), env).then(r => r.status), 401, 'no secret set');
+  console.log('ad-reward ok');
+}
